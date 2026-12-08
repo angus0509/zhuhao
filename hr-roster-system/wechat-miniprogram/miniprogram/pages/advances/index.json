@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "驻厂预支记录",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "employee-empty-panel": "../../components/employee-empty-panel/index"
+  }
+}

@@ -2350,7 +2350,8 @@ a:focus-visible {
   border-bottom: 1px solid #e7eef1;
   background: #f7fafb;
 }
-.payroll-import-summary span {
+.payroll-import-summary > span,
+.payroll-import-summary .payroll-error-jump {
   padding: 5px 9px;
   border-radius: 999px;
   background: #e9f0f3;
@@ -2360,8 +2361,22 @@ a:focus-visible {
 .payroll-import-summary .success { background: #dcf7ee; color: #08755e; }
 .payroll-import-summary .warning { background: #fff1d5; color: #9a6711; }
 .payroll-import-summary .danger { background: #fee7e4; color: #b0382e; }
+.payroll-import-summary .payroll-error-jump {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.payroll-error-jump small { margin-left: 6px; font-size: inherit; }
+.payroll-import-summary .payroll-error-jump:hover,
+.payroll-import-summary .payroll-error-jump:active { background: #ffd5cf; border-color: #b0382e; }
+.payroll-error-jump:focus-visible { outline: 2px solid #b0382e; outline-offset: 2px; }
+.payroll-error-position { flex-basis: 100%; color: #b0382e; font-size: 12px; }
+.payroll-error-position:empty { display: none; }
 .payroll-import-preview .table-wrap { max-height: 320px; overflow: auto; }
+.payroll-import-preview .data-table td { vertical-align: top; }
 .payroll-import-preview tr.has-error td { background: #fff8f7; }
+.payroll-import-preview tr.is-error-current td { background: #fee7e4; box-shadow: inset 0 2px #b0382e, inset 0 -2px #b0382e; }
 .payroll-import-preview td small { display: block; margin-top: 2px; color: #7b8d95; }
 .payroll-row-error,
 .payroll-row-warning,

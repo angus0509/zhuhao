@@ -159,6 +159,7 @@ function resetWebTalentSelection(event) {
   if (!form) return;
   if (form.elements.selectedTalentId) form.elements.selectedTalentId.value = '';
   delete form.dataset.talentCheckKey;
+  delete form.dataset.duplicateCheckIdCard;
 }
 
 let duplicateIdentityCheckTimer = null;
@@ -177,6 +178,8 @@ function scheduleWebExistingEmployeeCheck(form) {
         method: 'POST',
         body: JSON.stringify({ name: form.elements.name?.value || '', idCardNo })
       });
+      if (String(form.elements.idCardNo?.value || '').trim() !== idCardNo) return;
+      if (result.checks?.blacklist?.passed === false) throw new Error('该人员命中黑名单，禁止办理入职');
       if (result.checks?.duplicate?.passed === false) {
         await openExistingEmployeeRecord(result.checks.duplicate, { mobile: form.id === 'mobileEmployeeForm' });
       }
@@ -188,16 +191,32 @@ function scheduleWebExistingEmployeeCheck(form) {
 }
 
 async function checkWebTalentCandidates(form, body) {
+  delete body.reonboardConfirmed;
+  const identityUnchanged = () => talentCheckKey(body) === talentCheckKey({
+    name: form.elements.name?.value || '', idCardNo: form.elements.idCardNo?.value || ''
+  });
   const result = await api('/api/employees/precheck', {
     method: 'POST',
     body: JSON.stringify(body)
   });
+  if (!identityUnchanged()) return false;
   if (!result.allowOnboarding) {
     if (result.checks?.blacklist?.passed === false) {
       throw new Error(`该人员命中黑名单：${result.checks.blacklist.reason || '禁止录入'}`);
     }
     if (result.checks?.duplicate?.passed === false) {
-      const opened = await openExistingEmployeeRecord(result.checks.duplicate);
+      if (result.checks.duplicate.canReonboard) {
+        if (Number(body.employeeStatus) === 6) throw new Error('该人员已有历史档案，请选择待到岗或在职补录重新办理入职');
+        const confirmed = await confirmDialog({
+          title: '确认重新办理入职',
+          message: '该人员已有离职或未入职档案。将保留历史记录，按本次填写的客户、项目和岗位新增任职。请确认已选择本次入职项目。',
+          confirmText: '确认重新办理'
+        });
+        if (!confirmed || !identityUnchanged()) return false;
+        body.reonboardConfirmed = true;
+        return true;
+      }
+      const opened = await openExistingEmployeeRecord(result.checks.duplicate, { mobile: form.id === 'mobileEmployeeForm' });
       if (opened) return false;
       throw new Error('该身份证号已存在员工档案，不能重复录入');
     }
@@ -231,8 +250,12 @@ async function reactivateExistingEmployee(id) {
 }
 
 async function openExistingEmployeeRecord(duplicate, options = {}) {
+  if (duplicate?.canReonboard) {
+    toast('已找到历史档案，可继续填写本次入职信息，保存时确认重新办理');
+    return false;
+  }
   if (!duplicate?.canOpen || !duplicate.employeeId) {
-    throw new Error('该身份证号已存在员工档案，但当前账号无权查看，请联系企业管理员');
+    throw new Error('该人员已有进行中的员工档案，当前账号无权查看；如需调整项目，请通过转岗或联系企业管理员处理');
   }
   const statusText = duplicate.lifecycleStatus || `状态${duplicate.employeeStatus || '-'}`;
   const locationText = [duplicate.customerName, duplicate.projectName].filter(Boolean).join(' / ') || '暂未分配客户项目';
@@ -609,7 +632,8 @@ function updateEmployeeProjectOptions(form, selectedValue = '') {
   const allowLegacyUnassigned = form.dataset.allowLegacyUnassigned === '1'
     && Number(form.dataset.legacyCustomerId || 0) === customerId;
   const employeeStatus = Number(form.elements.employeeStatus?.value || form.dataset.employeeStatus || 1);
-  const projectRequired = employeeStatus !== 6 && Number(state.user?.dataScope) === 5 && !allowLegacyUnassigned;
+  const projectRequired = Number(state.user?.dataScope) === 5 && !allowLegacyUnassigned
+    && (employeeStatus !== 6 || customerId > 0);
   select.required = projectRequired;
   select.innerHTML = `<option value="">${projectRequired ? '请选择所属项目' : '暂不关联项目'}</option>${optionHtml(projects, 'id', 'projectName')}`;
   if (selectedValue && projects.some(item => Number(item.id) === Number(selectedValue))) select.value = String(selectedValue);
@@ -960,6 +984,7 @@ function renderDetail(detail) {
       <h3>当前任职</h3>
       <div class="info-grid">
         ${infoItem('客户单位', basic.customerName)}
+        ${infoItem('所属项目', basic.projectName)}
         ${infoItem('岗位', basic.positionName)}
         ${infoItem('用工模式', basic.employmentTypeName)}
         ${infoItem('费用模式', basic.feeModeName || '-')}
@@ -1143,8 +1168,8 @@ function syncEmployeeFormRequirements(form, statusValue = '') {
   for (const name of ['employmentType', 'workType', 'hireDate']) {
     if (backfill && form.elements[name]) form.elements[name].required = true;
   }
-  updateEmployeeProjectOptions(form);
-  if (interview && form.elements.projectId) form.elements.projectId.required = false;
+  // 刷新必填规则时保留已回填的项目；更换客户仍由客户变更事件清空。
+  updateEmployeeProjectOptions(form, form.elements.projectId?.value || '');
   syncEmployeeEntryPresentation(form, employeeStatus);
 }
 
@@ -1220,6 +1245,8 @@ async function openEmployeeModal(id = null, options = {}) {
       emergencyPhone: canViewSensitiveEmployee() ? row.emergencyPhone : ''
     };
     form.dataset.employeeStatus = String(row.employeeStatus || '');
+    // 编辑表单的隐藏状态必须与档案一致，避免按默认面试状态计算必填规则。
+    if (form.elements.employeeStatus) form.elements.employeeStatus.value = String(row.employeeStatus || '');
     for (const [key, value] of Object.entries(values)) {
       if (key === 'projectId') continue;
       if (form.elements[key]) form.elements[key].value = value || '';
@@ -1344,6 +1371,13 @@ async function submitCertificate(event) {
   if (attachmentUploaded) toast('证件已添加');
   await refreshEmployeeWorkspace();
   await selectEmployee(state.selectedEmployeeId);
+}
+
+async function refreshProjectWorkspace() {
+  // 项目保存后立即更新员工录入选项，不能继续使用旧的启动缓存。
+  clearCache();
+  await loadBootstrap();
+  await Promise.all([loadProjects(), loadOffice()]);
 }
 
 async function loadProjects() {
@@ -2120,16 +2154,24 @@ function renderPayrollBatchStatusTabs(rows) {
     </button>`).join('');
 }
 
-function renderPayrollBatchEmployeeRows() {
+function renderPayrollBatchEmployeeRows(page = 1) {
   const detail = state.payrollBatchDetail || {};
   const rows = detail.list || [];
   renderPayrollBatchStatusTabs(rows);
-  const visibleRows = PayrollWorkbench.filterRows(rows, {
+  const filteredRows = PayrollWorkbench.filterRows(rows, {
     status: state.payrollDetailFilter,
     keyword: state.payrollDetailKeyword
   });
+  // 状态统计和搜索覆盖整批员工，仅对筛选结果做展示分页。
+  const pageSize = 100;
+  const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  const currentPage = Math.min(pageCount, Math.max(1, Number(page) || 1));
+  const visibleRows = filteredRows.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  $('#payrollBatchDetailPager').innerHTML = pageCount > 1
+    ? `<button type="button" class="secondary-button" data-payroll-detail-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>上一页</button><span>第 ${currentPage} / ${pageCount} 页</span><button type="button" class="secondary-button" data-payroll-detail-page="${currentPage + 1}" ${currentPage >= pageCount ? 'disabled' : ''}>下一页</button>`
+    : `<span>共 ${filteredRows.length} 名员工</span>`;
   const activeLabel = payrollDetailStatusLabels[state.payrollDetailFilter] || '全部';
-  $('#payrollBatchVisibleSummary').textContent = `${activeLabel} · 当前显示 ${visibleRows.length} 人${state.payrollDetailKeyword ? ` · 搜索“${state.payrollDetailKeyword}”` : ''}`;
+  $('#payrollBatchVisibleSummary').textContent = `${activeLabel} · 共 ${filteredRows.length} 人 · 当前显示 ${visibleRows.length} 人${state.payrollDetailKeyword ? ` · 搜索“${state.payrollDetailKeyword}”` : ''}`;
   $('#payrollBatchEmployeeBody').innerHTML = visibleRows.map(item => {
     const smsNote = item.smsErrorSummary
       ? `<small class="payroll-delivery-error" title="${escapeHtml(item.smsErrorSummary)}">${escapeHtml(item.smsErrorSummary)}</small>`
@@ -2144,7 +2186,7 @@ function renderPayrollBatchEmployeeRows() {
       ? `<details class="payroll-items-detail"><summary>${item.items.length} 项</summary><div class="payroll-items-list">${item.items.map(entry => `<div class="payroll-item-row"><span>${escapeHtml(entry.label)}</span><strong>${escapeHtml(String(entry.value ?? ''))}</strong></div>`).join('')}</div></details>`
       : '<span class="muted">无</span>';
     return `<tr>
-      <td><strong>${escapeHtml(item.employeeName)}</strong><small>${escapeHtml(item.deptName || '未关联部门')} · ${escapeHtml(item.phoneMasked || '手机号未登记')}</small></td>
+      <td><strong>${escapeHtml(item.employeeName)}</strong><small>${escapeHtml(item.phoneMasked || '手机号未登记')}</small></td>
       <td><span class="payroll-amount-pair"><small>应发 ${money(item.grossAmount)}</small><strong>实发 ${money(item.netAmount)}</strong></span></td>
       <td>${itemsHtml}</td>
       <td><div class="payroll-channel-stack"><span class="payroll-bind-state ${item.wechatBound ? 'bound' : 'unbound'}">微信${item.wechatBound ? '已绑定' : '未绑定'}</span><span class="payroll-sms-state">短信 · ${escapeHtml(item.smsStatusName || '未创建通知')}</span>${smsNote}</div></td>
@@ -2195,16 +2237,25 @@ async function openPayrollBatchDetail(batchId, page = 1) {
     state.payrollDetailKeyword = '';
     $('#payrollBatchEmployeeSearch').value = '';
   }
+  const requestId = (state.payrollDetailRequestId || 0) + 1;
+  state.payrollDetailRequestId = requestId;
+  // 新批次加载中不允许继续操作上一批次的数据。
+  state.payrollBatchDetail = null;
+  for (const id of ['payrollBatchDetailMonth', 'payrollBatchDetailProject', 'payrollBatchDetailNo', 'payrollBatchDetailNet', 'payrollBatchDetailStatus']) $('#'+id).textContent = '-';
+  $('#payrollBatchProgress').innerHTML = '';
+  $('#payrollBatchDetailPager').innerHTML = '';
+  $('#payrollBatchVisibleSummary').textContent = '正在加载整批员工…';
   setPanelLoading('#payrollBatchEmployeeBody');
   try {
     const [result, smsSummary] = await Promise.all([
-      api(`/api/payroll/batches/${batchId}/details?page=${page}&pageSize=100`),
+      apiAllPages(`/api/payroll/batches/${batchId}/details`, '', 100),
       api(`/api/payroll/batches/${batchId}/sms-summary`, { context: '加载短信发送状态' }).catch(error => {
         if (isSessionSupersededError(error)) throw error;
         toast(`工资批次已加载，但短信状态加载失败：${error.message}`, 'error');
         return null;
       })
     ]);
+    if (state.payrollDetailRequestId !== requestId) return;
     state.payrollBatchDetail = result;
     state.payrollBatchDetail.smsSummary = smsSummary;
     const { batch, progress } = result;
@@ -2219,17 +2270,15 @@ async function openPayrollBatchDetail(batchId, page = 1) {
     $('#payrollDetailViewExpires').value = batch.viewExpiresMinutes == null ? '' : String(batch.viewExpiresMinutes);
     const policyButton = $('#payrollSaveViewPolicy');
     if (policyButton) policyButton.disabled = Number(batch.batchStatus) > 4;
-    renderPayrollBatchEmployeeRows();
-    const pageCount = Math.max(1, Math.ceil(Number(result.total || 0) / Number(result.pageSize || 100)));
-    $('#payrollBatchDetailPager').innerHTML = pageCount > 1
-      ? `<button type="button" class="secondary-button" data-payroll-detail-page="${Math.max(1, result.page - 1)}" ${result.page <= 1 ? 'disabled' : ''}>上一页</button><span>第 ${result.page} / ${pageCount} 页</span><button type="button" class="secondary-button" data-payroll-detail-page="${Math.min(pageCount, result.page + 1)}" ${result.page >= pageCount ? 'disabled' : ''}>下一页</button>`
-      : `<span>共 ${result.total || 0} 名员工</span>`;
+    renderPayrollBatchEmployeeRows(page);
   } catch (error) {
+    if (state.payrollDetailRequestId !== requestId) return;
     if (isSessionSupersededError(error)) throw error;
-    $('#payrollBatchEmployeeBody').innerHTML = emptyRow(8, '批次详情加载失败', escapeHtml(error.message));
+    $('#payrollBatchVisibleSummary').textContent = '批次详情加载失败，请重新打开';
+    $('#payrollBatchEmployeeBody').innerHTML = emptyRow(9, '批次详情加载失败', escapeHtml(error.message));
     throw error;
   } finally {
-    setPanelLoaded('#payrollBatchEmployeeBody');
+    if (state.payrollDetailRequestId === requestId) setPanelLoaded('#payrollBatchEmployeeBody');
   }
 }
 
@@ -2652,7 +2701,9 @@ function renderPayrollImportPreview(preview) {
   summary.innerHTML = [
     `<span>总计 <strong>${preview.totalRows}</strong> 行</span>`,
     `<span class="success">可导入 <strong>${preview.validRows}</strong> 行</span>`,
-    `<span class="${preview.errorRows ? 'danger' : ''}">无法上传 <strong>${preview.errorRows}</strong> 行</span>`
+    preview.errorRows
+      ? `<button type="button" class="danger payroll-error-jump" title="点击定位错误员工，再次点击查看下一条" aria-controls="payrollImportPreviewBody">无法上传 <strong>${preview.errorRows}</strong> 行 <small>点击定位 ↓</small></button><small class="payroll-error-position" role="status" aria-live="polite"></small>`
+      : '<span>无法上传 <strong>0</strong> 行</span>'
   ].join('');
   body.innerHTML = preview.rows.map(item => {
     const sourceItems = Array.isArray(item.itemSnapshot) ? item.itemSnapshot : [];
@@ -2664,6 +2715,28 @@ function renderPayrollImportPreview(preview) {
     ].join('') || '<span class="payroll-row-success">校验通过</span>';
     return `<tr class="${item.errors?.length ? 'has-error' : ''}"><td>${item.rowNumber}</td><td><strong>${escapeHtml(item.employeeName || '-')}</strong><small>${escapeHtml(item.employeeNo || '')}</small></td><td>${itemsHtml}</td><td>${messages}</td></tr>`;
   }).join('');
+  const errorButton = summary.querySelector('.payroll-error-jump');
+  if (errorButton) {
+    const errorRows = [...body.querySelectorAll('tr.has-error')];
+    let errorIndex = -1;
+    errorButton.addEventListener('click', () => {
+      if (!errorRows.length) return;
+      errorRows[errorIndex]?.classList.remove('is-error-current');
+      errorIndex = (errorIndex + 1) % errorRows.length;
+      const row = errorRows[errorIndex];
+      row.classList.add('is-error-current');
+      const tableWrap = body.closest('.table-wrap');
+      const headerHeight = tableWrap.querySelector('thead')?.getBoundingClientRect().height || 0;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 只滚动预览表，保留汇总入口，连续点击可逐个定位错误员工。
+      tableWrap.scrollTo({
+        top: tableWrap.scrollTop + row.getBoundingClientRect().top - tableWrap.getBoundingClientRect().top - headerHeight - 8,
+        left: 0,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+      summary.querySelector('.payroll-error-position').textContent = `第 ${errorIndex + 1}/${errorRows.length} 条 · 原表第 ${row.cells[0].textContent} 行，再次点击查看下一条`;
+    });
+  }
   confirmButton.disabled = preview.errorRows > 0;
 }
 
@@ -3316,7 +3389,7 @@ function bindEvents() {
   $('#passwordForm').addEventListener('submit', event => changePassword(event).catch(error => toast(error.message)));
   $('#clientForm').addEventListener('submit', event => {
     event.preventDefault();
-    submitSimpleForm(event.currentTarget, '/api/clients', '客户及首个项目已创建并立即生效', 'clientModal', () => Promise.all([loadProjects(), loadOffice()])).catch(error => toast(error.message));
+    submitSimpleForm(event.currentTarget, '/api/clients', '客户及首个项目已创建并立即生效', 'clientModal', refreshProjectWorkspace).catch(error => toast(error.message));
   });
   $('#clientManageForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -3334,7 +3407,7 @@ function bindEvents() {
       .then(() => {
         toast('客户项目情况已更新', 'success');
         $('#clientManageModal').close();
-        return Promise.all([loadProjects(), loadOffice()]);
+        return refreshProjectWorkspace();
       })
       .catch(error => toast(error.message, 'error'));
   });
@@ -3641,8 +3714,7 @@ function bindEvents() {
     const payrollDetailPageButton = event.target.closest('[data-payroll-detail-page]');
     if (payrollDetailPageButton && !payrollDetailPageButton.disabled) {
       const batchId = Number(state.payrollBatchDetail?.batch?.id || 0);
-      if (batchId) openPayrollBatchDetail(batchId, Number(payrollDetailPageButton.dataset.payrollDetailPage))
-        .catch(error => toast(error.message, 'error'));
+      if (batchId) renderPayrollBatchEmployeeRows(Number(payrollDetailPageButton.dataset.payrollDetailPage));
       return;
     }
 
@@ -3908,7 +3980,7 @@ async function loadMobileEmployees(keyword = '') {
     renderMobileEmpCards(data.list);
   } catch (err) {
     if (isSessionSupersededError(err)) return;
-    listEl.innerHTML = `<div class="mobile-emp-empty">加载失败：${err.message}</div>`;
+    listEl.innerHTML = `<div class="mobile-emp-empty">加载失败：${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -3931,15 +4003,15 @@ function renderMobileEmpCards(list) {
     return `<div class="mobile-emp-card">
       <div class="mobile-emp-card-head">
         <div>
-          <span class="mobile-emp-card-name">${emp.name || '-'}</span>
+          <span class="mobile-emp-card-name">${escapeHtml(emp.name || '-')}</span>
         </div>
         <span class="mobile-emp-card-badge ${st.cls}">${st.text}</span>
       </div>
-      <div class="mobile-emp-card-row"><strong>电话：</strong>${emp.phone || '-'}</div>
-      <div class="mobile-emp-card-row"><strong>工作单位：</strong>${emp.customerName || '-'}</div>
-      <div class="mobile-emp-card-row"><strong>岗位：</strong>${emp.positionName || '-'}　<strong>用工模式：</strong>${empType}</div>
-      <div class="mobile-emp-card-row"><strong>费用模式：</strong>${feeMode}</div>
-      <div class="mobile-emp-card-row"><strong>入职日期：</strong>${emp.hireDate || '-'}</div>
+      <div class="mobile-emp-card-row"><strong>电话：</strong>${escapeHtml(emp.phone || '-')}</div>
+      <div class="mobile-emp-card-row"><strong>工作单位：</strong>${escapeHtml(emp.customerName || '-')}</div>
+      <div class="mobile-emp-card-row"><strong>岗位：</strong>${escapeHtml(emp.positionName || '-')}　<strong>用工模式：</strong>${empType}</div>
+      <div class="mobile-emp-card-row"><strong>费用模式：</strong>${escapeHtml(feeMode)}</div>
+      <div class="mobile-emp-card-row"><strong>入职日期：</strong>${escapeHtml(emp.hireDate || '-')}</div>
       ${canEditEmployee ? `<button class="table-button" type="button" data-mobile-edit-employee="${emp.id}">编辑员工</button>` : ''}
     </div>`;
   }).join('');
@@ -4000,6 +4072,8 @@ async function openMobileEmployeeModal(id = null) {
       remark: row.remark
     };
     form.dataset.employeeStatus = String(row.employeeStatus || '');
+    // 编辑表单的隐藏状态必须与档案一致，避免按默认面试状态计算必填规则。
+    if (form.elements.employeeStatus) form.elements.employeeStatus.value = String(row.employeeStatus || '');
     for (const [key, value] of Object.entries(values)) {
       if (key === 'projectId') continue;
       if (form.elements[key]) form.elements[key].value = value || '';
@@ -4051,6 +4125,8 @@ async function handleOcrScan(file) {
         method: 'POST',
         body: JSON.stringify({ name: result.name || '', idCardNo: result.idCardNo })
       });
+      if (String($('#mEmpIdCard').value || '').trim() !== result.idCardNo) return;
+      if (precheck.checks?.blacklist?.passed === false) throw new Error('该人员命中黑名单，禁止办理入职');
       if (precheck.checks?.duplicate?.passed === false) {
         await openExistingEmployeeRecord(precheck.checks.duplicate, { mobile: true });
       }

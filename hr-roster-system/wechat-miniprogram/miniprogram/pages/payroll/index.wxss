@@ -1,0 +1,52 @@
+.payroll-tape { display: grid; grid-template-columns: 1fr 1fr .72fr; gap: 1rpx; overflow: hidden; margin-bottom: 22rpx; border-radius: 20rpx; background: rgba(255,255,255,.18); box-shadow: 0 16rpx 34rpx rgba(7,26,51,.16); }
+.payroll-tape view { padding: 26rpx 18rpx; color: #fff; background: #071a33; }
+.payroll-tape view:nth-child(2) { background: #123f68; }
+.payroll-tape view:nth-child(3) { background: #087fbd; }
+.payroll-tape text, .payroll-tape .ui-value { display: block; }
+.payroll-tape text { color: #606266; font-size: 19rpx; }
+.payroll-tape .ui-value { margin-top: 10rpx; overflow: hidden; font-size: 29rpx; text-overflow: ellipsis; white-space: nowrap; }
+.batch-list { display: grid; gap: 18rpx; }
+.batch-card { overflow: hidden; padding: 0 26rpx 26rpx; border: 1rpx solid #d8e4ed; border-radius: 20rpx; background: #fff; }
+.batch-code { margin: 0 -26rpx 22rpx; padding: 20rpx 26rpx; color: #fff; background: #12365d; }
+.batch-code text, .batch-code .ui-hint { display: block; }
+.batch-code text { font-size: 32rpx; font-weight: 900; }
+.batch-code .ui-hint { margin-top: 5rpx; color: #606266; font-size: 19rpx; }
+.batch-project { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.batch-project > text:first-child { flex: 1; font-weight: 800; }
+.batch-money { display: grid; grid-template-columns: .7fr 1fr 1fr; gap: 1rpx; margin-top: 22rpx; overflow: hidden; border: 1rpx solid #d8e4ed; border-radius: 14rpx; background: #d8e4ed; }
+.batch-money view { padding: 18rpx 14rpx; background: #f7fafc; }
+.batch-money text, .batch-money .ui-value { display: block; }
+.batch-money text { color: #718296; font-size: 19rpx; }
+.batch-money .ui-value { margin-top: 7rpx; font-size: 24rpx; }
+.receipt-line { display: flex; justify-content: space-between; margin-top: 20rpx; color: #718296; }
+.receipt-line .ui-value { color: #d18a23; }
+.publish-button { margin-top: 22rpx; }
+
+.payroll-tape { gap: 2rpx; border: 1rpx solid rgba(87,191,207,.18); border-radius: 24rpx; background: #0b2d4b; box-shadow: 0 18rpx 40rpx rgba(6,24,44,.2); }
+.payroll-tape view { background: #061426; }
+.payroll-tape view:nth-child(2) { background: #0c3558; }
+.payroll-tape view:nth-child(3) { background: #0c8190; }
+.payroll-tape .ui-value { font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.batch-card { border-color: #dce6ee; border-radius: 24rpx; box-shadow: 0 14rpx 34rpx rgba(13,39,66,.055); }
+.batch-code { background: linear-gradient(120deg,#071a32,#0e4b6f); }
+.batch-code text { letter-spacing: 1rpx; }
+.batch-money { border-radius: 16rpx; }
+.batch-money .ui-value { color: #303133; font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";
+
+/* 管理端批次详情入口，与发布和复核操作分开。 */
+.manager-ui .batch-open-detail { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 20rpx; padding: 18rpx 0; border-top: 1rpx solid var(--brand-line); border-radius: 0; color: #217626; background: transparent; font-size: 27rpx; }
+.manager-ui .batch-open-detail > text:last-child { font-size: 38rpx; line-height: 1; }
+/* 工资列表：月份、项目、金额与操作依次展开，入口保持明显。 */
+.manager-ui .payroll-tape { margin-bottom: 28rpx; }
+.manager-ui .payroll-tape view:nth-child(2) .ui-value { color: var(--brand-action) !important; }
+.manager-ui .batch-code { padding-top: 26rpx; padding-bottom: 22rpx; }
+.manager-ui .batch-code text { font-weight: 600; }
+.manager-ui .batch-code .ui-hint { overflow-wrap: anywhere; }
+.manager-ui .batch-money > view:last-child .ui-value { color: var(--brand-action) !important; }
+.manager-ui .batch-open-detail { min-height: 44px; padding: 20rpx 22rpx; margin-top: 24rpx; border: 0; border-radius: 14rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 28rpx; font-weight: 600; }
+.manager-ui .publish-button { margin-top: 16rpx; }
+.manager-ui .batch-card.brand-pressed { border-color: var(--brand) !important; background: var(--brand-soft) !important; }

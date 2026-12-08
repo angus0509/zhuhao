@@ -1,0 +1,7 @@
+<view class="empty-portal">
+  <view class="empty-visual"><view class="empty-orbit"></view><text>{{icon}}</text></view>
+  <text class="empty-kicker">{{kicker}}</text>
+  <text class="empty-title">{{title}}</text>
+  <text class="empty-description">{{description}}</text>
+  <view class="empty-status"><i></i><text>员工专属通道已连接</text></view>
+</view>

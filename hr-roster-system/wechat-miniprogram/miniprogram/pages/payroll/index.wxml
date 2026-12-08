@@ -1,0 +1,31 @@
+<view wx:if="{{!identityReady}}" class="manager-ui page-shell role-resolving"><view class="loading-state">正在确认账号权限...</view></view>
+<employee-payslip-list
+  wx:elif="{{employeeMode}}"
+  id="employeePayslipList"
+/>
+<view wx:else class="manager-ui page-shell tab-page">
+  <view class="page-head"><view><text class="brand-intro page-kicker">PAYROLL & RECEIPT</text><text class="page-title">工资条发放</text><text class="page-note brand-intro">批次、金额和员工签收状态</text></view></view>
+  <view class="payroll-tape">
+    <view><text>累计应发</text><text class="ui-value money">{{grossText}}</text></view>
+    <view><text>累计实发</text><text class="ui-value money">{{netText}}</text></view>
+    <view><text>待签收</text><text class="ui-value">{{unsignedTotal}}</text></view>
+  </view>
+  <view wx:if="{{loading}}" class="loading-state">正在加载工资批次...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadData" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!batches.length}}" class="empty-state">暂无工资批次</view>
+  <view wx:else class="batch-list">
+    <view wx:for="{{batches}}" wx:key="id" class="batch-card" data-id="{{item.id}}" bindtap="openBatchDetail" hover-class="brand-pressed" hover-stay-time="100">
+      <view class="batch-code"><text>{{item.salaryMonth}}</text><text class="ui-hint">{{item.batchNo}}</text></view>
+      <view class="batch-project"><text>{{item.projectName || '未关联项目'}}</text><text class="status-pill {{item.published ? 'success' : ''}}">{{item.statusName}}</text></view>
+      <view class="batch-money"><view><text>员工数</text><text class="ui-value">{{item.employeeCount}}</text></view><view><text>应发</text><text class="ui-value money">{{item.grossText}}</text></view><view><text>实发</text><text class="ui-value money">{{item.netText}}</text></view></view>
+      <view class="receipt-line"><text>工资条待签收</text><text class="ui-value">{{item.unsignedCount || 0}} 人</text></view>
+      <button class="batch-open-detail" hover-class="brand-pressed" data-id="{{item.id}}" catchtap="openBatchDetail"><text>查看工资明细</text><text aria-hidden="true">›</text></button>
+      <button hover-class="brand-pressed" wx:if="{{canManage && item.batchStatus == 1}}" class="primary-button publish-button" loading="{{busyId == item.id}}" data-id="{{item.id}}" catchtap="submit">提交复核</button>
+      <view wx:if="{{canReview && item.batchStatus == 3}}" class="receipt-line">
+        <button hover-class="brand-pressed" size="mini" class="primary-button" loading="{{busyId == item.id}}" data-id="{{item.id}}" data-approved="1" catchtap="review">复核通过</button>
+        <button hover-class="brand-pressed" size="mini" loading="{{busyId == item.id}}" data-id="{{item.id}}" data-approved="0" catchtap="review">退回</button>
+      </view>
+      <button hover-class="brand-pressed" wx:if="{{canManage && item.batchStatus == 4}}" class="primary-button publish-button" loading="{{busyId == item.id}}" data-id="{{item.id}}" catchtap="publish">发布工资条</button>
+    </view>
+  </view>
+</view>

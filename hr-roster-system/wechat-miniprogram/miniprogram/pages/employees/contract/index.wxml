@@ -1,0 +1,23 @@
+<view class="page-shell">
+  <view class="page-head"><view><text class="brand-intro page-kicker">LABOR CONTRACT</text><text class="page-title">登记劳动合同</text></view></view>
+  <view wx:if="{{loading}}" class="loading-state">正在读取员工信息...</view>
+  <view wx:elif="{{loadError}}" class="error-state" bindtap="loadEmployee" hover-class="brand-pressed" hover-stay-time="100">{{loadError}}，点击重试</view>
+  <block wx:else>
+    <view class="employee-line"><strong>{{employee.name}}</strong><text>{{employee.customerName || '未分配客户'}} · {{employee.positionName || '未分配岗位'}}</text></view>
+    <view wx:if="{{savedContractId}}" class="saved-banner">劳动合同记录已保存，当前只需完成附件上传，请勿重复登记合同。</view>
+    <view class="form-section contract {{savedContractId ? 'form-locked' : ''}}">
+      <view class="section-title">快速登记</view>
+      <view class="field"><text>签署状态 *</text><view class="sign-status-options"><view wx:for="{{signStatusNames}}" wx:key="*this" class="sign-option {{signStatusIndex === index ? 'active' : ''}}" bindtap="chooseSignStatus" data-index="{{index}}" hover-class="brand-pressed" hover-stay-time="100"><i>{{signStatusIndex === index ? '✓' : ''}}</i><text>{{item}}</text></view></view></view>
+      <view class="field"><text>合同日期 *</text><picker mode="date" value="{{form.contractDate}}" bindchange="onContractDate"><view class="picker-value">{{form.contractDate}}</view></picker></view>
+      <view class="field attachment-field">
+        <text>合同附件（可选）</text>
+        <view wx:if="{{selectedAttachment}}" class="selected-file"><view><strong>{{selectedAttachment.name}}</strong><small>{{selectedAttachment.sizeText}}</small></view><text bindtap="clearAttachment">重新选择</text></view>
+        <button hover-class="brand-pressed" wx:else class="attachment-button" bindtap="chooseAttachment">＋ 拍照或选择文件</button>
+        <small class="attachment-tip">支持 JPG、PNG、PDF、DOC、DOCX，单个不超过10MB。</small>
+      </view>
+      <view class="action-warning">合同编号、合同类型由系统自动处理。选择“已签”后会自动完成合同待办。</view>
+    </view>
+    <view wx:if="{{submitError}}" class="error-state submit-error">{{submitError}}</view>
+    <button hover-class="brand-pressed" class="primary-button" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '保存中...' : (savedContractId ? '重试上传附件' : '保存劳动合同')}}</button>
+  </block>
+</view>

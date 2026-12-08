@@ -1,0 +1,90 @@
+<view class="manager-ui page-shell tab-page onsite-page">
+  <view class="page-head">
+    <view>
+      <text class="brand-intro page-kicker">ONSITE STAFF</text>
+      <text class="page-title">驻厂管理</text>
+      <text class="page-subtitle">按客户集中办理员工入职、在职与离职</text>
+    </view>
+    <view class="page-head-actions">
+      <button hover-class="brand-pressed" class="secondary-head-btn" bindtap="openBlacklist" wx:if="{{canManageBlacklist}}">录入黑名单</button>
+      <button hover-class="brand-pressed" class="add-employee-btn" bindtap="goAddEmployee" wx:if="{{canCreate}}">＋ 录入员工</button>
+    </view>
+  </view>
+
+  <view class="site-command">
+    <view class="site-command-head">
+      <view><text class="brand-intro">CUSTOMER / STAFF</text><text class="ui-value">{{activeCustomerName}}</text><text class="ui-hint">{{customerEmployeeCount}} 人归属当前客户</text></view>
+      <picker class="site-customer-switch" mode="selector" range="{{customerNames}}" value="{{customerIndex}}" bindchange="onCustomerChange">
+        <view class="customer-switch-control">切换客户 <text>⌄</text></view>
+      </picker>
+    </view>
+    <view class="site-status-head"><text>人员状态</text><text class="ui-hint">点击数字直接查看对应员工</text></view>
+    <view class="site-status-grid">
+      <view class="site-status all {{activeStage === '' ? 'selected' : ''}}" bindtap="filterByStage" data-stage="" hover-class="brand-pressed" hover-stay-time="100"><text>全部人员</text><text class="ui-value">{{customerEmployeeCount}}</text><text class="ui-hint">当前客户完整花名册</text></view>
+      <view class="site-status {{activeStage === 'pending' ? 'selected' : ''}}" bindtap="filterByStage" data-stage="pending" hover-class="brand-pressed" hover-stay-time="100"><text>待到岗</text><text class="ui-value">{{sitePendingCount + siteInterviewCount}}</text></view>
+      <view class="site-status success {{activeStage === 'active' ? 'selected' : ''}}" bindtap="filterByStage" data-stage="active" hover-class="brand-pressed" hover-stay-time="100"><text>在职员工</text><text class="ui-value">{{siteActiveCount}}</text></view>
+      <view class="site-status muted {{activeStage === 'left' ? 'selected' : ''}}" bindtap="filterByStage" data-stage="left" hover-class="brand-pressed" hover-stay-time="100"><text>已离职</text><text class="ui-value">{{siteLeftCount}}</text></view>
+    </view>
+  </view>
+
+  <view class="filter-panel">
+    <view class="filter-title"><text>快速筛选</text><text class="ui-hint">{{activeStageName}} · {{total}} 人</text></view>
+    <view class="vertical-filter-row compact" wx:if="{{channelOptions.length}}">
+      <view><text>招聘渠道</text><text class="ui-hint">当前客户内筛选</text></view>
+      <picker mode="selector" range="{{channelNames}}" value="{{channelIndex}}" bindchange="onChannelChange"><view class="vertical-picker">{{channelNames[channelIndex] || '全部招聘渠道'}} <text>⌄</text></view></picker>
+    </view>
+  </view>
+
+  <view class="search-box">
+    <text>⌕</text>
+    <input value="{{keyword}}" bindinput="onKeyword" bindconfirm="search" confirm-type="search" placeholder="姓名或手机号" />
+    <button hover-class="brand-pressed" class="mini-button" bindtap="search">查询</button>
+  </view>
+
+  <text class="page-note">{{activeCustomerName}} · {{activeStageName}} · 当前显示 {{total}} 人</text>
+
+  <view wx:if="{{loading}}" class="loading-state">正在加载员工数据...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadEmployees" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!employees.length}}" class="empty-state">当前条件下暂无员工</view>
+
+  <view wx:else class="employee-list">
+    <view wx:for="{{employees}}" wx:key="id" class="employee-card" bindtap="goDetail" data-id="{{item.id}}" hover-class="brand-pressed" hover-stay-time="100">
+      <view class="employee-head">
+        <view class="avatar">{{item.avatarText}}</view>
+        <view class="employee-primary">
+          <text>{{item.name}}</text>
+          <text class="ui-hint">{{item.customerName || '未分配客户单位'}}</text>
+        </view>
+        <view class="employee-statuses">
+          <text class="status-pill {{item.lifecycleTone}}">{{item.lifecycleText}}</text>
+        </view>
+      </view>
+      <view class="employee-grid">
+        <view><text>岗位</text><text class="ui-value">{{item.positionName || '-'}}</text></view>
+        <view><text>入职日期</text><text class="ui-value">{{item.hireDate || '-'}}</text></view>
+        <view><text>用工模式</text><text class="ui-value">{{item.employmentTypeName || '-'}}</text></view>
+        <view><text>项目</text><text class="ui-value">{{item.projectName || '-'}}</text></view>
+        <view><text>招聘渠道</text><text class="ui-value">{{item.recruitmentChannelName || item.channelSource || '-'}}</text></view>
+        <view><text>费用模式</text><text class="ui-value">{{item.feeModeName || item.feeMode || '-'}}</text></view>
+      </view>
+      <view class="employee-actions">
+        <button hover-class="brand-pressed" wx:if="{{item.isPending && canUpdate}}" catchtap="goOnboard" data-id="{{item.id}}" class="primary-action">确认入职</button>
+        <button hover-class="brand-pressed" wx:if="{{item.isPending && canUpdate}}" catchtap="handleArrivalResult" data-id="{{item.id}}" class="danger-action">未入职</button>
+        <button hover-class="brand-pressed" wx:if="{{item.isActive && canUpdate}}" catchtap="goEdit" data-id="{{item.id}}">编辑资料</button>
+        <button hover-class="brand-pressed" wx:if="{{item.isActive && canResign}}" catchtap="goResign" data-id="{{item.id}}" class="danger-action">一键办理离职</button>
+        <button hover-class="brand-pressed" wx:if="{{item.isLeft}}" catchtap="goDetail" data-id="{{item.id}}">查看离职档案</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{blacklistVisible}}" class="blacklist-mask" catchtap="closeBlacklist">
+  <view class="blacklist-sheet" catchtap="noop">
+    <view class="blacklist-sheet-head"><view><text>公司共享黑名单</text><text class="ui-hint">录入后全公司可见，身份证号仅用于加密核验</text></view><text class="blacklist-close" bindtap="closeBlacklist">×</text></view>
+    <view class="blacklist-field"><text>姓名 <text class="ui-required">*</text></text><input value="{{blacklistForm.personName}}" data-field="personName" bindinput="onBlacklistField" placeholder="请输入姓名" /></view>
+    <view class="blacklist-field"><text>身份证号码 <text class="ui-required">*</text></text><input value="{{blacklistForm.idCardNo}}" data-field="idCardNo" bindinput="onBlacklistField" maxlength="18" placeholder="请输入18位身份证号码" /></view>
+    <view class="blacklist-field"><text>手机号 <text class="ui-hint">选填</text></text><input value="{{blacklistForm.phone}}" data-field="phone" bindinput="onBlacklistField" type="number" maxlength="11" placeholder="可选填手机号" /></view>
+    <view class="blacklist-field"><text>黑名单原因 <text class="ui-required">*</text></text><textarea value="{{blacklistForm.blacklistReason}}" data-field="blacklistReason" bindinput="onBlacklistField" maxlength="500" placeholder="请填写客观、可核验的原因" /></view>
+    <view class="blacklist-actions"><button hover-class="brand-pressed" bindtap="closeBlacklist">取消</button><button hover-class="brand-pressed" class="danger-action" loading="{{blacklistSubmitting}}" disabled="{{blacklistSubmitting}}" bindtap="submitBlacklist">{{blacklistSubmitting ? '提交中...' : '确认录入'}}</button></view>
+  </view>
+</view>

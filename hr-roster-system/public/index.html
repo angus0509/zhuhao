@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>优企云数字化管理系统</title>
     <meta name="description" content="优企云数字化管理系统：统一管理客户项目、员工档案、工资预支和工资条。" />
-    <meta name="theme-color" content="#071a33" />
+    <meta name="theme-color" content="#33ac37" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="referrer" content="same-origin" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071a33'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' fill='%2346d7e4' text-anchor='middle' font-family='sans-serif'%3E优%3C/text%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" type="image/png" href="/assets/brand/youqiyun-icon-v2.png" />
+    <link rel="stylesheet" href="/styles.css?v=20261208-payroll-error-jump-1" />
     <link rel="stylesheet" href="/theme-next.css" />
     <link rel="stylesheet" href="/ui-polish.css" />
     <link rel="stylesheet" href="/layout-refine.css" />
-    <link rel="stylesheet" href="/design-system-unified.css" />
+    <link rel="stylesheet" href="/design-system-unified.css?v=20261203-cloud-workspace" />
     <script src="/motion-loader.js"></script>
   </head>
   <body>
@@ -27,41 +27,38 @@
     </noscript>
     <div id="loadingBar"></div>
     <section class="login-screen" id="loginScreen">
-      <form class="login-panel" id="loginForm" autocomplete="off">
-        <div class="brand-block login-brand">
-          <div class="brand-mark">优</div>
-          <div>
-            <strong>优企云数字化管理系统</strong>
-            <span>企业端 / 驻场端登录</span>
+      <div class="login-composition">
+        <div class="login-identity">
+          <div class="brand-block login-brand brand-logo-block">
+            <img class="brand-logo" src="/assets/brand/youqiyun-logo-v2.png" alt="优企云数字化管理系统" width="2172" height="724" decoding="async" />
+          </div>
+          <div class="login-art" aria-hidden="true">
+            <img class="login-cloud-art" src="/assets/brand/youqiyun-cloud-workspace.svg" alt="" width="520" height="470" decoding="async" />
           </div>
         </div>
-        <div>
-          <p class="eyebrow">Workforce Operations Cloud</p>
-          <h1>登录劳务运营中枢</h1>
-          <p class="login-copy">让项目、员工、驻厂与薪资在同一工作台高效流转。</p>
-        </div>
-        <label>
-          <span>账号</span>
-          <input name="username" autocomplete="off" required />
-        </label>
-        <label>
-          <span>密码</span>
-          <input name="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" required />
-        </label>
-        <p class="login-error-message hidden" id="loginError" role="alert" aria-live="assertive"></p>
-        <button class="primary-button" id="loginSubmitButton" type="submit">登录系统</button>
-        <p class="login-hint">请输入管理员分配的账号和密码；请勿向他人泄露登录凭证。</p>
-      </form>
+        <form class="login-panel" id="loginForm" autocomplete="off">
+          <div>
+            <h1>账号登录</h1>
+          </div>
+          <label>
+            <span>账号</span>
+            <input name="username" autocomplete="off" required />
+          </label>
+          <label>
+            <span>密码</span>
+            <input name="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" required />
+          </label>
+          <p class="login-error-message hidden" id="loginError" role="alert" aria-live="assertive"></p>
+          <button class="primary-button" id="loginSubmitButton" type="submit">登录系统</button>
+          <p class="login-hint">请输入管理员分配的账号和密码；请勿向他人泄露登录凭证。</p>
+        </form>
+      </div>
     </section>
 
     <div class="app-shell">
       <aside class="sidebar">
-        <div class="brand-block">
-          <div class="brand-mark">优</div>
-          <div>
-            <strong>优企云数字化管理系统</strong>
-            <span>企业人力资源服务平台</span>
-          </div>
+        <div class="brand-block brand-logo-block">
+          <img class="brand-logo" src="/assets/brand/youqiyun-logo-v2.png" alt="优企云数字化管理系统" width="2172" height="724" decoding="async" />
         </div>
 
         <nav class="nav-stack" id="primaryNavigation" aria-label="主导航"></nav>
@@ -152,7 +149,7 @@
             <div class="panel-head">
               <div>
                 <h2>员工花名册</h2>
-                <p>入职、调岗、证件与离职状态</p>
+                <p class="desktop-intro">入职、调岗、证件与离职状态</p>
               </div>
               <div class="panel-head-actions">
                 <a class="export-link" id="exportLink" href="/api/export/employees.csv" data-action-perm="employee:export">导出 CSV</a>
@@ -282,7 +279,7 @@
                 <span></span>
               </div>
               <h2>选择员工</h2>
-              <p>右侧展示基础信息、任职记录和证件资料。</p>
+              <p class="desktop-intro">右侧展示基础信息、任职记录和证件资料。</p>
             </div>
             <div class="detail-content hidden" id="detailContent"></div>
           </aside>
@@ -333,7 +330,7 @@
         <section class="module-view hidden" id="permissionsView">
           <div class="module-hero permission-hero"><div><p class="eyebrow">ROLE & DATA SCOPE</p><h2>权限管理</h2><p>角色定义、账号管理与项目授权。</p></div><button id="createPermissionUserButton" class="primary-button hidden" type="button">新增账号</button></div>
           <div class="role-card-grid" id="permissionRoleCards"></div>
-          <div class="business-panel"><div class="panel-head"><div><h3>系统账号</h3><p>角色 · 授权项目</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>姓名/账号</th><th>手机号</th><th>角色</th><th>授权项目</th><th>状态</th><th>操作</th></tr></thead><tbody id="permissionUserTableBody"></tbody></table></div></div>
+          <div class="business-panel"><div class="panel-head"><div><h3>系统账号</h3><p class="desktop-intro">角色 · 授权项目</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>姓名/账号</th><th>手机号</th><th>角色</th><th>授权项目</th><th>状态</th><th>操作</th></tr></thead><tbody id="permissionUserTableBody"></tbody></table></div></div>
         </section>
 
         <section class="module-view hidden" id="projectsView">
@@ -348,7 +345,7 @@
             <span class="collab-arrow" aria-hidden="true">→</span>
             <div class="collab-step"><span class="collab-mark">04</span><div><strong>在职管理</strong><small>预支、工资条与离职</small></div></div>
           </div>
-          <div class="business-grid project-business-grid"><article class="business-panel"><div class="panel-head"><div><h3>客户单位</h3><p>合作项目与在岗规模</p></div></div><div id="clientCards" class="entity-cards"></div></article><article class="business-panel"><div class="panel-head"><div><h3>项目运营状态</h3><p>在岗人数与资金状态</p></div><strong class="panel-hint">点击卡片可快捷操作</strong></div><div id="projectCards" class="entity-cards project-health-list"></div></article></div>
+          <div class="business-grid project-business-grid"><article class="business-panel"><div class="panel-head"><div><h3>客户单位</h3><p class="desktop-intro">合作项目与在岗规模</p></div></div><div id="clientCards" class="entity-cards"></div></article><article class="business-panel"><div class="panel-head"><div><h3>项目运营状态</h3><p class="desktop-intro">在岗人数与资金状态</p></div><strong class="panel-hint">点击卡片可快捷操作</strong></div><div id="projectCards" class="entity-cards project-health-list"></div></article></div>
         </section>
 
         <section class="module-view hidden" id="talentsView">
@@ -419,7 +416,7 @@
           <section class="payroll-workspace-panel" data-payroll-workspace-panel="overview">
             <div class="mini-kpis payroll-overview-kpis" id="payrollKpis"></div>
             <div class="payroll-overview-grid">
-              <article class="business-panel payroll-recent-panel"><div class="panel-head"><div><h3>最近工资条</h3><p>优先关注发放和签收进度</p></div><button class="text-button" type="button" data-payroll-workspace-tab="records">查看全部</button></div><div id="payrollRecentBatches" class="payroll-recent-batches"></div></article>
+              <article class="business-panel payroll-recent-panel"><div class="panel-head"><div><h3>最近工资条</h3><p class="desktop-intro">优先关注发放和签收进度</p></div><button class="text-button" type="button" data-payroll-workspace-tab="records">查看全部</button></div><div id="payrollRecentBatches" class="payroll-recent-batches"></div></article>
               <aside class="business-panel payroll-task-panel"><div class="panel-head"><div><h3>我的待办</h3><p>点击直接进入对应记录</p></div></div><div id="payrollOverviewTasks" class="payroll-overview-tasks"></div><div class="payroll-quick-actions"><button type="button" data-office-action="payroll-create" data-action-perm="payroll:manage">导入工资条表格</button><button type="button" data-payroll-workspace-tab="records">发放记录</button><button type="button" data-payroll-workspace-tab="disputes">处理异议</button></div></aside>
             </div>
           </section>
@@ -439,7 +436,7 @@
 
         <section class="module-view hidden" id="recruitmentSourcesView">
           <div class="module-hero"><div><p class="eyebrow">RECRUITMENT CHANNEL</p><h2>招聘渠道管理</h2><p>统一管理员工登记使用的招聘渠道，网页端与小程序使用同一套数据。</p></div><div class="hero-actions"><button class="primary-button" id="createChannelButton" type="button" data-action-perm="employee:create">新增招聘渠道</button></div></div>
-          <article class="business-panel channel-ledger-panel"><div class="panel-head"><div><h3>招聘渠道台账</h3><p>渠道、员工、客户单位和费用模式形成完整关联，统计结果受账号数据权限控制</p></div><div class="channel-summary" id="channelSummary"></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>渠道名称</th><th>关联员工</th><th>客户单位</th><th>费用模式</th><th>状态</th><th>操作</th></tr></thead><tbody id="channelTableBody"></tbody></table></div></article>
+          <article class="business-panel channel-ledger-panel"><div class="panel-head"><div><h3>招聘渠道台账</h3><p class="desktop-intro">渠道、员工、客户单位和费用模式形成完整关联，统计结果受账号数据权限控制</p></div><div class="channel-summary" id="channelSummary"></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>渠道名称</th><th>关联员工</th><th>客户单位</th><th>费用模式</th><th>状态</th><th>操作</th></tr></thead><tbody id="channelTableBody"></tbody></table></div></article>
         </section>
 
         <section class="dashboard-view hidden" id="dashboardView">
@@ -476,7 +473,7 @@
           <div class="panel-head">
             <div>
               <h2>操作日志</h2>
-              <p>记录员工、工资条和账号权限等关键操作</p>
+              <p class="desktop-intro">记录员工、工资条和账号权限等关键操作</p>
             </div>
             <button class="secondary-button" id="auditRefreshButton" type="button">刷新</button>
           </div>
@@ -1160,7 +1157,7 @@
     <script src="/js/core/employee-batch.js" defer></script>
     <script src="/js/core/utils.js" defer></script>
     <script src="/js/core/api.js?v=20260923-1" defer></script>
-    <script src="/js/core/confirm-dialog.js" defer></script>
+    <script src="/js/core/confirm-dialog.js?v=20261208-confirm-chain-1" defer></script>
     <script src="/js/core/form-submit.js" defer></script>
     <script src="/js/core/employee-bind-code.js" defer></script>
     <script src="/js/core/navigation-groups.js" defer></script>
@@ -1176,6 +1173,6 @@
     <script src="/js/core/payroll-column-mapping.js" defer></script>
     <script src="/js/core/payroll-workbench.js" defer></script>
     <script src="/interaction-polish.js" defer></script>
-    <script src="/app.js?v=20260923-1" defer></script>
+    <script src="/app.js?v=20261208-payroll-detail-pagination-1" defer></script>
   </body>
 </html>

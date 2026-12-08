@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "工资条发放",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "employee-payslip-list": "/components/employee-payslip-list/index"
+  }
+}

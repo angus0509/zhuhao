@@ -1,0 +1,67 @@
+.advance-page-head { align-items: flex-start; }
+.record-button { flex:none; min-height:68rpx; margin:4rpx 0 0; padding:0 22rpx; color:#fff; border-radius:15rpx; background:linear-gradient(135deg,#107f9a,#18b7c2); box-shadow:0 12rpx 26rpx rgba(16,127,154,.2); font-size:23rpx; font-weight:750; line-height:68rpx; }
+
+.advance-summary { display:grid; grid-template-columns:repeat(2,1fr); gap:12rpx; margin-bottom:18rpx; }
+.advance-summary view { position:relative; overflow:hidden; min-width:0; padding:23rpx 18rpx; border:1rpx solid rgba(103,207,216,.18); border-radius:22rpx; color:#fff; background:linear-gradient(145deg,#071a32,#0d3d60); box-shadow:0 16rpx 36rpx rgba(7,30,53,.15); }
+.advance-summary view:nth-child(2) { background:linear-gradient(145deg,#0a4668,#0e7c91); }
+.advance-summary view:last-child { background:linear-gradient(145deg,#0b5775,#16a8b7); }
+.advance-summary text,.advance-summary .ui-value { display:block; }
+.advance-summary text { color: #606266; font-size:19rpx; }
+.advance-summary .ui-value { overflow:hidden; margin-top:11rpx; font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size:31rpx; text-overflow:ellipsis; white-space:nowrap; }
+
+.month-ledger-filter { display:flex; align-items:center; gap:14rpx; margin-bottom:22rpx; padding:18rpx 20rpx; border:1rpx solid #dce8ee; border-radius:18rpx; background:#fff; box-shadow:0 10rpx 26rpx rgba(13,39,66,.045); }
+.month-ledger-filter picker { flex:1; }
+.month-ledger-filter picker view { display:flex; align-items:center; justify-content:space-between; gap:18rpx; }
+.month-ledger-filter text { color:#718296; font-size:22rpx; }
+.month-ledger-filter .ui-value { color: #303133; font-size:26rpx; }
+.month-ledger-filter button { flex:none; min-height:60rpx; margin:0; padding:0 18rpx; border:1rpx solid #b9d7df; border-radius:13rpx; color: #217626; background:#eef8f9; font-size:21rpx; line-height:60rpx; }
+
+.record-panel { margin-bottom:24rpx; padding:26rpx; border:1rpx solid rgba(35,176,188,.25); border-radius:25rpx; background:rgba(255,255,255,.98); box-shadow:0 18rpx 42rpx rgba(9,49,72,.1); }
+.record-panel-head,.ledger-heading { display:flex; align-items:center; justify-content:space-between; gap:18rpx; }
+.record-panel-head { margin-bottom:12rpx; padding-bottom:20rpx; border-bottom:1rpx solid #e7eff3; }
+.record-panel-head view>text,.ledger-heading view>text { display:block; color: #303133; font-size:29rpx; font-weight:800; }
+.record-panel-head .ui-hint,.ledger-heading .ui-hint { display:block; margin-top:6rpx; color:#7e92a2; font-size:20rpx; }
+.record-panel-head>text { padding:8rpx 14rpx; color: #217626; border-radius:999rpx; background:#edf3f6; font-size:21rpx; }
+
+.record-field { padding:16rpx 0; }
+.record-field>text { display:block; margin-bottom:10rpx; color: #303133; font-size:24rpx; font-weight:700; }
+.record-input,.money-input,.record-field textarea { width:100%; border:1rpx solid #d7e3eb; border-radius:14rpx; color: #303133; background:#f7fafb; font-size:27rpx; }
+.record-input { height:76rpx; display:flex; align-items:center; padding:0 18rpx; }
+.record-input.placeholder { color:#95a7b4; }
+.money-input { height:78rpx; display:flex; align-items:center; padding:0 18rpx; }
+.money-input>text { flex:none; color: #217626; font-size:31rpx; font-weight:800; }
+.money-input input { flex:1; height:74rpx; padding-left:12rpx; font-size:29rpx; }
+.record-field textarea { min-height:140rpx; padding:17rpx; line-height:1.55; }
+.record-time-grid { display:grid; grid-template-columns:1fr .72fr; gap:14rpx; }
+.employee-context { display:grid; grid-template-columns:1fr 1fr; gap:10rpx; padding:16rpx; border:1rpx solid #dbe9ed; border-radius:15rpx; background:#f0f8f9; }
+.employee-context view { min-width:0; }
+.employee-context text { display:block; color:#78909f; font-size:19rpx; }
+.employee-context .ui-value { display:block; overflow:hidden; margin-top:6rpx; color: #303133; font-size:22rpx; text-overflow:ellipsis; white-space:nowrap; }
+.record-tip { display:block; margin:4rpx 0 18rpx; color: #606266; font-size:20rpx; line-height:1.55; }
+
+.ledger-heading { margin:6rpx 2rpx 18rpx; }
+.ledger-heading .ui-value { color: #217626; font-size:23rpx; }
+.advance-list { display:grid; gap:18rpx; }
+.advance-card { padding:25rpx; border:1rpx solid #dce6ee; border-radius:24rpx; background:#fff; box-shadow:0 14rpx 34rpx rgba(13,39,66,.055); }
+.advance-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18rpx; }
+.advance-head view { flex:1; min-width:0; }
+.advance-head text,.advance-head .ui-hint { display:block; }
+.advance-head view>text { font-size:30rpx; font-weight:800; }
+.advance-head .ui-hint { overflow:hidden; margin-top:7rpx; color:#718296; font-size:21rpx; text-overflow:ellipsis; white-space:nowrap; }
+.advance-time,.recorded-by { display:flex; justify-content:space-between; gap:22rpx; margin-top:18rpx; color:#718296; font-size:22rpx; }
+.advance-time .ui-value,.recorded-by .ui-value { color: #303133; font-weight:700; }
+.amount-row { display:grid; grid-template-columns:1fr 1fr; gap:18rpx; margin-top:20rpx; padding:20rpx; border:1rpx solid #e0e8ee; border-radius:17rpx; background:#f4f8fa; }
+.amount-row text,.amount-row .ui-value { display:block; }
+.amount-row text { color:#718296; font-size:20rpx; }
+.amount-row .ui-value { margin-top:8rpx; color: #303133; font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size:28rpx; }
+.amount-row .danger-money { color:#d9504a; }
+.reason-line { display:flex; justify-content:space-between; gap:24rpx; margin-top:19rpx; }
+.reason-line text { color:#718296; }
+.reason-line .ui-value { flex:1; color: #303133; text-align:right; word-break:break-all; }
+.action-row { display:flex; justify-content:flex-end; margin-top:20rpx; padding-top:18rpx; border-top:1rpx solid #e4edf3; }
+
+@media (max-width:360px) { .advance-summary { grid-template-columns:1fr 1fr; } }
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";

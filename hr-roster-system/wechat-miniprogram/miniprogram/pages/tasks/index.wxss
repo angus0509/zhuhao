@@ -1,0 +1,52 @@
+.task-center-page { padding-bottom: 50rpx; }
+.task-head { align-items: center; }
+.task-total { min-width: 96rpx; padding: 16rpx; border-radius: 20rpx; color: #e7ffff; background: #0b6078; text-align: center; }
+.task-total .ui-value,.task-total text { display: block; }
+.task-total .ui-value { font-size: 38rpx; }
+.task-total text { font-size: 18rpx; }
+.type-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 10rpx; margin: 22rpx 0; padding: 8rpx; border-radius: 18rpx; background: #e6eef3; }
+.type-tabs view { padding: 18rpx 8rpx; border-radius: 14rpx; color: #667c8e; font-size: 21rpx; text-align: center; }
+.type-tabs .active { color: #fff; background: #0d7184; font-weight: 800; }
+.task-list { display: flex; flex-direction: column; gap: 18rpx; }
+.task-card { padding: 26rpx; border: 1rpx solid #dce7ee; border-left: 7rpx solid #cb8a2d; border-radius: 22rpx; background: #fff; box-shadow: 0 12rpx 28rpx rgba(13,48,72,.07); }
+.task-card.danger { border-left-color: #d8504a; }
+.task-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
+.task-card-head view { min-width: 0; }
+.task-card-head .ui-value,.task-kind,.task-desc { display: block; }
+.task-kind { margin-bottom: 7rpx; color: #217626; font-size: 18rpx; letter-spacing: 2rpx; }
+.task-card-head .ui-value { color: #303133; font-size: 28rpx; }
+.status-pill { flex-shrink: 0; padding: 7rpx 13rpx; border-radius: 999rpx; color: #a45c18; background: #fff1dc; font-size: 18rpx; }
+.task-desc { margin: 16rpx 0; color: #6f8292; font-size: 22rpx; line-height: 1.55; }
+.employee-context { display: flex; align-items: center; gap: 14rpx; margin: 18rpx 0; padding: 16rpx; border-radius: 16rpx; background: #f2f7fa; }
+.employee-context .avatar { width: 54rpx; height: 54rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 16rpx; color: #eaffff; background: #0d7184; font-weight: 900; }
+.employee-context view:nth-child(2) { flex: 1; min-width: 0; }
+.employee-context .ui-value,.employee-context .ui-hint { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.employee-context .ui-value { color: #303133; }
+.employee-context .ui-hint { margin-top: 5rpx; color: #7b8d9b; font-size: 19rpx; }
+.employee-context > text { color: #217626; font-size: 20rpx; }
+.primary-button { width: 100%; margin: 0; }
+
+/* 待办处理页大字操作模式 */
+.task-center-page { padding-bottom: 64rpx; }
+.task-head { gap: 24rpx; }
+.task-total { min-width: 118rpx; padding: 20rpx; border-radius: 24rpx; }
+.task-total .ui-value { font-size: 46rpx; }
+.task-total text { margin-top: 4rpx; font-size: 22rpx; }
+.type-tabs { gap: 12rpx; margin: 28rpx 0; padding: 10rpx; border-radius: 22rpx; }
+.type-tabs view { min-height: 82rpx; display: flex; align-items: center; justify-content: center; padding: 18rpx 10rpx; border-radius: 17rpx; font-size: 25rpx; }
+.task-list { gap: 22rpx; }
+.task-card { padding: 32rpx; border-left-width: 8rpx; border-radius: 28rpx; }
+.task-card-head { gap: 18rpx; }
+.task-kind { margin-bottom: 9rpx; font-size: 21rpx; }
+.task-card-head .ui-value { font-size: 32rpx; line-height: 1.35; }
+.task-desc { margin: 20rpx 0; font-size: 26rpx; line-height: 1.65; }
+.employee-context { gap: 18rpx; margin: 22rpx 0; padding: 20rpx; border-radius: 20rpx; }
+.employee-context .avatar { width: 64rpx; height: 64rpx; border-radius: 18rpx; font-size: 28rpx; }
+.employee-context .ui-value { font-size: 29rpx; }
+.employee-context .ui-hint { margin-top: 7rpx; font-size: 23rpx; }
+.employee-context > text { font-size: 24rpx; }
+.primary-button { min-height: 96rpx; font-size: 30rpx; }
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";

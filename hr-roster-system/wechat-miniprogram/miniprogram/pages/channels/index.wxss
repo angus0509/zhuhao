@@ -1,0 +1,39 @@
+.channel-overview { display: grid; grid-template-columns: repeat(3,1fr); gap: 12rpx; margin-bottom: 20rpx; }
+.channel-overview view { padding: 20rpx 12rpx; border: 1rpx solid #d9e5ec; border-radius: 18rpx; background: #fff; text-align: center; }
+.channel-overview text,.channel-overview .ui-value { display: block; }
+.channel-overview text { color: #718498; font-size: 20rpx; }
+.channel-overview .ui-value { margin-top: 7rpx; color: #303133; font-size: 35rpx; }
+.channel-list { display: grid; gap: 18rpx; }
+.channel-card { position: relative; overflow: hidden; padding: 26rpx; border: 1rpx solid #d7e4eb; border-radius: 24rpx; background: #fff; box-shadow: 0 14rpx 34rpx rgba(13,39,66,.06); }
+.channel-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6rpx; background: linear-gradient(#18b8c8,#226ee5); }
+.channel-head { display: flex; justify-content: space-between; gap: 16rpx; }
+.channel-head view text,.channel-head view .ui-hint { display: block; }
+.channel-head view text { color: #303133; font-size: 31rpx; font-weight: 850; }
+.channel-head view .ui-hint { margin-top: 7rpx; color: #74889a; font-size: 20rpx; }
+.channel-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; margin: 22rpx 0; }
+.channel-metrics view { padding: 17rpx; border-radius: 16rpx; background: #f0f7f9; }
+.channel-metrics text,.channel-metrics .ui-value,.channel-metrics .ui-hint { display: block; }
+.channel-metrics text { color: #718498; font-size: 19rpx; }
+.channel-metrics .ui-value { margin-top: 4rpx; color: #303133; font-size: 31rpx; }
+.channel-metrics .ui-hint { margin-top: 4rpx; overflow: hidden; color: #718498; font-size: 18rpx; text-overflow: ellipsis; white-space: nowrap; }
+.channel-line { display: grid; grid-template-columns: 120rpx 1fr; gap: 12rpx; padding: 10rpx 0; border-top: 1rpx solid #edf1f4; }
+.channel-line text { color: #718498; font-size: 21rpx; }
+.channel-line .ui-value { overflow: hidden; color: #303133; font-size: 22rpx; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.channel-action { display: block; margin-top: 17rpx; color: #217626; font-size: 22rpx; text-align: right; }
+.detail-mask { position: fixed; z-index: 50; inset: 0; display: flex; align-items: flex-end; background: rgba(4,18,32,.48); }
+.detail-sheet { width: 100%; max-height: 78vh; padding: 28rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); border-radius: 28rpx 28rpx 0 0; background: #f5f8fa; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4rpx 22rpx; }
+.sheet-head view text,.sheet-head view .ui-hint { display: block; }
+.sheet-head view text { color: #303133; font-size: 34rpx; font-weight: 850; }
+.sheet-head view .ui-hint { margin-top: 5rpx; color: #718498; font-size: 21rpx; }
+.sheet-head > text { padding: 8rpx 16rpx; color: #607589; font-size: 38rpx; }
+.employee-scroll { max-height: 61vh; }
+.linked-employee { display: flex; justify-content: space-between; gap: 18rpx; margin-bottom: 12rpx; padding: 20rpx; border: 1rpx solid #dce6ed; border-radius: 17rpx; background: #fff; }
+.linked-employee view text,.linked-employee view .ui-value,.linked-employee view .ui-hint { display: block; }
+.linked-employee view text { color: #303133; font-size: 27rpx; font-weight: 800; }
+.linked-employee view .ui-value { color: #303133; font-size: 22rpx; text-align: right; }
+.linked-employee view .ui-hint { margin-top: 6rpx; color: #718498; font-size: 19rpx; }
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";

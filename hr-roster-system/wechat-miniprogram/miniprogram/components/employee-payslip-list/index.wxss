@@ -1,0 +1,25 @@
+/* miniprogram/components/employee-payslip-list/index.wxss：筛选并列，列表与首页保持相同边距。 */
+@import "../../styles/employee-theme.wxss";
+.page-title { font-size: 36rpx; }
+.payslip-filters { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.filter-picker { flex: 1; min-width: 0; }
+.year-value { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; min-height: 80rpx; box-sizing: border-box; padding: 16rpx 22rpx; border: 1rpx solid var(--brand-line); border-radius: 16rpx; color: var(--brand-ink); background: #fff; font-size: 26rpx; }
+.filter-arrow { color: var(--brand-action); }
+.empty-panel { margin-top: 24rpx; padding: 64rpx 28rpx; text-align: center; }
+.empty-mark { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; margin: 0 auto 20rpx; border-radius: 20rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 32rpx; }
+.empty-panel .employee-caption { margin-top: 12rpx; }
+.payslip-list { display: flex; flex-direction: column; gap: 20rpx; margin-top: 24rpx; }
+.payslip-card { transition: background-color 150ms ease, transform 150ms ease; }
+.card-top, .net-row { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; }
+.card-period, .amount-copy { min-width: 0; }
+.salary-month { display: block; font-size: 36rpx; font-weight: 600; }
+.project-name { margin-top: 4rpx; overflow-wrap: anywhere; }
+.state-pill { flex-shrink: 0; padding: 6rpx 14rpx; border-radius: 999rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 22rpx; }
+.state-pill.warning { color: #8b5712; background: #fff3dc; }
+.state-pill.danger { color: #b3443b; background: #fff0f0; }
+.net-row { margin-top: 22rpx; padding-top: 20rpx; border-top: 1rpx solid var(--brand-line); }
+.net-amount { display: block; margin-top: 4rpx; font-size: 40rpx; font-weight: 600; overflow-wrap: anywhere; }
+.open-arrow { color: var(--brand-action); font-size: 32rpx; }
+.load-more { justify-content: center; }
+.list-end { padding: 12rpx 0; color: var(--brand-muted); font-size: 24rpx; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .payslip-card { transition: none; transform: none; } }

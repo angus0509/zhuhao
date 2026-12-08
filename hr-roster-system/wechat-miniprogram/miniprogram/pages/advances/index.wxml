@@ -1,0 +1,79 @@
+<view wx:if="{{!identityReady}}" class="manager-ui page-shell role-resolving"><view class="loading-state">正在确认账号权限...</view></view>
+<employee-empty-panel
+  wx:elif="{{employeeMode}}"
+  kicker="MESSAGE CENTER"
+  title="暂无新消息"
+  description="工资条发布、签收和人事通知将在这里提醒你。"
+  icon="信"
+/>
+<view wx:else class="manager-ui page-shell tab-page">
+  <view class="page-head advance-page-head">
+    <view>
+      <text class="brand-intro page-kicker">ONSITE ADVANCE LEDGER</text>
+      <text class="page-title">驻厂预支记录</text>
+      <text class="page-note brand-intro">记录预支时间、金额、用途与客户项目</text>
+    </view>
+    <button hover-class="brand-pressed" wx:if="{{canCreate}}" class="record-button" bindtap="openRecordForm">＋ 登记预支</button>
+  </view>
+
+  <view class="advance-summary">
+    <view><text>本月笔数</text><text class="ui-value">{{todayCount}}</text></view>
+    <view><text>预支总额</text><text class="ui-value money">{{todayAmountText}}</text></view>
+    <view><text>已扣回</text><text class="ui-value money">{{recoveredAmountText}}</text></view>
+    <view><text>未结余额</text><text class="ui-value money">{{outstandingText}}</text></view>
+  </view>
+
+  <view class="month-ledger-filter">
+    <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+      <view><text>台账月份</text><text class="ui-value">{{monthLabel}}</text></view>
+    </picker>
+    <button hover-class="brand-pressed" bindtap="showAllMonths">全部月份</button>
+  </view>
+
+  <view wx:if="{{showRecordForm}}" class="record-panel">
+    <view class="record-panel-head"><view><text>现场预支登记</text><text class="ui-hint">登记后直接计入未结余额</text></view><text bindtap="closeRecordForm">关闭</text></view>
+    <view class="record-field">
+      <text>在职员工 *</text>
+      <picker range="{{employeeNames}}" value="{{employeeIndex}}" bindchange="onEmployeeChange">
+        <view class="record-input {{employeeIndex < 0 ? 'placeholder' : ''}}">{{employeeIndex >= 0 ? employeeNames[employeeIndex] : '请选择员工'}}</view>
+      </picker>
+    </view>
+    <view wx:if="{{employeeIndex >= 0}}" class="employee-context">
+      <view><text>客户单位</text><text class="ui-value">{{selectedEmployee.customerName || '-'}}</text></view>
+      <view><text>所属项目</text><text class="ui-value">{{selectedEmployee.projectName || '暂未关联项目'}}</text></view>
+    </view>
+    <view class="record-time-grid">
+      <view class="record-field"><text>预支日期 *</text><picker mode="date" value="{{recordForm.advanceDate}}" bindchange="onAdvanceDateChange"><view class="record-input">{{recordForm.advanceDate}}</view></picker></view>
+      <view class="record-field"><text>预支时间 *</text><picker mode="time" value="{{recordForm.advanceTime}}" bindchange="onAdvanceTimeChange"><view class="record-input">{{recordForm.advanceTime}}</view></picker></view>
+    </view>
+    <view class="record-field">
+      <text>预支金额 *</text>
+      <view class="money-input"><text>¥</text><input type="digit" value="{{recordForm.applyAmount}}" data-field="applyAmount" bindinput="onRecordField" placeholder="请输入金额" /></view>
+    </view>
+    <view class="record-field">
+      <text>预支用途 *</text>
+      <textarea value="{{recordForm.purpose}}" data-field="purpose" bindinput="onRecordField" maxlength="255" placeholder="如：生活费、交通费、住宿押金、紧急支出" />
+    </view>
+    <text class="record-tip">单笔不超过2000元，员工未结余额与本次登记合计不超过3000元。</text>
+    <button hover-class="brand-pressed" class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitRecord">{{submitting ? '正在保存...' : '保存预支记录'}}</button>
+  </view>
+
+  <view class="ledger-heading"><view><text>预支台账</text><text class="ui-hint">{{monthLabel}} · 按预支时间倒序</text></view><text class="ui-value">{{rows.length}} 笔</text></view>
+  <view wx:if="{{partialWarning}}" class="error-state">{{partialWarning}}</view>
+  <view wx:if="{{loading}}" class="loading-state">正在加载预支记录...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadData" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!rows.length}}" class="empty-state">暂无驻厂预支记录</view>
+  <view wx:else class="advance-list">
+    <view wx:for="{{rows}}" wx:key="id" class="advance-card">
+      <view class="advance-head"><view><text>{{item.employeeName}}</text><text class="ui-hint">{{item.customerName || '未关联客户'}} · {{item.projectName || '未关联具体项目'}}</text></view><text class="status-pill {{item.statusTone}}">{{item.statusText}}</text></view>
+      <view class="advance-time"><text>预支时间</text><text class="ui-value">{{item.advanceAtText}}</text></view>
+      <view class="amount-row"><view><text>预支金额</text><text class="ui-value money">{{item.applyAmountText}}</text></view><view><text>未结余额</text><text class="ui-value money danger-money">{{item.outstandingText}}</text></view></view>
+      <view class="reason-line"><text>用途</text><text class="ui-value">{{item.applyReason || '-'}}</text></view>
+      <view class="recorded-by"><text>登记人</text><text class="ui-value">{{item.recordedByText}}</text></view>
+      <view wx:if="{{(item.advanceStatus == 1 && canApprove) || (item.advanceStatus == 2 && canPay)}}" class="action-row">
+        <button hover-class="brand-pressed" wx:if="{{item.advanceStatus == 1 && canApprove}}" class="mini-button" loading="{{busyId == item.id}}" data-id="{{item.id}}" bindtap="approve">审批历史记录</button>
+        <button hover-class="brand-pressed" wx:if="{{item.advanceStatus == 2 && canPay}}" class="mini-button" loading="{{busyId == item.id}}" data-id="{{item.id}}" bindtap="pay">完成历史放款</button>
+      </view>
+    </view>
+  </view>
+</view>

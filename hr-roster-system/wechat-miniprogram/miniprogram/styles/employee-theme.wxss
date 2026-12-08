@@ -1,0 +1,25 @@
+/* miniprogram/styles/employee-theme.wxss：员工隔离组件使用纯类选择器，避免页面主题规则被微信忽略。 */
+.employee-portal, .employee-profile, .payslip-portal {
+  --brand-font: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --brand: #33ac37; --brand-action: #217626; --brand-soft: #ebf7eb;
+  --brand-selected: #e2f3e3; --brand-pressed: #c5e8c7;
+  --brand-ink: #303133; --brand-muted: #606266; --brand-line: #e8ecef; --brand-paper: #f7f9fc;
+  box-sizing: border-box; min-height: calc(100vh - 88px);
+  padding: 28rpx 28rpx calc(136rpx + env(safe-area-inset-bottom));
+  color: var(--brand-ink); background: var(--brand-paper); font-family: var(--brand-font); line-height: 1.5;
+}
+.employee-card { box-sizing: border-box; width: 100%; padding: 28rpx; border: 1rpx solid var(--brand-line); border-radius: 24rpx; background: #fff; }
+.employee-title { display: block; color: var(--brand-ink); font-size: 30rpx; font-weight: 600; line-height: 1.4; }
+.employee-caption { display: block; color: var(--brand-muted); font-size: 24rpx; line-height: 1.55; }
+.employee-status { flex-shrink: 0; padding: 6rpx 16rpx; border-radius: 999rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 22rpx; font-weight: 500; line-height: 1.5; }
+.employee-status.neutral { color: var(--brand-muted); background: #f0f2f4; }
+.employee-button { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100% !important; max-width: none !important; min-height: 88rpx; margin: 0; padding: 20rpx 24rpx; border: 0; border-radius: 16rpx; color: #fff; background: var(--brand-action); font-family: var(--brand-font); font-size: 28rpx; font-weight: 600; line-height: 1.5; text-align: left; transition: background-color 150ms ease, transform 150ms ease; }
+.employee-button::after { border: 0; }
+.employee-arrow { flex-shrink: 0; font-size: 30rpx; font-weight: 400; line-height: 1; }
+.employee-button.secondary { color: var(--brand-action); background: var(--brand-soft); }
+.employee-button.danger { color: #b3443b; background: #fff0f0; justify-content: center; }
+.employee-button.is-disabled { color: var(--brand-muted); background: var(--brand-line); }
+.portal-state, .profile-state { padding: 100rpx 24rpx; color: var(--brand-muted); font-size: 28rpx; text-align: center; }
+.portal-state.error, .profile-state.error { color: #b3443b; }
+.employee-button.brand-pressed, .employee-card.brand-pressed, .brand-pressed { color: var(--brand-action); background: var(--brand-pressed); transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .employee-button, .brand-pressed { transition: none; transform: none; } }

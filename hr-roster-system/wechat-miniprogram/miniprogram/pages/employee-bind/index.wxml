@@ -1,0 +1,37 @@
+<view class="bind-page">
+  <view class="bind-header">
+    <image class="brand-logo" src="/assets/brand/youqiyun-logo-v2.png" mode="aspectFit" aria-label="优企云" />
+    <text class="bind-title">员工身份验证</text>
+    <text class="bind-subtitle">首次登录需要确认本人身份，验证通过后账号将与员工档案安全绑定。</text>
+  </view>
+
+  <view class="bind-card">
+    <view wx:if="{{mode === 'phone'}}" class="matched-employee">
+      <text class="matched-label">已匹配员工档案</text>
+      <text class="matched-name">{{maskedName || '员工本人'}}</text>
+      <text class="matched-note">请填写身份证后六位完成验证</text>
+    </view>
+
+    <label wx:if="{{mode === 'code'}}" class="field">
+      <text>员工姓名</text>
+      <input value="{{name}}" bindinput="onName" maxlength="30" placeholder="请输入档案中的姓名" confirm-type="next" />
+    </label>
+    <label wx:if="{{mode === 'phone'}}" class="field">
+      <text>身份证后六位</text>
+      <input value="{{idCardLast6}}" bindinput="onIdCardLast6" maxlength="6" placeholder="仅填写后六位，字母请大写" confirm-type="next" />
+    </label>
+    <label wx:if="{{mode === 'code'}}" class="field">
+      <text>一次性绑定码</text>
+      <input value="{{bindCode}}" bindinput="onBindCode" type="number" maxlength="6" placeholder="请输入HR提供的六位绑定码" confirm-type="done" bindconfirm="submit" />
+    </label>
+
+    <text wx:if="{{error}}" class="bind-error" role="alert">{{error}}</text>
+    <button hover-class="brand-pressed" class="primary-button" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">确认绑定并登录</button>
+    <button hover-class="brand-pressed" class="secondary-button" disabled="{{loading}}" bindtap="cancel">返回登录</button>
+  </view>
+
+  <view class="security-note">
+    <text class="security-title">隐私保护</text>
+    <text>页面不会展示完整手机号、身份证号或工资金额。绑定失败请联系驻厂专员或HR核对员工档案。</text>
+  </view>
+</view>

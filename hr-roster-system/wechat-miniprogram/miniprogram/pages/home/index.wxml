@@ -1,0 +1,42 @@
+<view wx:if="{{!identityReady}}" class="manager-ui page-shell role-resolving"><view class="loading-state">正在确认账号权限...</view></view>
+<employee-home-panel wx:elif="{{employeeMode}}" id="employeeHomePanel" />
+<view wx:else class="manager-ui page-shell tab-page onsite-fast-home">
+  <image class="brand-logo page-brand" src="/assets/brand/youqiyun-logo-v2.png" mode="aspectFit" aria-label="优企云" />
+  <view class="command-card">
+    <view class="command-top">
+      <view>
+        <text class="brand-intro command-kicker">FAST ONSITE</text>
+        <text class="command-title">{{user.realName || '驻厂工作台'}}</text>
+      </view>
+      <view class="command-meta"><text class="command-online">快速办理</text><text class="command-date">{{todayText}}</text></view>
+    </view>
+    <view class="command-line"></view>
+    <view class="command-metrics">
+      <view><text>待到岗</text><text class="ui-value">{{onsiteCustomerPending}}</text></view>
+      <view><text>在职员工</text><text class="ui-value">{{onsiteCustomerActive}}</text></view>
+      <view><text>已离职</text><text class="ui-value">{{onsiteCustomerLeft}}</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">正在同步驻厂人员...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadData" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:else>
+    <view class="panel fast-flow-panel">
+      <view class="section-head"><text>驻厂快速办理</text></view>
+      <view class="onsite-context" bindtap="goEmployeeStage" data-stage="" hover-class="brand-pressed" hover-stay-time="100">
+        <view><text>当前客户范围</text><text class="ui-value">{{onsiteCustomerName}}</text></view>
+        <view><text>待到岗 {{onsiteCustomerPending}} 人</text><text>在职 {{onsiteCustomerActive}} 人 ›</text></view>
+      </view>
+      <view class="onsite-lifecycle-grid fast-lifecycle-grid">
+        <button hover-class="brand-pressed" wx:if="{{canCreateEmployee}}" bindtap="goAddEmployee"><text class="ui-icon">01</text><text>录入新员工</text><text class="ui-hint">保存后进入待到岗</text></button>
+        <button hover-class="brand-pressed" bindtap="goEmployeeStage" data-stage="pending"><text class="ui-icon">02</text><text>待到岗</text><text class="ui-hint">确认入职或未入职</text></button>
+        <button hover-class="brand-pressed" bindtap="goEmployeeStage" data-stage="active"><text class="ui-icon">03</text><text>在职员工</text><text class="ui-hint">查看、编辑或办理离职</text></button>
+        <button hover-class="brand-pressed" bindtap="goEmployeeStage" data-stage="left"><text class="ui-icon">04</text><text>已离职</text><text class="ui-hint">查看离职归档资料</text></button>
+      </view>
+      <button hover-class="brand-pressed" wx:if="{{canViewAttendance}}" class="attendance-management-entry" bindtap="goAttendanceManagement">
+        <view><text>考勤查看</text><text class="ui-hint">今日打卡、月度工时与围栏异常</text></view>
+        <text class="attendance-management-arrow">→</text>
+      </button>
+    </view>
+  </block>
+</view>

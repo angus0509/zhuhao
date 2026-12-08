@@ -1,0 +1,29 @@
+.tab-shell {
+  position: fixed;
+  z-index: 999;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1rpx solid #e3e9ef;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 -8rpx 24rpx rgba(24, 48, 72, .06);
+  pointer-events: none;
+}
+.tab-bar { height:104rpx; display:grid; background:#fff; pointer-events:auto; }
+.tab-count-3 { grid-template-columns:repeat(3,1fr); }
+.tab-count-5 { grid-template-columns:repeat(5,1fr); }
+.tab-item { min-width:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:4rpx; color:#606266; }
+.tab-mark { width:40rpx; height:40rpx; display:flex; align-items:center; justify-content:center; border-radius:50%; color:inherit; background:#f3f6f8; font-size:24rpx; font-weight:800; }
+.tab-label { font-size:27rpx; font-weight:700; line-height:1.1; }
+.tab-item.active { color:#217626; }
+.tab-item.active .tab-mark { color:#217626; background:#e2f3e3; }
+@media (max-width: 360px) { .tab-label { font-size:26rpx; } }
+
+@import "../styles/brand-theme.wxss";
+/* 管理端五栏导航：图标和标签统一字重，当前栏目保留绿色标记。 */
+.tab-count-5 .tab-item { gap: 6rpx; }
+.tab-count-5 .tab-mark { width: 48rpx; height: 42rpx; border-radius: 14rpx; font-size: 23rpx; font-weight: 600; background: transparent; }
+.tab-count-5 .tab-label { font-size: 24rpx; line-height: 1.3; font-weight: 500; }
+.tab-count-5 .tab-item.active .tab-label { font-weight: 600; }
+.tab-count-5 .tab-item.active .tab-mark { background: var(--brand-selected); }

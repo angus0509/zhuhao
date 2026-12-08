@@ -1,0 +1,38 @@
+<view class="manager-ui page-shell">
+  <view class="page-head">
+    <view><text class="brand-intro page-kicker">ONBOARDING</text><text class="page-title">确认员工入职</text></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">正在读取员工资料...</view>
+  <view wx:elif="{{error}}" class="error-state">{{error}}</view>
+  <block wx:else>
+    <view class="employee-banner">
+      <view class="avatar">{{employee.avatarText}}</view>
+      <view><text>{{employee.name}}</text><text class="ui-hint">{{employee.customerName}} · {{employee.positionName}}</text></view>
+    </view>
+
+    <view wx:if="{{!profileComplete}}" class="risk-note">
+      <text>确认入职前还需补齐：{{missingFieldsText}}</text>
+      <button hover-class="brand-pressed" class="secondary-button" bindtap="goCompleteProfile">补全入职信息</button>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <text>实际入职日期</text>
+        <picker mode="date" value="{{hireDate}}" bindchange="onHireDate">
+          <view class="picker-value">{{hireDate}}</view>
+        </picker>
+      </view>
+      <view class="check-row onboarding-check {{onboardingChecked ? 'checked' : ''}}" bindtap="toggleOnboardingCheck" hover-class="brand-pressed" hover-stay-time="100">
+        <text>{{onboardingChecked ? '✓' : ''}}</text><view><text class="ui-value">入职资料已核验</text><text class="ui-hint">身份信息与本人一致，入职客户和岗位为：{{employee.customerName}} · {{employee.positionName}}</text></view>
+      </view>
+      <view class="field">
+        <text>入职备注</text>
+        <textarea value="{{remark}}" bindinput="onRemark" maxlength="200" placeholder="如：资料已交齐、宿舍已安排" />
+      </view>
+    </view>
+
+    <view class="risk-note">确认后员工将直接进入在职名单；手机号可在后续档案维护中补充。</view>
+    <button hover-class="brand-pressed" class="primary-button" bindtap="submit" disabled="{{submitting}}">{{submitting ? '确认中...' : (profileComplete ? '确认入职' : '补全入职信息')}}</button>
+  </block>
+</view>

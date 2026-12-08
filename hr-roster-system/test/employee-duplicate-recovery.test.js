@@ -51,6 +51,7 @@ async function main() {
     customerName: '甲客户',
     projectName: '一厂项目',
     canOpen: true,
+    canReonboard: true,
     canReactivate: true
   });
   assert.ok(calls.some(call => call.params?.companyId === 7), '重复档案查询必须限定当前企业');

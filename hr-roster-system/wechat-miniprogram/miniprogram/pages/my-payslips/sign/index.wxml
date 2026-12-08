@@ -1,0 +1,46 @@
+<view class="sign-page">
+  <view wx:if="{{loading}}" class="sign-state">正在准备签收信息...</view>
+  <view wx:elif="{{error}}" class="sign-state error" bindtap="loadPayslip" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:elif="{{payslip}}">
+    <view class="sign-ticket">
+      <view class="ticket-top"><text class="brand-intro">PAYSLIP RECEIPT</text><text>{{payslip.salaryMonth}}</text></view>
+      <text class="ticket-label">本次签收工资条</text>
+      <strong>{{payslip.projectName || '未关联项目'}}</strong>
+      <view class="ticket-name"><text>签收人</text><strong>{{signedName}}</strong></view>
+    </view>
+
+    <view class="signature-panel">
+      <view class="panel-head"><view><text>本人手写签名</text><small>{{signatureSaved ? '签名已安全保存，可继续确认签收' : '请在下方规范手写“' + signedName + '”'}}</small></view><text wx:if="{{!signatureSaved}}" bindtap="clearSignature">清除重签</text></view>
+      <view wx:if="{{signatureSaved}}" class="saved-signature">
+        <image wx:if="{{signaturePreviewPath}}" src="{{signaturePreviewPath}}" mode="aspectFit" />
+        <text wx:else>{{signaturePreviewError || '正在加载原手写签名...'}}</text>
+        <small>已保存的原手写签名</small>
+      </view>
+      <canvas
+        wx:else
+        class="signature-canvas"
+        canvas-id="signatureCanvas"
+        disable-scroll="true"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtouchcancel="onTouchEnd"
+      />
+      <view wx:if="{{!signatureSaved}}" class="signature-guide"><text>{{hasInk ? '已记录签名笔迹' : '请在框内签名'}}</text><text>✍</text></view>
+    </view>
+
+    <view class="receipt-statement" bindtap="toggleConfirmed" hover-class="brand-pressed" hover-stay-time="100">
+      <view class="check-box {{confirmed ? 'checked' : ''}}">{{confirmed ? '✓' : ''}}</view>
+      <view><text>电子签收声明</text><small>公司已通过本系统向本人送达本期工资条。本人确认当前登录账号由本人使用，已查看工资条所展示的全部内容，并由本人完成手写签名和电子签收。系统记录的登录账号、签收时间、工资条内容摘要、签名文件及电子回执，可作为本次工资条送达和签收过程的留痕。本人如对工资计算、考勤、扣款或实际支付情况存在异议，应及时通过系统提交，公司将按规定核查处理。</small></view>
+    </view>
+
+    <view class="security-note"><text>安全留痕</text><small>系统将记录签收时间、签名文件校验值和操作设备信息，不在页面展示文件路径。</small></view>
+    <button
+      hover-class="brand-pressed"
+      class="confirm-button"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submitSignature"
+    >{{progressText || (signatureSaved ? '继续确认签收' : '上传签名并确认签收')}}</button>
+  </block>
+</view>

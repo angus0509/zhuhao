@@ -1,0 +1,33 @@
+<view class="manager-ui page-shell">
+  <view class="page-head"><view><text class="brand-intro page-kicker">OFFBOARDING</text><text class="page-title">{{pageTitle}}</text></view></view>
+  <view wx:if="{{loading}}" class="loading-state">正在读取员工资料...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadEmployee" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:else>
+    <view class="employee-line"><text class="ui-value">{{employee.name}}</text><text>{{employee.customerName}} · {{employee.positionName}} · 入职 {{employee.hireDate}}</text></view>
+    <view wx:if="{{completedMode}}" class="completed-card">
+      <text class="brand-intro">OFFBOARD / CLOSED</text><text class="ui-value">员工离职已办结</text><text class="ui-hint">员工保留在花名册“已离职”分类，并已同步进入人才库。</text>
+      <button hover-class="brand-pressed" bindtap="closeCompleted">查看已离职员工</button>
+    </view>
+    <block wx:else>
+      <view class="progress-console">
+        <view><text>一次办结</text><text class="ui-value">交接清单已勾选 {{progressCompletedCount}} 项</text></view>
+        <text class="ui-hint">按实际情况记录，无需全部选择</text>
+      </view>
+      <view class="form-card">
+        <view class="field"><text>离职日期</text><picker mode="date" value="{{form.leaveDate}}" bindchange="onDate" disabled="{{progressMode}}"><view class="picker-value">{{form.leaveDate}}</view></picker></view>
+        <view class="field"><text>离职类型</text><picker range="{{leaveTypeNames}}" value="{{form.leaveTypeIndex}}" bindchange="onLeaveType" disabled="{{progressMode}}"><view class="picker-value">{{leaveTypeNames[form.leaveTypeIndex]}}</view></picker></view>
+        <view class="field"><text>离职原因</text><textarea value="{{form.leaveReason}}" bindinput="onField" data-field="leaveReason" maxlength="200" placeholder="请填写真实离职原因" disabled="{{progressMode}}" /></view>
+        <view class="field"><text>离职交接清单（按实际情况勾选）</text>
+          <checkbox-group bindchange="onHandoverChange">
+            <label class="native-check-row"><checkbox value="badgeReturned" checked="{{form.badgeReturned}}" color="#217626" /><text class="ui-value">工牌已归还</text></label>
+            <label class="native-check-row"><checkbox value="toolsReturned" checked="{{form.toolsReturned}}" color="#217626" /><text class="ui-value">工服/工具已归还</text></label>
+            <label class="native-check-row"><checkbox value="dormCleared" checked="{{form.dormCleared}}" color="#217626" /><text class="ui-value">宿舍已清退</text></label>
+            <label class="native-check-row"><checkbox value="attendanceConfirmed" checked="{{form.attendanceConfirmed}}" color="#217626" /><text class="ui-value">考勤已确认</text></label>
+          </checkbox-group>
+        </view>
+      </view>
+      <view class="warning-note">确认后员工转入花名册“已离职”，同步进入人才库，关联员工账号立即失效。</view>
+      <button hover-class="brand-pressed" class="danger-button" bindtap="submit" disabled="{{submitting}}">{{submitting ? '正在办结...' : '确认离职并归档'}}</button>
+    </block>
+  </block>
+</view>

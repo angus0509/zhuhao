@@ -1,0 +1,9 @@
+{
+  "desc": "优企云页面索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

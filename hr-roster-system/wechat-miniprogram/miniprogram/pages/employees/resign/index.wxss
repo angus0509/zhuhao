@@ -1,0 +1,92 @@
+.employee-line { margin-bottom:20rpx; padding:22rpx; border-radius:18rpx; color:#fff; background:linear-gradient(135deg,#73333d,#b94b55); }
+.employee-line .ui-value,.employee-line text { display:block; }
+.employee-line .ui-value { font-size:30rpx; }
+.employee-line text { margin-top:6rpx; color:#ffe3e5; font-size:22rpx; }
+.form-card { padding:26rpx; border:1rpx solid #e4dadd; border-radius:22rpx; background:#fff; }
+.field { padding:17rpx 0; border-bottom:1rpx solid #f0e9eb; }
+.field:last-child { border-bottom:0; }
+.field>text { display:block; margin-bottom:9rpx; color:#4f3941; font-size:24rpx; font-weight:700; }
+.field input,.picker-value,textarea { box-sizing:border-box; width:100%; min-height:72rpx; padding:16rpx; border:1rpx solid #dfd4d7; border-radius:12rpx; background:#fbf9f9; font-size:25rpx; }
+.picker-value { display:flex; align-items:center; }
+textarea { height:150rpx; }
+.warning-note { margin:20rpx 0; padding:18rpx; border-radius:14rpx; color:#9d5e25; background:#fff1df; font-size:22rpx; }
+.check-row.locked { opacity:.58; background:#f7f5f5; }
+.check-row .ui-hint { display:block; margin-top:5rpx; color:#9a858a; font-size:20rpx; }
+.progress-console { position:relative; margin-bottom:20rpx; padding:25rpx; border:1rpx solid rgba(255,184,107,.25); border-radius:22rpx; color:#fff; background:linear-gradient(135deg,#28171c,#733542 70%,#9e5943); box-shadow:0 16rpx 34rpx rgba(74,31,38,.18); }
+.progress-console>view:first-child { display:flex; justify-content:space-between; align-items:flex-start; }
+.progress-console text,.progress-console .ui-value { display:block; }
+.progress-console text { color:#ffc88f; font-size:17rpx; font-weight:800; letter-spacing:3rpx; }
+.progress-console .ui-value { margin-top:8rpx; font-size:29rpx; }
+.progress-console>.ui-hint { display:block; margin-top:12rpx; color:#ffe4be; font-size:22rpx; line-height:1.5; }
+.readonly-value { min-height:72rpx; display:flex; align-items:center; padding:16rpx; border:1rpx solid #e3dcde; border-radius:12rpx; color:#6d565d; background:#f7f4f5; font-size:25rpx; }
+.readonly-value.multiline { align-items:flex-start; min-height:92rpx; line-height:1.55; }
+.insurance-check>view { display:flex; align-items:center; justify-content:space-between; gap:16rpx; }
+.insurance-check .ui-value { color:#b85c36; font-size:25rpx; }
+.insurance-check.done .ui-value { color: #217626; }
+.insurance-check button { min-height:58rpx; margin:0; padding:0 18rpx; border-radius:13rpx; color:#fff; background:#b66835; font-size:21rpx; line-height:58rpx; }
+.insurance-check .ui-hint { color:#95756a; font-size:20rpx; }
+.insurance-check .insurance-empty { display:flex; align-items:flex-start; flex-direction:column; padding:18rpx; border-radius:14rpx; background:#eef9f5; }
+.completed-card { padding:32rpx; border:1rpx solid #cfe8df; border-radius:24rpx; background:linear-gradient(150deg,#f8fffc,#e8f7f1); text-align:center; box-shadow:0 16rpx 36rpx rgba(27,113,86,.08); }
+.completed-card text,.completed-card .ui-value,.completed-card .ui-hint { display:block; }
+.completed-card text { color: #217626; font-size:18rpx; font-weight:900; letter-spacing:3rpx; }
+.completed-card .ui-value { margin-top:15rpx; color: #303133; font-size:32rpx; }
+.completed-card .ui-hint { margin-top:13rpx; color:#66887d; font-size:22rpx; line-height:1.6; }
+.completed-card button { min-height:76rpx; margin-top:26rpx; border-radius:16rpx; color:#fff; background:#16876a; font-size:25rpx; line-height:76rpx; }
+
+/* 离职单页高级主题：用暖金提示不可逆操作，用青绿表示已完成 */
+.employee-line {
+  position:relative;
+  overflow:hidden;
+  padding:30rpx;
+  border:1rpx solid rgba(117,98,255,.26);
+  border-radius:26rpx;
+  background:radial-gradient(circle at 92% 0,rgba(137,111,255,.28),transparent 33%),linear-gradient(130deg,#111a3d,#28366d 58%,#31588a);
+  box-shadow:0 20rpx 44rpx rgba(17,29,66,.22);
+}
+.employee-line::after { content:"OFFBOARD"; position:absolute; right:18rpx; bottom:-7rpx; color:rgba(226,235,255,.08); font-size:48rpx; font-weight:900; letter-spacing:4rpx; }
+.employee-line .ui-value { position:relative; z-index:1; font-size:38rpx; }
+.employee-line text { position:relative; z-index:1; color: #606266; font-size:25rpx; }
+
+.progress-console {
+  overflow:hidden;
+  border-color:rgba(242,184,75,.3);
+  background:radial-gradient(circle at 90% 0,rgba(255,191,73,.25),transparent 30%),linear-gradient(130deg,#211629,#58304d 58%,#91613c);
+  box-shadow:0 20rpx 44rpx rgba(74,37,52,.2);
+}
+.progress-console::before { content:""; position:absolute; left:-35%; top:0; width:30%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,241,194,.12),transparent); animation:tech-scan 4s ease-in-out infinite; }
+.progress-console>view,.progress-console>.ui-hint { position:relative; z-index:1; }
+
+.form-card { border-color:rgba(111,142,179,.22); background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,249,253,.96)); box-shadow:0 20rpx 48rpx rgba(22,41,76,.09); }
+.field>text { color: #303133; font-size:27rpx; }
+.field input,.picker-value,textarea { min-height:88rpx; border-color:rgba(95,125,166,.25); border-radius:18rpx; background:linear-gradient(145deg,#f9fbff,#f2f6fb); font-size:28rpx; }
+.check-row { min-height:86rpx; margin-top:13rpx; padding:18rpx; border:1rpx solid rgba(99,128,163,.2); border-radius:18rpx; background:linear-gradient(145deg,#f7f9fc,#eef3f8); }
+.check-row>text { width:48rpx; height:48rpx; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:2rpx solid #adc0d0; border-radius:15rpx; color:#fff; background:#fff; }
+.check-row.checked { border-color:rgba(26,170,132,.34); background:linear-gradient(145deg,#eaf9f4,#ddf5ec); box-shadow:0 10rpx 24rpx rgba(20,145,110,.08); }
+.check-row.checked>text { border-color:#159a75; background:linear-gradient(145deg,#118d6b,#2ac59c); box-shadow:0 7rpx 16rpx rgba(19,145,108,.22); }
+.check-row .ui-value { color: #303133; font-size:27rpx; }
+.insurance-check { margin-top:14rpx; padding:22rpx; border:1rpx solid rgba(242,184,75,.28); border-radius:20rpx; background:linear-gradient(145deg,#fffaf0,#fff1d9); }
+.insurance-check.done { border-color:rgba(25,157,119,.25); background:linear-gradient(145deg,#f0fbf7,#e5f7f0); }
+.warning-note { padding:24rpx; border:1rpx solid rgba(224,142,47,.22); border-radius:20rpx; background:linear-gradient(145deg,#fff8e9,#ffefd6); font-size:25rpx; line-height:1.6; box-shadow:0 12rpx 28rpx rgba(167,101,28,.06); }
+.completed-card { border-color:rgba(24,160,121,.26); background:radial-gradient(circle at 50% 0,rgba(40,197,153,.13),transparent 38%),linear-gradient(145deg,#f8fffc,#e5f7f0); box-shadow:0 22rpx 50rpx rgba(20,126,94,.12); }
+.completed-card button { background:linear-gradient(120deg,#08765f,#21b98e); box-shadow:0 12rpx 26rpx rgba(16,139,103,.2); }
+
+.native-check-row {
+  min-height:88rpx;
+  display:flex;
+  align-items:center;
+  gap:16rpx;
+  box-sizing:border-box;
+  margin-top:13rpx;
+  padding:18rpx 20rpx;
+  border:1rpx solid rgba(99,128,163,.2);
+  border-radius:18rpx;
+  background:linear-gradient(145deg,#f7f9fc,#eef3f8);
+}
+.native-check-row checkbox { flex-shrink:0; transform:scale(1.08); }
+.native-check-row .ui-value { color: #303133; font-size:27rpx; }
+.native-check-row .ui-hint { display:block; margin-top:6rpx; color:#8b756e; font-size:21rpx; line-height:1.45; }
+.insurance-option { border-color:rgba(242,184,75,.3); background:#fff8ea; }
+
+@import "../../../styles/brand-theme.wxss";
+
+@import "../../../styles/manager-theme.wxss";

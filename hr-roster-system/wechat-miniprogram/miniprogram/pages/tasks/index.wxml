@@ -1,0 +1,26 @@
+<view class="manager-ui page-shell task-center-page">
+  <view class="page-head task-head">
+    <view><text class="brand-intro page-kicker">ONSITE TASKS</text><text class="page-title">{{pageTitle}}</text><text class="page-note brand-intro">关联员工与具体事项，点击即可处理</text></view>
+    <view class="task-total"><text class="ui-value">{{allItems.length}}</text><text>项</text></view>
+  </view>
+  <view wx:if="{{partialWarning}}" class="error-state">{{partialWarning}}</view>
+  <view wx:if="{{loading}}" class="loading-state">正在加载具体事项...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadData" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!items.length}}" class="empty-state">当前范围没有待处理事项</view>
+
+  <view wx:else class="task-list">
+    <view wx:for="{{items}}" wx:key="id" class="task-card {{item.riskLevel === 3 ? 'danger' : ''}}">
+      <view class="task-card-head">
+        <view><text class="task-kind">{{item.kindLabel}}</text><text class="ui-value">{{item.title}}</text></view>
+        <text class="status-pill {{item.statusTone}}">{{item.statusText}}</text>
+      </view>
+      <text class="task-desc">{{item.content}}</text>
+      <view class="employee-context" bindtap="goEmployee" data-id="{{item.employeeId}}" hover-class="brand-pressed" hover-stay-time="100">
+        <view class="avatar">{{item.avatarText}}</view>
+        <view><text class="ui-value">{{item.employeeName}}</text><text class="ui-hint">{{item.customerName || '未分配客户'}} · {{item.projectName || item.positionName || '未关联项目'}}</text></view>
+        <text>档案 ›</text>
+      </view>
+      <button hover-class="brand-pressed" class="primary-button" bindtap="handleItem" data-index="{{index}}">{{item.actionText}} ›</button>
+    </view>
+  </view>
+</view>

@@ -32,9 +32,9 @@ if (!onsiteWxss.includes('.site-status-grid')) throw new Error('驻厂人员管�
 if (!onsiteJs.includes('filterByStage(event)')) throw new Error('驻厂状态筛选逻辑缺失');
 
 if (!tabJs.includes("text: '驻厂'")) throw new Error('底部菜单应使用简洁的驻厂名称');
-if (tabWxml.includes('hover-class="tab-pressed"')) throw new Error('底部菜单仍显示点击变色/按压态');
-if (/\.tab-item:active|\.tab-pressed/.test(tabWxss)) throw new Error('底部菜单仍保留点击变色样式');
-if (/<button(?![^>]*hover-class="none")/s.test(allMiniWxml)) throw new Error('小程序仍有按钮显示默认点击变色');
+if (!tabWxml.includes('hover-class="brand-pressed"')) throw new Error('底部菜单缺少品牌按压反馈');
+if (!tabWxss.includes('brand-theme.wxss')) throw new Error('底部菜单未接入统一品牌样式');
+if (/<button(?![^>]*hover-class="brand-pressed")/s.test(allMiniWxml)) throw new Error('小程序按钮缺少统一品牌按压反馈');
 
 if (!resignWxml.includes('<checkbox-group bindchange="onHandoverChange">')) throw new Error('离职交接清单未使用可勾选控件');
 if (/已减保|雇主险减保/.test(resignWxml)) throw new Error('驻厂快速离职仍要求雇主险减保');

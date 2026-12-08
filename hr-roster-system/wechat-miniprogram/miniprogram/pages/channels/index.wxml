@@ -1,0 +1,40 @@
+<view class="manager-ui page-shell">
+  <view class="page-head">
+    <view><text class="brand-intro page-kicker">RECRUITMENT CHANNEL</text><text class="page-title">招聘渠道管理</text><text class="page-note brand-intro">渠道关联员工、客户单位与费用模式</text></view>
+  </view>
+
+  <view class="channel-overview">
+    <view><text>启用渠道</text><text class="ui-value">{{activeChannels}}</text></view>
+    <view><text>关联员工</text><text class="ui-value">{{totalEmployees}}</text></view>
+    <view><text>客户单位</text><text class="ui-value">{{totalCustomers}}</text></view>
+  </view>
+
+  <view class="search-box"><text>⌕</text><input value="{{keyword}}" bindinput="onKeyword" placeholder="搜索渠道、员工、客户或费用模式" /></view>
+  <view wx:if="{{loading}}" class="loading-state">正在加载招聘渠道...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadChannels" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!visibleChannels.length}}" class="empty-state">暂无符合条件的招聘渠道</view>
+
+  <view wx:else class="channel-list">
+    <view wx:for="{{visibleChannels}}" wx:key="id" class="channel-card" bindtap="openChannel" data-id="{{item.id}}" hover-class="brand-pressed" hover-stay-time="100">
+      <view class="channel-head"><view><text>{{item.channelName}}</text><text class="ui-hint">{{item.remark || '员工登记渠道'}}</text></view><text class="status-pill {{item.status === 1 ? 'success' : 'warning'}}">{{item.status === 1 ? '启用' : '停用'}}</text></view>
+      <view class="channel-metrics"><view><text>员工</text><text class="ui-value">{{item.employeeCount}}</text><text class="ui-hint">在职 {{item.activeEmployeeCount}}</text></view><view><text>客户</text><text class="ui-value">{{item.customerCount}}</text><text class="ui-hint">{{item.customerNames || '暂无客户'}}</text></view></view>
+      <view class="channel-line"><text>关联员工</text><text class="ui-value">{{item.employeeNames || '暂无员工'}}</text></view>
+      <view class="channel-line"><text>费用模式</text><text class="ui-value">{{item.feeModes || '-'}}</text></view>
+      <text class="channel-action">查看关联明细 ›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{detailLoading}}" class="detail-mask"><view class="detail-sheet"><view class="loading-state">正在加载关联员工...</view></view></view>
+  <view wx:if="{{selectedChannel}}" class="detail-mask" bindtap="closeDetail" hover-class="brand-pressed" hover-stay-time="100">
+    <view class="detail-sheet" catchtap="noop">
+      <view class="sheet-head"><view><text>{{selectedChannel.channelName}}</text><text class="ui-hint">关联员工 {{selectedEmployees.length}} 人</text></view><text bindtap="closeDetail">×</text></view>
+      <scroll-view scroll-y class="employee-scroll">
+        <view wx:if="{{!selectedEmployees.length}}" class="compact-empty">当前权限范围内暂无关联员工</view>
+        <view wx:for="{{selectedEmployees}}" wx:key="id" class="linked-employee" bindtap="goEmployee" data-id="{{item.id}}" hover-class="brand-pressed" hover-stay-time="100">
+          <view><text>{{item.name}}</text><text class="ui-hint">{{item.customerName || '未分配客户'}} · {{item.positionName || '未设置岗位'}}</text></view>
+          <view><text class="ui-value">{{item.feeMode || '未填写费用模式'}}</text><text class="ui-hint">{{item.employeeStatus === 2 ? '在职' : item.employeeStatus === 1 ? '待到岗' : item.employeeStatus === 5 ? '未入职' : '已离职'}}</text></view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="470" viewBox="0 0 520 470" fill="none">
+  <!-- public/assets/brand/youqiyun-cloud-workspace.svg：纯装饰品牌图形，无业务数据。 -->
+  <defs>
+    <linearGradient id="cloud" x1="179" y1="83" x2="339" y2="246" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47BA48"/><stop offset="1" stop-color="#217626"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF"/><stop offset="1" stop-color="#F4FBF4"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#2E6D35" flood-opacity=".12"/>
+    </filter>
+    <filter id="cloudShadow" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#258329" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <ellipse cx="268" cy="263" rx="205" ry="153" stroke="#D4EBD5"/>
+  <ellipse cx="268" cy="263" rx="154" ry="111" stroke="#D4EBD5" stroke-dasharray="3 9"/>
+  <path d="M262 233V268M262 268H119V300M262 268H403V315M262 268V331" stroke="#A8D5AC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="262" cy="268" r="5" fill="#FFF" stroke="#80BD85" stroke-width="2"/>
+  <circle cx="77" cy="173" r="5" fill="#9ED4A3"/><circle cx="452" cy="245" r="5" fill="#B2DEB5"/>
+  <circle cx="387" cy="96" r="4" fill="#D0E9D2"/>
+  <!-- 中心云形与团队轮廓。 -->
+  <g filter="url(#cloudShadow)">
+    <path d="M196 236C161 236 140 213 140 184C140 155 161 133 189 130C196 98 222 77 254 77C290 77 317 101 323 134C352 135 374 157 374 185C374 214 351 236 321 236H196Z" fill="url(#cloud)"/>
+    <path d="M192 137C201 104 226 87 255 87" stroke="#8FD28E" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="258" cy="153" r="16" fill="#FFF"/>
+    <circle cx="219" cy="164" r="12" fill="#C6ECC7"/>
+    <circle cx="297" cy="164" r="12" fill="#C6ECC7"/>
+    <path d="M200 202V194C200 182 208 177 219 177C230 177 238 182 238 194V202H200Z" fill="#C6ECC7"/>
+    <path d="M278 202V194C278 182 286 177 297 177C308 177 316 182 316 194V202H278Z" fill="#C6ECC7"/>
+    <path d="M232 209V194C232 180 242 173 258 173C274 173 284 180 284 194V209H232Z" fill="#FFF"/>
+  </g>
+  <!-- 员工档案。 -->
+  <g transform="translate(38 252) rotate(-8 76 77)" filter="url(#shadow)">
+    <rect width="152" height="154" rx="18" fill="url(#paper)" stroke="#D4E7D6"/>
+    <rect x="18" y="20" width="46" height="46" rx="13" fill="#E7F5E8"/>
+    <circle cx="41" cy="37" r="7" fill="#5BA862"/>
+    <path d="M29 56V53C29 45 34 43 41 43C48 43 53 45 53 53V56H29Z" fill="#5BA862"/>
+    <rect x="77" y="30" width="53" height="6" rx="3" fill="#9EBEA3"/>
+    <rect x="77" y="44" width="36" height="5" rx="2.5" fill="#D7E7D9"/>
+    <path d="M20 87H132" stroke="#E2ECE3"/>
+    <rect x="20" y="102" width="69" height="5" rx="2.5" fill="#C9DCCE"/>
+    <rect x="20" y="117" width="49" height="5" rx="2.5" fill="#E0EBE2"/>
+    <circle cx="118" cy="115" r="12" fill="#E4F3E5"/>
+    <path d="M113 115L117 119L124 111" stroke="#4E9C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- 考勤日历。 -->
+  <g transform="translate(187 306) rotate(3 77 69)" filter="url(#shadow)">
+    <rect width="154" height="138" rx="18" fill="url(#paper)" stroke="#D4E7D6"/>
+    <path d="M20 41H134" stroke="#DFEBE0"/>
+    <path d="M42 15V28M112 15V28" stroke="#8BB993" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#DCEADD"><rect x="25" y="58" width="20" height="17" rx="4"/><rect x="53" y="58" width="20" height="17" rx="4"/><rect x="81" y="58" width="20" height="17" rx="4"/><rect x="109" y="58" width="20" height="17" rx="4"/><rect x="25" y="85" width="20" height="17" rx="4"/><rect x="81" y="85" width="20" height="17" rx="4"/><rect x="109" y="85" width="20" height="17" rx="4"/></g>
+    <rect x="51" y="83" width="24" height="21" rx="5" fill="#36953D"/>
+    <path d="M57 93L61 97L69 89" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="45" y="119" width="64" height="4" rx="2" fill="#DCEADD"/>
+  </g>
+  <!-- 薪资单据。 -->
+  <g transform="translate(343 260) rotate(9 68 72)" filter="url(#shadow)">
+    <rect width="138" height="148" rx="18" fill="url(#paper)" stroke="#D4E7D6"/>
+    <circle cx="38" cy="38" r="19" fill="#E7F5E8"/>
+    <path d="M31 29L38 37L45 29M38 37V49M30 38H46M30 43H46" stroke="#559D5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="28" width="47" height="6" rx="3" fill="#AAC8AF"/>
+    <rect x="68" y="42" width="31" height="5" rx="2.5" fill="#D7E7D9"/>
+    <path d="M20 73H118M20 111H118" stroke="#E2ECE3"/>
+    <rect x="20" y="88" width="50" height="5" rx="2.5" fill="#CBDDCE"/>
+    <rect x="89" y="86" width="29" height="8" rx="4" fill="#88B990"/>
+    <rect x="20" y="124" width="38" height="5" rx="2.5" fill="#DFEAE1"/>
+    <rect x="83" y="121" width="35" height="11" rx="5.5" fill="#E4F3E5"/>
+  </g>
+</svg>

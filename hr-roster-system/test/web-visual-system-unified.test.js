@@ -10,8 +10,9 @@ const cssPath = path.join(root, 'public/design-system-unified.css');
 
 assert.equal(fs.existsSync(cssPath), true, '缺少网页端最终统一设计系统样式');
 const css = fs.readFileSync(cssPath, 'utf8');
-const unifiedLink = '<link rel="stylesheet" href="/design-system-unified.css" />';
-assert.ok(html.includes(unifiedLink), '首页未加载统一设计系统样式');
+// test/web-visual-system-unified.test.js：允许发布版本参数刷新缓存，仍校验样式路径和加载顺序。
+const unifiedLink = html.match(/<link rel="stylesheet" href="\/design-system-unified\.css(?:\?[^"\s]*)?" \/>/)?.[0];
+assert.ok(unifiedLink, '首页未加载统一设计系统样式');
 assert.ok(html.indexOf(unifiedLink) > html.indexOf('/layout-refine.css'), '统一设计系统必须最后加载以消除旧样式冲突');
 
 for (const token of [

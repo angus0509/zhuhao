@@ -46,7 +46,10 @@
         finish(false);
         dialog.close();
       };
-      dialog.onclose = () => finish(false);
+      dialog.onclose = () => {
+        // close 事件异步派发；已重新打开时，这是上一次确认的关闭事件。
+        if (!dialog.open) finish(false);
+      };
       dialog.showModal();
       window.setTimeout(() => confirmButton.focus(), 0);
     });

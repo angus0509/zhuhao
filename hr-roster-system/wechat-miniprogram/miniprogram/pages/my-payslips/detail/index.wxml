@@ -1,0 +1,63 @@
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="detail-state">正在核对工资明细...</view>
+  <view wx:elif="{{error}}" class="detail-state error" bindtap="loadDetail" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:elif="{{payslip}}">
+    <view class="amount-hero">
+      <view class="hero-signal"></view>
+      <view class="hero-top"><text>{{payslip.salaryMonth}}</text><text class="hero-status">{{payslip.displayStatus}}</text></view>
+      <text class="amount-label">实发工资</text>
+      <strong class="net-amount">{{payslip.netAmountText}}</strong>
+      <view class="hero-meta"><text>{{payslip.projectName || '未关联项目'}}</text><text>{{payslip.batchNo}}</text></view>
+    </view>
+
+    <view wx:if="{{!usesDynamicItems || incomeItems.length}}" class="amount-section">
+      <view class="section-heading"><view><text class="brand-intro">INCOME</text><strong>工资组成</strong></view><text>{{incomeItems.length}} 项</text></view>
+      <view class="amount-list">
+        <view wx:for="{{incomeItems}}" wx:key="key" class="amount-line {{item.empty ? 'muted' : ''}}"><text>{{item.label}}</text><strong>{{item.valueText}}</strong></view>
+      </view>
+      <view wx:if="{{!usesDynamicItems}}" class="gross-line"><text>应发工资</text><strong>{{payslip.grossAmountText}}</strong></view>
+    </view>
+
+    <view wx:if="{{!usesDynamicItems || deductionItems.length}}" class="amount-section deduction-section">
+      <view class="section-heading"><view><text class="brand-intro">DEDUCTION</text><strong>扣款明细</strong></view><text>{{deductionItems.length}} 项</text></view>
+      <view class="amount-list">
+        <view wx:for="{{deductionItems}}" wx:key="key" class="amount-line {{item.empty ? 'muted' : ''}}"><text>{{item.label}}</text><strong>- {{item.valueText}}</strong></view>
+      </view>
+    </view>
+
+    <view wx:if="{{usesDynamicItems && summaryItems.length}}" class="amount-section summary-section">
+      <view class="section-heading"><view><text class="brand-intro">SUMMARY</text><strong>工资汇总</strong></view><text>{{summaryItems.length}} 项</text></view>
+      <view class="amount-list">
+        <view wx:for="{{summaryItems}}" wx:key="key" class="amount-line {{item.empty ? 'muted' : ''}}"><text>{{item.label}}</text><strong>{{item.valueText}}</strong></view>
+      </view>
+    </view>
+
+    <view wx:if="{{usesDynamicItems && displayItems.length}}" class="amount-section display-section">
+      <view class="section-heading"><view><text class="brand-intro">DETAIL</text><strong>其他信息</strong></view><text>{{displayItems.length}} 项</text></view>
+      <view class="amount-list">
+        <view wx:for="{{displayItems}}" wx:key="key" class="amount-line display-line"><text>{{item.label}}</text><strong>{{item.valueText}}</strong></view>
+      </view>
+    </view>
+
+    <view wx:if="{{payslip.activeSignature}}" class="evidence-card">
+      <text>电子签名</text><strong>{{payslip.activeSignature.signedName}}</strong><small>{{payslip.activeSignature.signedAt}}</small>
+    </view>
+    <view wx:if="{{payslip.openDispute}}" class="dispute-card">
+      <text>工资异议处理中</text><strong>{{payslip.openDispute.reason}}</strong><small>提交后由薪资专员核对处理</small>
+    </view>
+
+    <view wx:if="{{canSign || canDispute}}" class="action-dock {{canDispute ? '' : 'sign-only'}}">
+      <button wx:if="{{canDispute}}" hover-class="brand-pressed" class="dispute-button" bindtap="openDispute">工资有异议</button>
+      <button wx:if="{{canSign}}" hover-class="brand-pressed" class="sign-button" bindtap="goSign">确认并签收</button>
+    </view>
+  </block>
+
+  <view wx:if="{{disputeVisible}}" class="modal-mask" bindtap="closeDispute" hover-class="brand-pressed" hover-stay-time="100">
+    <view class="dispute-sheet" catchtap="noop">
+      <view class="sheet-head"><view><text>工资有异议</text><small>请具体说明需要核对的项目</small></view><text bindtap="closeDispute">关闭</text></view>
+      <textarea value="{{disputeReason}}" maxlength="500" bindinput="onDisputeInput" placeholder="例如：本月加班工时与实际记录不一致，请核对。" />
+      <text class="count-tip">{{disputeCount}} / 500，至少填写10字</text>
+      <button hover-class="brand-pressed" class="submit-dispute" loading="{{submittingDispute}}" disabled="{{submittingDispute}}" bindtap="submitDispute">提交工资异议</button>
+    </view>
+  </view>
+</view>

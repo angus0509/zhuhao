@@ -7,7 +7,7 @@ const {
   createPayslipEvidenceLogService,
   verifyEvidenceRows
 } = require('../src/services/payslip-evidence-log.service');
-const { run } = require('../scripts/verify-payslip-evidence-chain');
+const { run, runCli } = require('../scripts/verify-payslip-evidence-chain');
 
 const EVIDENCE_SECRET = 'test-evidence-chain-secret-at-least-32-bytes';
 const LEGACY_SECRET = 'test-legacy-jwt-secret-at-least-32-bytes';
@@ -231,6 +231,21 @@ async function main() {
   assert.equal(verifyEvidenceRows([legacy], secretResolver).valid, true,
     '历史日志必须兼容数据库DATETIME丢失毫秒后的旧JWT哈希验真');
 
+  const roundedLegacy = {
+    ...legacy,
+    id: 11,
+    createdAt: new Date('2026-10-01T08:00:01.000Z'),
+    evidenceHash: legacyHash({ ...legacy, createdAt: legacyOriginalEventAt })
+  };
+  assert.equal(verifyEvidenceRows([roundedLegacy], secretResolver).valid, true,
+    '历史日志必须兼容MySQL将大于等于500毫秒进位到下一秒');
+  const outsideRoundedWindow = {
+    ...roundedLegacy,
+    createdAt: new Date('2026-10-01T08:00:02.000Z')
+  };
+  assert.equal(verifyEvidenceRows([outsideRoundedWindow], secretResolver).valid, false,
+    '历史日志兼容窗口不得超过前一秒');
+
   const empty = verifyEvidenceRows([], secretResolver);
   assert.equal(empty.valid, false, '没有证据日志时不能报告链验证通过');
   assert.equal(empty.errors.some(error => error.code === 'NO_EVIDENCE_ROWS'), true);
@@ -257,6 +272,18 @@ async function main() {
   assert.equal(cliPayload.valid, true);
   assert.equal(cliPayload.chainHead, second.evidenceHash);
   assert.doesNotMatch(cliOutput[0], /实发工资|4800|itemSnapshot|evidenceSnapshot/);
+
+  const cliLifecycle = { exitCode: null, poolClosed: 0 };
+  const lifecycleCode = await runCli({
+    runner: async () => 0,
+    pool: { end: async () => { cliLifecycle.poolClosed += 1; } },
+    processRef: cliLifecycle,
+    errorOutput: () => {}
+  });
+  assert.equal(lifecycleCode, 0);
+  assert.equal(cliLifecycle.exitCode, 0);
+  assert.equal(cliLifecycle.poolClosed, 1,
+    '证据链诊断CLI执行后必须关闭数据库连接池');
 
   const invalidCode = await run({
     argv: ['--company-id', '1', '--payslip-id', '901'],

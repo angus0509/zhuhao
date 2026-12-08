@@ -1,0 +1,5 @@
+@import "../resign/index.wxss";
+
+@import "../../../styles/brand-theme.wxss";
+
+@import "../../../styles/manager-theme.wxss";

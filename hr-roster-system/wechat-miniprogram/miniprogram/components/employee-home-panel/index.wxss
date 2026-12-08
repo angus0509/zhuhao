@@ -1,0 +1,23 @@
+/* miniprogram/components/employee-home-panel/index.wxss：员工首页以身份、工资、考勤分层。 */
+@import "../../styles/employee-theme.wxss";
+.employee-brand { display: flex; align-items: center; height: 64rpx; margin: 0 0 24rpx; }
+.brand-logo { display: block; width: 216rpx; height: 72rpx; }
+.identity-row { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; }
+.employee-name { min-width: 0; font-size: 42rpx; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.job-grid { display: flex; flex-direction: column; gap: 14rpx; margin-top: 24rpx; padding-top: 22rpx; border-top: 1rpx solid var(--brand-line); }
+.job-row { display: flex; align-items: flex-start; gap: 24rpx; font-size: 26rpx; }
+.job-label { flex: 0 0 108rpx; color: var(--brand-muted); }
+.job-value { min-width: 0; flex: 1; color: var(--brand-ink); text-align: right; overflow-wrap: anywhere; }
+.payslip-card { margin-top: 20rpx; }
+.payslip-status { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin: 22rpx 0; }
+.payslip-period { min-width: 0; }
+.salary-month { display: block; color: var(--brand-ink); font-size: 40rpx; font-weight: 600; line-height: 1.4; }
+.receipt-pending { color: #8b5712; background: #fff3dc; }
+.no-payslip { margin: 26rpx 0; color: var(--brand-muted); font-size: 26rpx; }
+.employee-portal .attendance-entry { min-height: 96rpx; margin-top: 20rpx; padding: 20rpx 28rpx; border: 1rpx solid var(--brand-line); border-radius: 24rpx; color: var(--brand-ink); background: #fff; }
+.attendance-label { display: flex; align-items: center; gap: 18rpx; }
+.attendance-icon { display: flex; align-items: center; justify-content: center; width: 52rpx; height: 52rpx; border-radius: 14rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 26rpx; }
+.attendance-entry .employee-arrow { color: var(--brand-action); }
+.employee-portal .attendance-entry.brand-pressed { background: var(--brand-pressed); }
+.message-card { margin-top: 24rpx; padding: 0 8rpx; }
+.message-title { display: block; margin-bottom: 4rpx; color: var(--brand-muted); font-size: 24rpx; font-weight: 500; }

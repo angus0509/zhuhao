@@ -1,0 +1,54 @@
+<view class="manager-ui attendance-page">
+  <view class="attendance-head">
+    <text class="brand-intro attendance-kicker">ATTENDANCE CONTROL</text>
+    <text class="attendance-title">考勤查看</text>
+    <text class="attendance-note">当前账号授权范围内员工</text>
+  </view>
+
+  <picker wx:if="{{projects.length}}" mode="selector" range="{{projectNames}}" value="{{projectIndex}}" bindchange="changeProject">
+    <view class="project-picker"><view><text>当前客户项目</text><text class="ui-value">{{projectLabel}}</text></view><text>切换</text></view>
+  </picker>
+
+  <view class="view-tabs">
+    <button class="{{activeView === 'daily' ? 'active' : ''}}" data-view="daily" bindtap="changeView" hover-class="brand-pressed">今日考勤</button>
+    <button class="{{activeView === 'monthly' ? 'active' : ''}}" data-view="monthly" bindtap="changeView" hover-class="brand-pressed">月度汇总</button>
+    <button wx:if="{{canReview}}" class="{{activeView === 'exceptions' ? 'active' : ''}}" data-view="exceptions" bindtap="changeView" hover-class="brand-pressed">围栏异常 {{correctionRows.length}}</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="page-state">正在读取考勤...</view>
+  <view wx:elif="{{error}}" class="page-state error" bindtap="loadData" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+
+  <block wx:elif="{{activeView === 'daily'}}">
+    <picker mode="date" value="{{date}}" bindchange="changeDate"><view class="period-picker">日期 <text class="ui-value">{{date}}</text><text>更换</text></view></picker>
+    <view class="record-count">当日记录 {{dailyRows.length}} 人</view>
+    <view wx:if="{{!dailyRows.length}}" class="page-state">暂无考勤结果</view>
+    <view wx:for="{{dailyRows}}" wx:key="id" class="attendance-row {{item.abnormal ? 'abnormal' : ''}}">
+      <view class="row-main"><text class="ui-value">{{item.name}}</text><text class="status-label">{{item.statusText}}</text></view>
+      <view class="time-line"><text>上班 {{item.firstInAt || '-'}}</text><text>下班 {{item.lastOutAt || '-'}}</text></view>
+      <view class="metric-line"><text>工时 {{item.workedText}}</text><text>{{item.geofenceText}}</text></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{activeView === 'monthly'}}">
+    <picker mode="date" fields="month" value="{{month}}" bindchange="changeMonth"><view class="period-picker">月份 <text class="ui-value">{{month}}</text><text>更换</text></view></picker>
+    <view wx:if="{{!monthlyRows.length}}" class="page-state">暂无月度汇总</view>
+    <view wx:for="{{monthlyRows}}" wx:key="employeeId" class="monthly-row">
+      <text class="ui-value">{{item.name}}</text>
+      <view class="monthly-hours"><text>正常 {{item.normalText}}</text><text>加班 {{item.overtimeText}}</text></view>
+      <view class="monthly-flags"><text>迟到 {{item.lateMinutes || 0}} 分</text><text>早退 {{item.earlyLeaveMinutes || 0}} 分</text><text>缺卡 {{item.missingPunchDays || 0}} 天</text><text>旷工 {{item.absentDays || 0}} 天</text></view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{!correctionRows.length}}" class="page-state">暂无待审核围栏异常</view>
+    <view wx:for="{{correctionRows}}" wx:key="id" class="exception-row">
+      <view><text class="ui-value">{{item.name}}</text><text>{{item.shiftDate}}</text></view>
+      <text class="exception-status">{{item.geofenceStatus || '定位异常'}}</text>
+      <text class="exception-reason">{{item.reason}}</text>
+      <view wx:if="{{canReview}}" class="exception-actions">
+        <button hover-class="brand-pressed" data-id="{{item.id}}" data-action="REJECT" bindtap="reviewCorrection">驳回</button>
+        <button hover-class="brand-pressed" class="approve" data-id="{{item.id}}" data-action="APPROVE" bindtap="reviewCorrection">通过</button>
+      </view>
+    </view>
+  </block>
+</view>

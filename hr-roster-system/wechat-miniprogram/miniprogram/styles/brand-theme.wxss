@@ -1,0 +1,202 @@
+/* miniprogram/styles/brand-theme.wxss：优企云共用品牌层；页面和隔离组件均在末尾导入。 */
+.page-shell, .login-page, .employee-portal, .employee-profile, .payslip-portal, .tab-shell, .page,
+.empty-portal, .sign-page, .detail-page, .bind-page, .attendance-page {
+  --brand-font: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --brand: #33ac37;
+  --brand-action: #217626;
+  --brand-soft: #ebf7eb;
+  --brand-selected: #e2f3e3;
+  --brand-pressed: #c5e8c7;
+  --brand-ink: #303133;
+  --brand-muted: #606266;
+  --brand-line: #e8ecef;
+  --brand-paper: #f7f9fc;
+  --blue: #217626;
+  --cyan: #33ac37;
+  --navy: #303133;
+  --navy-soft: #505050;
+  --ink: #303133;
+  --muted: #606266;
+  --line: #e8ecef;
+  --paper: #f7f9fc;
+  --electric-blue: #217626;
+  --aqua-glow: #33ac37;
+  --glass-line: #e8ecef;
+  font-family: var(--brand-font);
+  color: var(--brand-ink);
+  background-color: var(--brand-paper);
+  background-image: none;
+}
+.brand-logo { display: block; width: 360rpx; height: 120rpx; }
+.page-brand { margin: 0 0 24rpx; width: 300rpx; height: 100rpx; }
+.page-kicker, .brand-sub, .login-copy, .login-mode-hint, .sms-login-caption,
+.command-kicker, .hero-kicker, .hero-note, .signal-grid, .hero-orbit,
+.brand-intro, .login-trust-row { display: none !important; }
+.page-head::after, .command-card::before, .command-card::after,
+.site-command::before, .site-command::after, .identity-card::before, .identity-card::after,
+.profile-pass::after, .employee-pass::before, .employee-pass::after,
+.payslip-hero::before, .payslip-hero::after, .lifecycle-console::before { content: none !important; animation: none !important; }
+.page-title { color: var(--brand-ink); font-weight: 600; text-shadow: none; letter-spacing: 0; }
+.panel, .detail-card, .form-card, .form-section, .employee-card, .profile-section,
+.payslip-card, .message-card, .batch-card, .search-box, .empty-panel {
+  border-color: var(--brand-line) !important;
+  background: #fff !important;
+  box-shadow: 0 6rpx 24rpx rgba(48,49,51,.035) !important;
+}
+.command-card, .site-command, .identity-card, .profile-pass, .employee-pass,
+.payslip-hero, .lifecycle-console, .progress-console, .advance-summary, .net-card {
+  color: var(--brand-ink) !important;
+  border-color: #dceedd !important;
+  background: var(--brand-soft) !important;
+  box-shadow: none !important;
+}
+.command-title, .employee-name, .hero-title, .net-amount { color: var(--brand-ink) !important; font-weight: 600; }
+.command-date, .command-metrics text, .site-metrics text, .site-status text,
+.job-grid text, .identity-copy small, .year-filter small, .net-label, .net-month { color: var(--brand-muted) !important; }
+.command-metrics strong, .site-status strong, .site-metrics strong, .identity-copy text,
+.job-grid strong, .advance-summary strong, .advance-summary text { color: var(--brand-ink) !important; }
+.command-line, .pass-rule { background: #cde6ce !important; }
+.command-online, .online-dot, .status-dot, .active-pill { color: var(--brand-action) !important; border-color: #cde6ce !important; background: #fff !important; }
+.primary-button, .add-employee-btn, .login-button, .sms-login-button, .payslip-button,
+.attendance-entry, .attendance-management-entry, .remembered-login-button {
+  color: #fff !important; background: var(--brand-action) !important; box-shadow: none !important;
+}
+.secondary-button, .mini-button, .sms-code-button, .bind-code-button, .load-more,
+.year-value, .version-check-button {
+  color: var(--brand-action) !important; background: var(--brand-soft) !important;
+  border-color: #cde6ce !important; box-shadow: none !important;
+}
+.danger-button, .logout-button { color: #b3443b !important; background: #fff0f0 !important; box-shadow: none !important; }
+.identity-mark, .employee-login-icon, .message-mark, .empty-mark { color: var(--brand-action) !important; background: var(--brand-selected) !important; box-shadow: none !important; border-color: #cde6ce !important; }
+.security-note, .privacy-note { border-left-color: var(--brand); background: var(--brand-soft); }
+.security-note text:first-child, .privacy-note text { color: var(--brand-action); }
+.security-note text:last-child, .privacy-note small { color: var(--brand-muted); }
+.section-label strong, .section-heading strong { margin-top: 0; color: var(--brand-ink); }
+.onsite-lifecycle-grid small, .attendance-entry small, .attendance-management-entry small { display: none; }
+.onsite-lifecycle-grid text { color: var(--brand-ink); }
+.onsite-lifecycle-grid button { min-height: 136rpx; border-color: var(--brand-line); background: #fff; box-shadow: none; }
+.onsite-context, .year-filter, .version-card, .runtime-card { color: var(--brand-ink); border-color: var(--brand-line); background: #fff; }
+.payroll-tape { border-color: var(--brand-line); background: var(--brand-line); box-shadow: none; }
+.payroll-tape view, .payroll-tape view:nth-child(2), .payroll-tape view:nth-child(3), .batch-code { color: var(--brand-ink); background: var(--brand-soft); }
+.payroll-tape text, .batch-code small { color: var(--brand-muted); }
+.login-page { min-height: 100vh; padding: calc(32rpx + env(safe-area-inset-top)) 32rpx calc(32rpx + env(safe-area-inset-bottom)); color: var(--brand-ink); background: var(--brand-paper); }
+.login-brand { margin: 0 0 28rpx; }
+.login-card { border: 1rpx solid var(--brand-line); background: #fff; box-shadow: 0 6rpx 24rpx rgba(48,49,51,.035); backdrop-filter: none; }
+.login-tabs { background: var(--brand-paper); }
+.login-tab { color: var(--brand-muted); font-weight: 600; }
+.login-tab.active { color: var(--brand-action); background: var(--brand-selected); box-shadow: none; }
+.panel-title { color: var(--brand-ink); font-weight: 600; }
+.field text, .remember-login-option, .quick-login-hint, .panel-note, .login-divider, .login-security { color: var(--brand-muted); }
+.field input, .sms-input, .sms-login-primary .sms-input { color: var(--brand-ink); background: var(--brand-paper); border-color: #d5dade; }
+.sms-login-box, .sms-login-primary { border-color: var(--brand-line); background: #fff; box-shadow: none; }
+.sms-login-title { color: var(--brand-ink); }
+.login-divider::before, .login-divider::after { background: var(--brand-line); }
+.remembered-login-card { background: var(--brand-soft); border-color: #cde6ce; }
+.remembered-login-name { color: var(--brand-ink); }
+.remembered-login-label { color: var(--brand-muted); }
+.login-error { color: #b3443b; background: #fff0f0; }
+.brand-touch, .tab-item { transition: transform 150ms ease, background-color 150ms ease, color 150ms ease; }
+.brand-pressed, .tab-pressed { transition: transform 150ms ease, background-color 150ms ease; color: var(--brand-action) !important; background: var(--brand-pressed) !important; transform: scale(.98); }
+.brand-touch[disabled] { opacity: .55; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-touch, .tab-item { transition: none; }
+  .brand-pressed, .tab-pressed { transform: none; }
+}
+
+/* 胶囊与状态栏留给微信原生导航；表单使用整行宽度，窄屏验证码输入不撑开容器。 */
+.login-page { min-height: calc(100vh - 88px); padding-top: 24rpx; }
+.login-brand { margin-bottom: 24rpx; }
+.login-card { flex: 0 0 auto; }
+.login-security { margin-top: 28rpx; }
+.login-button, .sms-login-button, .payslip-button { width: 100%; }
+.sms-code-row { display: flex; gap: 12rpx; }
+.sms-code-row .sms-input { flex: 1; min-width: 0; width: 0; }
+.sms-code-button { flex: 0 0 192rpx; min-width: 0; width: 192rpx; }
+.employee-login-panel .panel-note { display: none; }
+.login-brand .brand-logo { width: 330rpx; height: 110rpx; }
+.detail-page, .bind-page, .empty-portal { color: var(--brand-ink); background: var(--brand-paper); }
+.amount-hero, .bind-card { color: var(--brand-ink); border-color: #dceedd; background: var(--brand-soft); box-shadow: none; }
+.hero-signal, .empty-kicker, .empty-orbit { display: none; }
+.amount-label, .hero-meta, .bind-subtitle, .matched-label, .matched-note { color: var(--brand-muted); }
+.hero-status { color: var(--brand-action); background: #fff; border-color: #cde6ce; }
+.bind-mark { color: var(--brand-action); background: var(--brand-selected); box-shadow: none; }
+.bind-error { color: #b3443b; background: #fff0f0; }
+.site-command-head strong, .site-command-head small, .site-status-head, .site-status-head small { color: var(--brand-ink) !important; }
+.site-status, .site-status.all { color: var(--brand-ink); background: #fff !important; border-color: var(--brand-line) !important; }
+.site-status.selected { background: var(--brand-selected) !important; border-color: var(--brand) !important; }
+.site-customer-switch, .vertical-picker { color: var(--brand-action); background: #fff; border-color: #cde6ce; }
+.site-status small { color: var(--brand-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .brand-pressed, .tab-pressed { transition: none !important; transform: none !important; }
+}
+/* 覆盖微信基础库默认按钮宽度，确保主操作与表单对齐。 */
+.login-card .login-button, .login-card .sms-login-button { width: 100% !important; max-width: none; box-sizing: border-box; }
+/* 微信原生输入、按钮不会始终继承页面字体，显式与正文对齐。 */
+.field input, .sms-input, .search-box input, .primary-button, .secondary-button,
+.danger-button, .mini-button, .login-button, .login-tab, .sms-login-button,
+.sms-code-button, .bind-code-button, .remembered-login-button, .payslip-button,
+.logout-button, .load-more, .tab-label {
+  font-family: var(--brand-font) !important;
+}
+
+/* 二级页面：浅色信息面板与深绿操作，保留异常/危险状态语义。 */
+.sign-ticket, .attendance-head, .advance-summary view, .advance-summary view:nth-child(2),
+.advance-summary view:last-child, .ocr-card, .employee-line, .employee-banner,
+.transfer-console, .task-total, .empty-visual {
+  color: var(--brand-ink) !important;
+  background: var(--brand-soft) !important;
+  border-color: #cde6ce !important;
+  box-shadow: none !important;
+}
+.ticket-top, .ticket-label, .ticket-name text, .attendance-note,
+.employee-line small, .employee-banner small, .transfer-console small { color: var(--brand-muted) !important; }
+.ocr-status.success { color: var(--brand-action); }
+.ocr-status.error { color: #b3443b; }
+.ocr-card::after, .progress-console::before, .employee-line::before,
+.employee-card::before, .detail-card::before { content: none !important; animation: none !important; }
+.confirm-button, .record-button, .accept-button, .sign-button, .ocr-button,
+.customer-switch-button, .employee-actions .primary-action, .completed-card button,
+.talent-match-row button, .page .actions button, .workflow-strip .active i,
+.check-box.checked, .check-row.checked > text, .employee-context .avatar, .detail-avatar,
+.employee-card .avatar, .employee-card:nth-child(3n + 2) .avatar, .employee-card:nth-child(3n + 3) .avatar {
+  color: #fff !important; background: var(--brand-action) !important;
+  border-color: var(--brand-action) !important; box-shadow: none !important;
+}
+.view-tabs button.active, .type-tabs .active, .entry-mode-option.active, .radio.active,
+.sign-option.active, .life-tab.active, .customer-tabs .tab.active,
+.channel-tabs .ctab.active, .insurance-tabs .itab.active, .vertical-insurance-grid .itab.active {
+  color: var(--brand-action) !important; background: var(--brand-selected) !important;
+  border-color: var(--brand) !important; box-shadow: none !important;
+}
+.life-tab.active text, .life-tab.active strong, .customer-tabs .tab.active strong,
+.customer-tabs .tab.active small { color: var(--brand-action) !important; }
+.sign-option.active i { border-color: var(--brand-action); background: #fff; }
+.lifecycle-track view { background: var(--brand); }
+/* 危险流程仍通过红/橙提示辨识；不再用深底遮蔽正文。 */
+.warning-button, .employee-actions .warning-action { color: #795018 !important; background: #fff1d9 !important; border-color: #e6c995 !important; box-shadow: none !important; }
+.reject-button { color: #fff; background: #b3443b; }
+.bind-header .brand-logo { width: 330rpx; height: 110rpx; margin-bottom: 24rpx; }
+button, input, textarea, picker { font-family: var(--brand-font) !important; }
+/* 反馈优先于选中态；禁用按钮保持无操作感。 */
+button[hover-class="brand-pressed"].brand-pressed,
+view[hover-class="brand-pressed"].brand-pressed,
+button[hover-class="brand-pressed"].active.brand-pressed,
+view[hover-class="brand-pressed"].active.brand-pressed {
+  color: var(--brand-action) !important; background: var(--brand-pressed) !important;
+}
+button[disabled], .confirm-button[disabled] {
+  color: #606266 !important; background: #e8ecef !important;
+  border-color: #e8ecef !important; box-shadow: none !important;
+}
+
+/* 工资项目计数保持可读；标题本身不随装饰简介隐藏。 */
+.section-heading > text { color: var(--brand-muted); }
+
+/* 生命周期百分比、离职进度等信息随浅底一起调整，保留危险强调。 */
+.lifecycle-console-head small, .offboarding .lifecycle-hint, .offboarding .lifecycle-nodes,
+.employee-line text, .progress-console > small, .progress-console text { color: var(--brand-muted) !important; }
+.site-metrics .danger strong { color: #b3443b !important; }
+.lifecycle-track { background: #cde6ce; }
+.offboarding .lifecycle-track view { background: #9d5e25; }
+.quick-grid i, .task-code, .compliance-summary text { color: #fff; background: var(--brand-action); box-shadow: none; }
+.submit-dispute { color: #795018; background: #fff1d9; box-shadow: none; }

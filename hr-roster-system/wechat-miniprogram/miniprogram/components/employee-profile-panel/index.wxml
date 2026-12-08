@@ -1,0 +1,32 @@
+<view class="employee-profile">
+  <view wx:if="{{loading}}" class="profile-state">正在加载我的资料...</view>
+  <view wx:elif="{{error}}" class="profile-state error" bindtap="loadProfile" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:elif="{{profile}}">
+    <view class="employee-card profile-pass">
+      <view class="identity-mark">{{identityMark}}</view>
+      <view class="identity-copy"><text class="profile-name">{{profile.name}}</text></view>
+      <text class="employee-status {{profile.employeeStatusName === '已离职' ? 'neutral' : ''}}">{{profile.employeeStatusName}}</text>
+    </view>
+
+    <view class="employee-card profile-section">
+      <view class="section-heading"><text class="employee-title">身份资料</text></view>
+      <view class="profile-row"><text class="profile-label">身份证号</text><text class="profile-value">{{profile.idCardMasked}}</text></view>
+      <view class="profile-row"><text class="profile-label">手机号码</text><text class="profile-value">{{profile.phoneMasked}}</text></view>
+      <view class="profile-row"><text class="profile-label">微信绑定</text><text class="profile-value safe-text">{{profile.wechatBound ? '已绑定' : '未绑定'}}</text></view>
+    </view>
+
+    <view class="employee-card profile-section">
+      <view class="section-heading"><text class="employee-title">在职信息</text></view>
+      <view class="profile-row"><text class="profile-label">客户单位</text><text class="profile-value">{{profile.customerName}}</text></view>
+      <view class="profile-row"><text class="profile-label">所属项目</text><text class="profile-value">{{profile.projectName}}</text></view>
+      <view class="profile-row"><text class="profile-label">当前岗位</text><text class="profile-value">{{profile.positionName}}</text></view>
+    </view>
+
+    <view class="privacy-note"><text class="privacy-title">隐私保护</text><text class="employee-caption">身份证号与手机号已脱敏显示，员工账号仅可访问本人数据。</text></view>
+    <button hover-class="brand-pressed" class="employee-button danger logout-button" bindtap="logout">退出当前账号</button>
+    <view class="runtime-card">
+      <view class="runtime-copy"><text class="employee-caption">当前运行版本</text><text class="runtime-version">{{versionText}} · {{environmentText}}</text></view>
+      <button class="version-button" hover-class="brand-pressed" bindtap="checkUpdate">检查新版本</button>
+    </view>
+  </block>
+</view>

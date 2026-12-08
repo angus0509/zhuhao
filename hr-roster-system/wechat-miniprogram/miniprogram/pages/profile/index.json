@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的账号",
+  "usingComponents": {
+    "employee-profile-panel": "../../components/employee-profile-panel/index"
+  }
+}

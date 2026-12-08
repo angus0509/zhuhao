@@ -21,7 +21,8 @@ assert.match(employeeService, /workbook\.creator = '优企云数字化管理系�
 
 assert.equal(miniApp.window.navigationBarTitleText, '优企云', '小程序导航标题未使用短品牌名称');
 assert.match(miniEnv, /APP_NAME: '优企云'/, '小程序运行配置未使用短品牌名称');
-assert.match(miniLogin, /class="brand-name">优企云<\/text>/, '小程序登录页未使用短品牌名称');
+assert.match(miniLogin, /src="\/assets\/brand\/youqiyun-logo-v2\.png"[^>]*aria-label="优企云"/, '小程序登录页必须使用已确认 Logo 并保留品牌无障碍名称');
+assert.ok(fs.existsSync(path.join(root, 'wechat-miniprogram/miniprogram/assets/brand/youqiyun-logo-v2.png')), '小程序品牌图像缺失');
 assert.doesNotMatch(miniLogin, /优益数字化管理系统|优益企服云/, '小程序登录页仍显示旧品牌');
 
 console.log('brand-name-consistency-tests-ok');

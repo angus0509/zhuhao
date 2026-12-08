@@ -1,0 +1,12 @@
+.empty-portal { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 150rpx 54rpx calc(60rpx + env(safe-area-inset-bottom)); color: #303133; background: #eef4f9; text-align: center; }
+.empty-visual { position: relative; width: 190rpx; height: 190rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 48rpx; border-radius: 48rpx; color: #eaffff; background: linear-gradient(145deg, #071a33, #0a7081); box-shadow: 0 28rpx 58rpx rgba(6, 35, 59, .25); }
+.empty-visual text { position: relative; z-index: 1; font-size: 66rpx; font-weight: 900; }
+.empty-orbit { position: absolute; width: 244rpx; height: 244rpx; border: 1rpx solid rgba(24, 184, 200, .25); border-radius: 50%; box-shadow: 0 0 0 28rpx rgba(24, 184, 200, .05); }
+.empty-kicker, .empty-title, .empty-description { display: block; }
+.empty-kicker { color: #217626; font-size: 20rpx; font-weight: 800; letter-spacing: 4rpx; }
+.empty-title { margin-top: 16rpx; color: #303133; font-size: 46rpx; font-weight: 900; }
+.empty-description { max-width: 600rpx; margin-top: 22rpx; color: #718498; font-size: 28rpx; line-height: 1.75; }
+.empty-status { min-height: 72rpx; display: flex; align-items: center; gap: 12rpx; margin-top: 52rpx; padding: 0 24rpx; border: 1rpx solid #d5e6eb; border-radius: 999rpx; color: #217626; background: #f8fcfd; font-size: 23rpx; }
+.empty-status i { width: 13rpx; height: 13rpx; border-radius: 50%; background: #20b78f; box-shadow: 0 0 0 7rpx rgba(32, 183, 143, .1); }
+
+@import "../../styles/brand-theme.wxss";

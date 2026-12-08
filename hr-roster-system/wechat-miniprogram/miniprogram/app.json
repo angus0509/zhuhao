@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/employee-bind/index",
+    "pages/home/index",
+    "pages/employees/index",
+    "pages/employees/detail/index",
+    "pages/employees/add/index",
+    "pages/employees/onboard/index",
+    "pages/employees/transfer/index",
+    "pages/employees/transfer-handle/index",
+    "pages/employees/resign/index",
+    "pages/tasks/index",
+    "pages/channels/index",
+    "pages/advances/index",
+    "pages/payroll/index",
+    "pages/payroll/detail/index",
+    "pages/my-payslips/detail/index",
+    "pages/my-payslips/sign/index",
+    "pages/profile/index",
+    "pages/attendance/index",
+    "pages/attendance-management/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "优企云",
+    "backgroundColor": "#f7f9fc",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "仅在员工主动打卡时用于电子围栏位置校验"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#606266",
+    "selectedColor": "#217626",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "工作台"
+      },
+      {
+        "pagePath": "pages/employees/index",
+        "text": "驻厂"
+      },
+      {
+        "pagePath": "pages/advances/index",
+        "text": "预支"
+      },
+      {
+        "pagePath": "pages/payroll/index",
+        "text": "工资条"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

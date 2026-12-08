@@ -1,8 +1,9 @@
 /* 优企云 Web 最终设计系统：科技工业、高密度、统一字体与组件节奏。 */
 :root {
   --ui-font-body: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --ui-font-display: "HarmonyOS Sans SC", "Source Han Sans CN", "Noto Sans CJK SC", "PingFang SC", sans-serif;
-  --ui-font-number: "DIN Alternate", "HarmonyOS Sans SC", "Source Han Sans CN", sans-serif;
+  --ui-font-display: var(--ui-font-body);
+  --ui-font-number: var(--ui-font-body);
+  --youyi-font: var(--ui-font-body);
 
   --ui-text-xs: 11px;
   --ui-text-sm: 12px;
@@ -48,6 +49,11 @@ html, body, button, input, select, textarea {
   font-variant-numeric: tabular-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 标题、表单、数据与文字图标共用字体，覆盖旧组件里的局部字体声明。 */
+body :where(*, *::before, *::after) {
+  font-family: var(--ui-font-body) !important;
 }
 
 body {
@@ -316,4 +322,471 @@ button:disabled, .primary-button:disabled, .secondary-button:disabled { opacity:
 @media (prefers-reduced-motion: reduce) {
   .primary-button, .secondary-button, .danger-button, .table-button, .export-link, .quick-btn,
   input, select, textarea { transition: none !important; }
+}
+
+/* public/design-system-unified.css：电脑端商务视觉，沿用业务结构和状态语义。 */
+.login-art { display: none; }
+.login-composition { width: min(460px, 100%); }
+
+@media (min-width: 761px) {
+  /* 参考蚂蚁工资条公开页面：品牌绿 #33ac37、浅绿 #ebf7eb、灰白底 #f7f9fc。 */
+  :root {
+    --ui-ink-strong: #303133;
+    --ui-ink: #505050;
+    --ui-ink-soft: #606266;
+    --ui-line: #e8ecef;
+    --ui-line-strong: #d5dade;
+    --ui-surface: #fff;
+    --ui-surface-soft: #f7f9fc;
+    --ui-surface-muted: #f0f3f6;
+    --ui-accent: #258329;
+    --ui-accent-strong: #217626;
+    --ui-accent-soft: #ebf7eb;
+    --ui-shadow-panel: 0 4px 20px rgba(48, 49, 51, .035);
+    --ui-shadow-float: 0 24px 80px rgba(48, 70, 51, .12);
+    --ui-title-page: clamp(25px, 2vw, 30px);
+    --ui-radius-panel: 14px;
+    --premium-canvas: #f7f9fc;
+    --premium-login-surface: #ebf7eb;
+    --premium-rail-ink: #303133;
+    --premium-rail-muted: #606266;
+    --premium-rail-hover: #f1f9f1;
+    --premium-rail-active: #e2f3e3;
+    --premium-rail-pressed: #c5e8c7;
+    --premium-rail-selected-ink: #217626;
+    --premium-brand: #33ac37;
+    --premium-art-edge: rgba(51, 172, 55, .22);
+    --premium-art-face: rgba(51, 172, 55, .08);
+    --premium-art-shadow: rgba(39, 115, 42, .08);
+    --premium-focus: rgba(51, 172, 55, .16);
+    --layout-gutter: clamp(22px, 2.4vw, 40px);
+    --youyi-ink: var(--ui-ink-strong);
+    --youyi-muted: var(--ui-ink-soft);
+    --youyi-line: var(--ui-line);
+    --ink: var(--ui-ink-strong);
+    --muted: var(--ui-ink-soft);
+    --line: var(--ui-line);
+    --blue: var(--ui-accent);
+    --green: var(--ui-accent);
+  }
+
+  .desktop-intro,
+  .login-brand span,
+  .login-panel .eyebrow,
+  .login-copy,
+  .login-hint,
+  .sidebar .brand-block span,
+  .app-shell .eyebrow,
+  .office-welcome > div > p,
+  .module-hero > div > p,
+  .dashboard-masthead > div > p,
+  .pulse-heading-sub,
+  .pulse-code,
+  .section-title > div > span,
+  .section-title > strong,
+  .rail-head > div > span,
+  .chart-head > div > span,
+  .office-action small {
+    display: none !important;
+  }
+
+  .login-screen::before, .login-panel::before,
+  .brand-mark::before, .sidebar::before, .sidebar::after,
+  .sidebar-footer::after, .workspace::before,
+  .office-welcome::before, .module-hero::before, .dashboard-masthead::before,
+  .office-welcome::after, .module-hero::after, .dashboard-masthead::after,
+  .pulse-card::after, .metric-cell::after,
+  .main-panel::before, .business-panel::before, .detail-panel::before,
+  .data-table thead th::after,
+  .module-view:not(.hidden)::before, .content-grid:not(.hidden)::before,
+  .office-view:not(.hidden)::before, .dashboard-view:not(.hidden)::before {
+    content: none !important;
+  }
+
+  /* 登录：品牌建筑感图形与安静表单共享同一块画布。 */
+  .login-screen {
+    padding: 40px;
+    overflow-y: auto;
+    background: var(--premium-canvas) !important;
+  }
+  .login-composition {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(1080px, 100%);
+    min-height: 620px;
+    overflow: hidden;
+    border: 1px solid var(--ui-line);
+    border-radius: 22px;
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-float);
+  }
+  .login-identity {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 44px;
+    color: var(--premium-rail-ink);
+    background: var(--premium-login-surface);
+  }
+  .login-brand { position: relative; z-index: 1; gap: 14px; }
+  .login-brand strong {
+    color: var(--premium-rail-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: none;
+    font-size: 21px;
+    font-weight: 500 !important;
+    letter-spacing: .02em;
+    line-height: 1.5;
+    text-shadow: none;
+  }
+  .brand-mark {
+    border: 1px solid var(--ui-line-strong) !important;
+    background: var(--ui-accent-soft) !important;
+    color: var(--ui-accent-strong) !important;
+    box-shadow: none !important;
+    text-shadow: none;
+    border-radius: 12px !important;
+  }
+  .login-brand .brand-mark {
+    width: 44px; height: 44px;
+    color: var(--ui-accent-strong) !important;
+    border-color: var(--premium-art-edge) !important;
+    background: transparent !important;
+    font-size: 23px;
+  }
+  /* 品牌区以云与员工、考勤、薪资图形构成视觉中心，不添加介绍文案。 */
+  .login-art { display: grid; place-items: center; position: relative; flex: 1; min-height: 380px; margin-top: 12px; }
+  .login-cloud-art { display: block; width: 116%; max-width: none; height: auto; pointer-events: none; }
+  .login-panel {
+    align-content: center;
+    width: 100%;
+    gap: 24px;
+    padding: 60px clamp(32px, 4.8vw, 76px);
+    border: 0 !important;
+    border-radius: 0;
+    background: var(--ui-surface) !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+  }
+  .login-panel h1 {
+    margin: 0 0 16px;
+    color: var(--ui-ink-strong);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+  .login-panel label { gap: 10px; }
+  .login-panel label > span { font-size: 13px; }
+  .login-panel input { min-height: 50px; background: var(--ui-surface-soft) !important; }
+  .login-panel .primary-button { min-height: 50px !important; margin-top: 8px; font-size: 14px !important; }
+
+  /* 内部工作区：白底、浅灰分隔和绿色选中态构成稳定的层次。 */
+  html, body { background: var(--premium-canvas) !important; }
+  .sidebar {
+    background: var(--ui-surface) !important;
+    border-right: 1px solid var(--ui-line) !important;
+    box-shadow: none !important;
+    padding: 24px 14px 18px !important;
+  }
+  .sidebar .brand-block { padding-bottom: 24px !important; border-color: var(--premium-art-edge) !important; }
+  .sidebar .brand-mark {
+    color: var(--ui-accent-strong) !important;
+    background: transparent !important;
+    border-color: var(--premium-art-edge) !important;
+    box-shadow: none !important;
+  }
+  .sidebar .brand-block strong {
+    color: var(--premium-rail-ink);
+    -webkit-text-fill-color: currentColor;
+    background: none; text-shadow: none;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+  }
+  .nav-stack { gap: 6px !important; margin-top: 24px !important; scrollbar-color: var(--premium-rail-active) transparent; }
+  .nav-group .nav-item { min-height: 48px !important; grid-template-rows: 1fr; }
+  .nav-group .nav-item strong { align-self: center; font-size: 13px !important; color: var(--premium-rail-ink); }
+  .nav-group .nav-item small, .nav-group .nav-item > span { display: none; }
+  .nav-item::before { color: var(--premium-rail-muted); background: transparent !important; border-color: transparent; box-shadow: none !important; }
+  .nav-item, .nav-subitem {
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, scale 120ms ease;
+  }
+  .nav-item:hover { background: var(--premium-rail-hover) !important; border-color: transparent !important; box-shadow: none !important; }
+  .nav-item.active {
+    color: var(--premium-rail-selected-ink) !important;
+    background: var(--premium-rail-active) !important;
+    border-color: transparent !important;
+    box-shadow: inset 3px 0 0 var(--premium-brand) !important;
+    animation: nav-selection-enter 220ms ease-out both;
+  }
+  .nav-group .nav-item.active strong { color: var(--premium-rail-selected-ink) !important; text-shadow: none; }
+  .nav-item.active::before, .nav-item:hover::before { color: var(--ui-accent-strong); background: transparent !important; border-color: transparent; }
+  .nav-group[data-nav-group="attendance"] .nav-item::before { content: "勤"; }
+  .nav-submenu { border-color: var(--premium-art-edge); margin-block: 6px; }
+  .nav-submenu:not([hidden]) { animation: nav-submenu-enter 200ms ease-out both; }
+  .nav-subitem { color: var(--premium-rail-muted); min-height: 34px; font-size: 12px; }
+  .nav-subitem:hover { color: var(--premium-rail-ink); background: var(--premium-rail-hover); }
+  .nav-subitem.active {
+    color: var(--premium-rail-selected-ink);
+    background: var(--premium-rail-active);
+    font-weight: var(--ui-weight-semibold);
+    animation: nav-selection-enter 220ms ease-out both;
+  }
+  .nav-item:active:not(:disabled), .nav-subitem:active:not(:disabled) {
+    background: var(--premium-rail-pressed) !important;
+    scale: .98;
+  }
+  .nav-subitem.active::before { background: var(--premium-brand); box-shadow: none; }
+  .sidebar-footer { background: transparent !important; border-color: var(--premium-art-edge) !important; border-radius: 10px !important; }
+  .sidebar-footer span { color: var(--premium-rail-muted) !important; }
+  .sidebar-footer strong { color: var(--premium-rail-ink) !important; }
+  .workspace { padding-top: 22px !important; }
+  .topbar, .topbar.is-scrolled {
+    padding: 0 0 20px !important;
+    margin-bottom: 24px !important;
+    border: 0 !important; border-bottom: 1px solid var(--ui-line) !important;
+    border-radius: 0; background: var(--premium-canvas); box-shadow: none; backdrop-filter: none;
+  }
+  .topbar h1 { margin: 0; font-weight: 600 !important; background: none; -webkit-text-fill-color: currentColor; }
+  .topbar-actions { gap: 8px; }
+  .user-pill { color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-line); box-shadow: none; }
+
+  .office-view { gap: 20px !important; }
+  .office-main, .office-rail { gap: 18px !important; }
+  .office-welcome, .module-hero, .dashboard-masthead {
+    padding: 24px !important;
+    min-height: 104px !important;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-surface) !important;
+    box-shadow: none !important;
+  }
+  .office-welcome h2, .module-hero h2, .dashboard-masthead h2 { color: var(--ui-ink-strong) !important; margin-bottom: 0; font-weight: 600 !important; }
+  .office-date { border-color: var(--ui-line); }
+  .office-date span { color: var(--ui-ink-soft); }
+  .office-date strong { color: var(--ui-ink-strong); }
+  .office-statline { border: 1px solid var(--ui-line) !important; background: var(--ui-line); box-shadow: none; }
+  .office-statline article { min-height: 80px !important; padding: 16px !important; background: var(--ui-surface) !important; }
+  .office-statline strong, .metric-cell strong, .mini-kpi strong { color: var(--ui-ink-strong); }
+  .office-statline article span { color: var(--ui-ink-soft); }
+  .operations-pulse, .office-section, .rail-panel, .business-panel, .chart-panel,
+  .main-panel, .detail-panel, .risk-panel, .office-lifecycle {
+    border: 1px solid var(--ui-line) !important;
+    border-radius: var(--ui-radius-panel) !important;
+    background: var(--ui-surface) !important;
+    box-shadow: var(--ui-shadow-panel) !important;
+  }
+  .operations-pulse, .office-section, .rail-panel { padding: 20px !important; }
+  .pulse-heading, .section-title, .rail-head { border-color: var(--ui-line); }
+  .pulse-heading { border-bottom-style: solid; }
+  .pulse-grid { grid-template-columns: 1fr !important; }
+  .pulse-card { min-height: 0 !important; padding: 18px !important; border-color: var(--ui-line); background: var(--ui-surface-soft); box-shadow: none; }
+  .pulse-card::before, .office-action::after, .metric-cell::before { content: none; }
+  .pulse-mark, .office-icon { color: var(--ui-accent-strong) !important; background: var(--ui-accent-soft) !important; box-shadow: none !important; font-family: var(--ui-font-body); }
+  .pulse-cta { color: var(--ui-accent-strong); }
+  .pulse-hero:not(.good):not(.warning):not(.danger) { background: var(--ui-surface); border-color: var(--ui-line); }
+  .office-grid, .office-grid.compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .office-action { min-height: 76px !important; padding: 14px !important; border-color: var(--ui-line); border-radius: 10px; background: var(--ui-surface); box-shadow: none; }
+  .office-action:hover, .pulse-card:hover { transform: translateY(-1px); border-color: var(--ui-accent); background: var(--ui-surface-soft); box-shadow: var(--ui-shadow-panel); }
+  .office-lifecycle-step { border-color: var(--ui-line) !important; background: var(--ui-surface-soft) !important; }
+  .office-lifecycle-step strong { color: var(--ui-ink-strong); }
+  .office-lifecycle-step strong b { color: var(--ui-accent-strong); }
+  .office-lifecycle-step > span { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
+  .office-lifecycle-head h3 { color: var(--ui-ink-strong); }
+  .filter-bar { background: var(--ui-surface-soft); border-color: var(--ui-line); }
+  .metric-cell, .mini-kpi { border-color: var(--ui-line); background: var(--ui-surface); box-shadow: none; }
+  .roster-command-bar { color: var(--ui-ink-strong); border-color: var(--ui-line); background: var(--ui-surface-soft); box-shadow: none; }
+  .quick-entry-card { border-color: var(--ui-line); background: var(--ui-surface); box-shadow: none; }
+  .quick-entry-bar { background: var(--ui-surface-soft); }
+  .quick-entry-card:not(.quick-entry--danger) .quick-entry-icon { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
+  .segmented-control button:not(.active) { color: var(--ui-ink-soft); }
+  .data-table thead th { color: var(--ui-ink-soft) !important; height: 44px; background: var(--ui-surface-soft) !important; border-bottom: 1px solid var(--ui-line) !important; }
+  .data-table td { padding-block: 13px !important; }
+
+  /* 交互状态：键盘焦点清晰，按钮按下有反馈，保留异常状态原有语义。 */
+  .primary-button { background: var(--ui-accent-strong) !important; box-shadow: none !important; }
+  .primary-button:hover { background: var(--ui-accent) !important; }
+  .secondary-button:hover, .table-button:hover, .export-link:hover { background: var(--ui-surface-soft) !important; }
+  .primary-button:hover, .secondary-button:hover, .table-button:hover, .export-link:hover { box-shadow: none !important; transform: none; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:focus-visible, a:focus-visible, .office-lifecycle-step:focus-visible,
+  .nav-item:focus-visible, .nav-subitem:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+  .nav-item:focus-visible, .nav-subitem:focus-visible { outline-color: var(--ui-accent-strong); }
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px var(--premium-focus) !important; }
+}
+
+@keyframes nav-selection-enter {
+  from { translate: -4px 0; opacity: .72; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes nav-submenu-enter {
+  from { translate: 0 -5px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+/* 减少动态效果时仍保留菜单颜色反馈和选中标记。 */
+@media (prefers-reduced-motion: reduce) {
+  .nav-item, .nav-subitem, .nav-submenu:not([hidden]),
+  .nav-item.active, .nav-subitem.active {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nav-item:active:not(:disabled), .nav-subitem:active:not(:disabled) { scale: 1; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .login-screen { padding: 28px; }
+  .login-identity { padding: 28px; }
+  .login-brand { grid-template-columns: 1fr; gap: 18px; }
+  .login-brand strong { font-size: 18px; }
+  .login-panel { padding: 44px 32px; }
+  .office-view { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* 小屏保留完整登录表单，装饰区退出布局。 */
+@media (max-width: 760px) {
+  .login-composition { padding: 28px 24px; border-radius: 20px; background: #fff; }
+  .login-identity { margin-bottom: 24px; }
+  .login-panel { width: 100%; padding: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .login-panel::before { content: none; }
+  .login-panel h1 { margin: 0; }
+}
+
+/* public/design-system-unified.css：已确认的云形 HR 品牌标志，保持图片比例与透明背景。 */
+.brand-logo-block,
+.sidebar .brand-logo-block {
+  display: block;
+  grid-template-columns: 1fr !important;
+}
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.login-brand .brand-logo { width: 280px; max-width: 100%; }
+.sidebar .brand-logo { width: 190px; max-width: 100%; }
+@media (max-width: 760px) {
+  .login-brand .brand-logo { width: 220px; }
+  .sidebar .brand-logo { width: 164px; }
+}
+
+/* public/design-system-unified.css：手机端沿用已确认的优企云品牌，触控目标至少 44px。 */
+@media (max-width: 760px) {
+  :root {
+    --ui-ink-strong: #303133;
+    --ui-ink: #505050;
+    --ui-ink-soft: #606266;
+    --ui-line: #e8ecef;
+    --ui-line-strong: #d5dade;
+    --ui-surface-soft: #f7f9fc;
+    --ui-surface-muted: #f0f3f6;
+    --ui-accent: #258329;
+    --ui-accent-strong: #217626;
+    --ui-accent-soft: #ebf7eb;
+    --ui-shadow-panel: 0 4px 20px rgba(48,49,51,.035);
+    --ui-shadow-float: 0 20px 60px rgba(48,70,51,.12);
+    --ink: var(--ui-ink-strong);
+    --muted: var(--ui-ink-soft);
+    --line: var(--ui-line);
+    --blue: var(--ui-accent);
+    --green: var(--ui-accent);
+    --panel: #fff;
+    --panel-2: #f7f9fc;
+  }
+  body { background: var(--ui-surface-soft) !important; background-image: none !important; }
+  .login-screen {
+    height: 100dvh;
+    min-height: 100vh;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--ui-surface-soft) !important;
+  }
+  .login-composition { margin: auto; width: min(420px, 100%); padding: 28px 24px; border: 1px solid var(--ui-line); box-shadow: var(--ui-shadow-panel); }
+  .login-brand .brand-logo { width: 210px; }
+  .login-identity { margin-bottom: 32px; }
+  .login-panel { min-height: 0; gap: 22px; color: var(--ui-ink-strong) !important; }
+  .login-panel h1 { color: var(--ui-ink-strong) !important; font-size: 25px; }
+  .login-panel label span { color: var(--ui-ink-soft) !important; }
+  .login-panel input { height: 48px; color: var(--ui-ink-strong) !important; background: var(--ui-surface-soft) !important; }
+  .login-panel .primary-button { min-height: 48px !important; font-size: 15px !important; }
+  .login-screen:not(.hidden) ~ .app-shell,
+  body:has(.login-screen:not(.hidden)) .mobile-tabbar { display: none !important; }
+  .desktop-intro, .login-hint, .app-shell .eyebrow,
+  .office-welcome > div > p, .module-hero > div > p,
+  .dashboard-masthead > div > p, .pulse-heading-sub, .pulse-code,
+  .section-title > div > span, .section-title > strong,
+  .rail-head > div > span, .chart-head > div > span, .office-action small { display: none !important; }
+  .login-screen::before, .sidebar::before, .sidebar::after,
+  .workspace::before, .office-welcome::before, .office-welcome::after,
+  .module-hero::before, .module-hero::after, .dashboard-masthead::before, .dashboard-masthead::after,
+  .pulse-card::after, .metric-cell::after, .main-panel::before, .business-panel::before, .detail-panel::before,
+  .office-view:not(.hidden)::before, .module-view:not(.hidden)::before, .content-grid:not(.hidden)::before { content: none !important; }
+  .sidebar { background: #fff !important; border-bottom: 1px solid var(--ui-line) !important; box-shadow: none !important; }
+  .sidebar .brand-logo { width: 144px; }
+  .topbar, .main-panel, .business-panel, .detail-panel, .office-section, .rail-panel,
+  .office-lifecycle, .operations-pulse, .pulse-card, .module-hero, .dashboard-masthead {
+    color: var(--ui-ink-strong) !important;
+    border-color: var(--ui-line) !important;
+    background: #fff !important;
+    box-shadow: var(--ui-shadow-panel) !important;
+  }
+  .office-welcome { min-height: 84px !important; color: var(--ui-ink-strong) !important; background: var(--ui-accent-soft) !important; border: 1px solid #dceedd !important; box-shadow: none !important; }
+  .office-date, .office-date span, .office-date strong { color: var(--ui-ink-soft) !important; border-color: #cde6ce !important; }
+  .office-statline article, .metric-cell, .pulse-hero, .pulse-row { color: var(--ui-ink-strong) !important; background: var(--ui-surface-soft) !important; border-color: var(--ui-line) !important; }
+  .office-statline strong, .metric-cell strong, .pulse-hero strong, .pulse-row b { color: var(--ui-ink-strong) !important; }
+  .office-statline span, .metric-cell span, .pulse-hero span, .pulse-row i { color: var(--ui-ink-soft) !important; }
+  .office-icon, .pulse-mark, .office-lifecycle-step > span { color: var(--ui-accent-strong) !important; background: var(--ui-accent-soft) !important; box-shadow: none !important; }
+  .office-action, .office-lifecycle-step { border-color: var(--ui-line) !important; background: #fff !important; }
+  .primary-button { color: #fff !important; background: var(--ui-accent-strong) !important; box-shadow: none !important; }
+  .secondary-button, .table-button, .export-link, .quick-btn { color: var(--ui-accent-strong) !important; background: var(--ui-accent-soft) !important; border-color: #dceedd !important; box-shadow: none !important; }
+  .primary-button, .secondary-button, .mobile-navigation-item { min-height: 44px !important; }
+  .user-pill { color: var(--ui-accent-strong) !important; background: var(--ui-accent-soft) !important; }
+  .mobile-tabbar { background: #fff !important; border-color: var(--ui-line) !important; box-shadow: 0 -3px 18px rgba(48,49,51,.04) !important; }
+  .mobile-tabbar button { min-height: 52px; color: var(--ui-ink-soft) !important; border-radius: 10px; }
+  .mobile-tabbar button.active, .mobile-navigation-item.active { color: var(--ui-accent-strong) !important; background: #e2f3e3 !important; border-color: #b4deb6 !important; }
+  .mobile-tabbar button.active span { color: var(--ui-accent-strong) !important; }
+  .mobile-tabbar button, .mobile-navigation-item, .office-action, .office-lifecycle-step {
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .mobile-tabbar button:active, .mobile-navigation-item:active, .office-action:active, .office-lifecycle-step:active {
+    color: var(--ui-accent-strong) !important; background: #c5e8c7 !important; transform: scale(.98);
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .mobile-tabbar button, .mobile-navigation-item, .office-action, .office-lifecycle-step,
+  .mobile-tabbar button:active, .mobile-navigation-item:active, .office-action:active, .office-lifecycle-step:active { transition: none !important; transform: none !important; }
+}
+@media (max-width: 760px) {
+  .topbar h1, .office-lifecycle-head h3, .office-lifecycle-step strong, .pulse-heading-main h3 { color: var(--ui-ink-strong) !important; }
+  .office-lifecycle-step b { color: var(--ui-accent-strong) !important; }
+  .office-statline { background: var(--ui-line) !important; }
+  .office-welcome { grid-template-columns: minmax(0, 1fr) !important; gap: 8px; }
+  .office-date { margin: 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; }
+  .office-date span { display: none; }
+}
+@media (max-width: 760px) {
+  .topbar h1 { -webkit-text-fill-color: var(--ui-ink-strong); background: none !important; }
+}
+
+/* 平板宽度也约束网格子项，宽表格只在自身容器内横向滚动。 */
+.module-view > * { min-width: 0; max-width: 100%; }
+.module-view .table-wrap { min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+
+/* 登录覆盖层可见时，所有屏宽都移除后台布局，避免底部透出和额外滚动。 */
+.login-screen:not(.hidden) ~ .app-shell,
+body:has(.login-screen:not(.hidden)) .mobile-tabbar { display: none !important; }
+
+/* 弹窗面板跟随容器宽度，避免旧视口宽度规则将手机表单撑出屏幕。 */
+.modal > .modal-panel { width: 100%; max-width: 100%; min-width: 0; }
+.modal .form-grid > *, .modal .modal-head > div { min-width: 0; }
+.modal .form-grid input, .modal .form-grid select, .modal .form-grid textarea { min-width: 0; max-width: 100%; }
+.modal .eyebrow { display: none; }
+.payroll-import-guide { color: var(--ui-ink); background: var(--ui-accent-soft); border-color: var(--ui-line); }
+.payroll-import-guide strong { color: var(--ui-accent-strong); }
+.payroll-import-guide small { color: var(--ui-ink-soft); }
+@media (max-width: 760px) {
+  .modal-actions { flex-wrap: wrap; gap: 8px; }
+  .payroll-import-panel .sticky-actions > button { flex: 1 1 calc(50% - 8px); min-width: 0; white-space: normal; }
 }

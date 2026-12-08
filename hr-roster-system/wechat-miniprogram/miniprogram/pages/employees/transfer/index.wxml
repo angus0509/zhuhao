@@ -1,0 +1,17 @@
+<view class="manager-ui page-shell">
+  <view class="page-head"><view><text class="brand-intro page-kicker">TRANSFER</text><text class="page-title">员工转岗</text></view></view>
+  <view wx:if="{{loading}}" class="loading-state">加载中...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadPage" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:else>
+    <view class="employee-line"><text class="ui-value">{{employee.name}}</text><text>{{employee.customerName}} · {{employee.positionName}}</text></view>
+    <view class="form-card">
+      <view class="field"><text>目标客户</text><picker range="{{customerNames}}" value="{{customerIndex}}" bindchange="onCustomer"><view class="picker-value">{{customerIndex >= 0 ? customerNames[customerIndex] : '请选择目标客户'}}</view></picker></view>
+      <view class="field"><text>目标项目{{projectRequired ? ' *' : ''}}</text><picker range="{{projectNames}}" value="{{projectIndex}}" bindchange="onProject"><view class="picker-value">{{projectIndex >= 0 ? projectNames[projectIndex] : (projectRequired ? '请选择目标项目' : '该客户暂不关联项目')}}</view></picker><text class="ui-hint" wx:if="{{projectRequired && !projectNames.length}}">该客户暂无可用项目，请先由企业管理员建立项目。</text></view>
+      <view class="field"><text>目标岗位</text><picker range="{{positionNames}}" value="{{positionIndex}}" bindchange="onPosition"><view class="picker-value">{{positionIndex >= 0 ? positionNames[positionIndex] : '请选择目标岗位'}}</view></picker></view>
+      <view class="field"><text>生效日期</text><picker mode="date" value="{{effectiveDate}}" bindchange="onDate"><view class="picker-value">{{effectiveDate}}</view></picker></view>
+      <view class="field"><text>转岗原因</text><textarea value="{{remark}}" bindinput="onRemark" maxlength="200" placeholder="请填写转岗原因" /></view>
+    </view>
+    <view class="warning-note">跨项目转岗将提交给目标项目驻厂人员接收；跨客户转岗需企业HR复核。</view>
+    <button hover-class="brand-pressed" class="primary-button" bindtap="submit" disabled="{{submitting}}">{{submitting ? '提交中...' : '确认转岗'}}</button>
+  </block>
+</view>

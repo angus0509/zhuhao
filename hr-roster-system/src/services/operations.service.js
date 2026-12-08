@@ -1217,8 +1217,11 @@ function parseItemsForManager(value) {
 }
 
 async function getPayrollBatchDetail(companyId, batchId, query = {}, user) {
+  const receiptFilter = query.receiptFilter === undefined || query.receiptFilter === '' ? 'all' : query.receiptFilter;
+  const filterCounts = { all: 'total', pending_view: 'pendingViewCount', pending_sign: 'pendingSignCount', signed: 'signedCount', dispute: 'disputeCount' };
+  if (typeof receiptFilter !== 'string' || !Object.hasOwn(filterCounts, receiptFilter)) throw createError('工资状态筛选无效');
   const { page, pageSize, offset } = paging(query, { defaultPageSize: 20, maxPageSize: 100 });
-  const params = { companyId, batchId: Number(batchId), pageSize, offset };
+  const params = { companyId, batchId: Number(batchId), pageSize, offset, receiptFilter };
   const scope = projectScope(user, params, 'p');
   const batch = await db.first(
     `SELECT b.id,b.batch_no batchNo,b.salary_month salaryMonth,b.batch_status batchStatus,
@@ -1299,6 +1302,25 @@ async function getPayrollBatchDetail(companyId, batchId, query = {}, user) {
        AND dispute.salary_detail_id=d.id AND dispute.employee_id=d.employee_id
        AND dispute.handle_status IN (0,1)
      WHERE d.company_id=:companyId AND d.batch_id=:batchId ${scope}
+       AND (
+         :receiptFilter = 'all'
+         OR (:receiptFilter = 'pending_view' AND d.receipt_status=1 AND NOT EXISTS(
+           SELECT 1 FROM salary_receipt_log view_log
+           WHERE view_log.company_id=d.company_id AND view_log.salary_detail_id=d.id
+             AND view_log.employee_id=d.employee_id AND view_log.action_type='VIEW'
+         ))
+         OR (:receiptFilter = 'pending_sign' AND d.receipt_status=1 AND EXISTS(
+           SELECT 1 FROM salary_receipt_log view_log
+           WHERE view_log.company_id=d.company_id AND view_log.salary_detail_id=d.id
+             AND view_log.employee_id=d.employee_id AND view_log.action_type='VIEW'
+         ))
+         OR (:receiptFilter = 'signed' AND d.receipt_status=2)
+         OR (:receiptFilter = 'dispute' AND (d.receipt_status=3 OR EXISTS(
+           SELECT 1 FROM salary_dispute open_dispute
+           WHERE open_dispute.company_id=d.company_id AND open_dispute.salary_detail_id=d.id
+             AND open_dispute.employee_id=d.employee_id AND open_dispute.handle_status IN (0,1)
+         )))
+       )
      ORDER BY d.id LIMIT :pageSize OFFSET :offset`,
     params
   );
@@ -1327,7 +1349,8 @@ async function getPayrollBatchDetail(companyId, batchId, query = {}, user) {
     },
     page,
     pageSize,
-    total,
+    receiptFilter,
+    total: Number(progress?.[filterCounts[receiptFilter]] || 0),
     list: rows.map(item => {
       const { itemSnapshot, ...rest } = item;
       const items = parseItemsForManager(itemSnapshot);

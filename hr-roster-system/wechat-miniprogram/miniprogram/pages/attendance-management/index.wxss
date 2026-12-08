@@ -1,0 +1,44 @@
+.attendance-page { min-height: 100vh; padding: 24rpx 24rpx calc(48rpx + env(safe-area-inset-bottom)); color: #303133; background: #edf3f7; }
+.attendance-head { padding: 30rpx 30rpx 34rpx; border-radius: 20rpx; color: #fff; background: #071a2d; box-shadow: 0 18rpx 38rpx rgba(7, 26, 45, .2); }
+.attendance-kicker, .attendance-title, .attendance-note { display: block; }
+.attendance-kicker { color: #606266; font-size: 19rpx; font-weight: 800; letter-spacing: 3rpx; }
+.attendance-title { margin-top: 10rpx; font-size: 42rpx; font-weight: 900; }
+.attendance-note { margin-top: 8rpx; color: #606266; font-size: 22rpx; }
+.project-picker { display: flex; align-items: center; gap: 20rpx; min-height: 92rpx; margin-top: 20rpx; padding: 16rpx 22rpx; border: 1rpx solid #d4e0e7; border-radius: 14rpx; background: #fff; }
+.project-picker > view { flex: 1; min-width: 0; }
+.project-picker text, .project-picker .ui-value { display: block; }
+.project-picker > view > text { color: #708393; font-size: 20rpx; }
+.project-picker .ui-value { margin-top: 6rpx; overflow: hidden; color: #303133; font-size: 27rpx; text-overflow: ellipsis; white-space: nowrap; }
+.project-picker > text { flex-shrink: 0; color: #303133; font-size: 23rpx; font-weight: 800; }
+.view-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8rpx; margin: 20rpx 0; padding: 7rpx; border-radius: 16rpx; background: #dbe5eb; }
+.view-tabs button { min-width: 0; height: 72rpx; padding: 0 8rpx; border: 0; border-radius: 12rpx; color: #217626; background: transparent; font-size: 23rpx; line-height: 72rpx; }
+.view-tabs button::after { border: 0; }
+.view-tabs button.active { color: #fff; background: #087f5b; font-weight: 800; }
+.period-picker { display: flex; align-items: center; gap: 12rpx; min-height: 78rpx; padding: 0 22rpx; border: 1rpx solid #d4e0e7; border-radius: 14rpx; background: #fff; font-size: 23rpx; }
+.period-picker .ui-value { flex: 1; font-size: 28rpx; }
+.period-picker > text { color: #303133; font-weight: 800; }
+.record-count { margin: 20rpx 2rpx 12rpx; color: #708393; font-size: 22rpx; }
+.page-state { padding: 100rpx 20rpx; color: #708393; text-align: center; }
+.page-state.error { color: #b53b3b; }
+.attendance-row, .monthly-row, .exception-row { margin-top: 14rpx; padding: 22rpx; border-left: 7rpx solid #28a47a; border-radius: 14rpx; background: #fff; box-shadow: 0 8rpx 22rpx rgba(18, 46, 68, .06); }
+.attendance-row.abnormal, .exception-row { border-left-color: #d9962d; }
+.row-main, .time-line, .metric-line, .monthly-hours, .monthly-flags, .exception-row > view { display: flex; align-items: center; justify-content: space-between; gap: 14rpx; }
+.row-main .ui-value, .monthly-row > .ui-value, .exception-row .ui-value { font-size: 29rpx; }
+.status-label, .exception-status { flex-shrink: 0; padding: 6rpx 13rpx; border-radius: 8rpx; color: #303133; background: #e5f6ef; font-size: 21rpx; font-weight: 800; }
+.attendance-row.abnormal .status-label, .exception-status { color: #945d0b; background: #fff2d9; }
+.time-line, .metric-line, .monthly-hours, .monthly-flags { margin-top: 14rpx; color: #63798a; font-size: 22rpx; }
+.time-line { align-items: flex-start; }
+.time-line text { width: 50%; overflow-wrap: anywhere; }
+.metric-line { padding-top: 13rpx; border-top: 1rpx solid #e5ecf0; color: #303133; font-weight: 700; }
+.monthly-hours { color: #303133; font-weight: 800; }
+.monthly-flags { display: grid; grid-template-columns: 1fr 1fr; gap: 9rpx 20rpx; }
+.exception-row > view > text { color: #718493; font-size: 21rpx; }
+.exception-reason { display: block; margin-top: 14rpx; color: #217626; font-size: 23rpx; line-height: 1.55; overflow-wrap: anywhere; }
+.exception-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx solid #e5ecf0; }
+.exception-actions button { height: 68rpx; border: 1rpx solid #d4e0e7; border-radius: 12rpx; color: #6f4b18; background: #fff8ea; font-size: 23rpx; line-height: 66rpx; }
+.exception-actions button::after { border: 0; }
+.exception-actions button.approve { border-color: #b8e2d2; color: #303133; background: #e8f7f1; font-weight: 800; }
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";

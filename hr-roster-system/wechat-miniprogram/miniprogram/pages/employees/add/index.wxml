@@ -1,0 +1,169 @@
+<view class="manager-ui page-shell employee-form-page">
+  <view class="page-head onboarding-head">
+    <view>
+      <text class="brand-intro page-kicker">EMPLOYEE ONBOARDING</text>
+      <text class="page-title">{{pageTitle}}</text>
+      <text class="page-subtitle">身份核验 · 客户归属 · 用工信息 · 招聘渠道</text>
+    </view>
+    <text class="mode-badge">{{editingEmployeeId ? '档案维护' : '快速建档'}}</text>
+  </view>
+
+  <view class="workflow-strip">
+    <view class="active"><text class="ui-icon">1</text><text>身份</text></view>
+    <view><text class="ui-icon">2</text><text>归属</text></view>
+    <view><text class="ui-icon">3</text><text>用工</text></view>
+    <view><text class="ui-icon">4</text><text>提交</text></view>
+  </view>
+
+  <view wx:if="{{!loaded}}" class="loading-state">正在加载客户、项目和岗位...</view>
+
+  <block wx:else>
+    <view wx:if="{{submitError}}" class="error-state form-error">{{submitError}}</view>
+    <view wx:if="{{partialWarning}}" class="error-state form-error">{{partialWarning}}</view>
+
+    <view wx:if="{{!editingEmployeeId}}" class="entry-mode-panel">
+      <view class="entry-mode-title"><text>录入方式</text><text class="ui-hint">选择本次员工所处阶段</text></view>
+      <view class="entry-mode-options">
+        <view class="entry-mode-option {{entryMode === 'interview' ? 'active' : ''}}" bindtap="setEntryMode" data-mode="interview" hover-class="brand-pressed" hover-stay-time="100">面试</view>
+        <view class="entry-mode-option {{entryMode === 'direct' ? 'active' : ''}}" bindtap="setEntryMode" data-mode="direct" hover-class="brand-pressed" hover-stay-time="100">待到岗</view>
+      </view>
+      <text class="entry-mode-hint">{{entryMode === 'interview' ? '保存后进入面试名单，通过后再转待到岗' : '保存后进入待到岗，再确认入职或标记未入职'}}</text>
+    </view>
+
+    <view class="ocr-card" wx:if="{{!editingEmployeeId}}">
+      <view class="ocr-copy">
+        <text class="brand-intro ocr-eyebrow">SMART OCR</text>
+        <text class="ocr-title">扫描身份证快速建档</text>
+        <text class="ocr-tip">自动填写姓名、性别和身份证号，提交前请人工核对</text>
+      </view>
+      <button hover-class="brand-pressed" class="ocr-button" bindtap="scanIdCard" loading="{{ocrLoading}}" disabled="{{ocrLoading}}">
+        {{ocrLoading ? '正在识别...' : '拍摄 / 选择身份证'}}
+      </button>
+      <text wx:if="{{ocrStatus}}" class="ocr-status {{ocrStatusTone}}">{{ocrStatus}}</text>
+      <text class="ocr-privacy">图片仅用于本次识别，不在小程序本地保存。</text>
+    </view>
+
+    <view class="section-card">
+      <view class="section-heading">
+        <view><text class="ui-icon">01</text><text>员工身份信息</text></view>
+        <text class="ui-hint">{{editingEmployeeId ? '档案维护' : (entryMode === 'interview' ? '保存后进入面试名单' : '保存后进入待到岗')}}</text>
+      </view>
+      <view class="field">
+        <text>姓名 <text class="required">*</text></text>
+        <input value="{{form.name}}" bindinput="onField" data-field="name" placeholder="请输入员工姓名" />
+      </view>
+      <view class="field">
+        <text>性别</text>
+        <view class="radio-group">
+          <view class="radio {{form.gender === 1 ? 'active' : ''}}" bindtap="setGender" data-value="1" hover-class="brand-pressed" hover-stay-time="100">男</view>
+          <view class="radio {{form.gender === 2 ? 'active' : ''}}" bindtap="setGender" data-value="2" hover-class="brand-pressed" hover-stay-time="100">女</view>
+        </view>
+      </view>
+      <view class="field">
+        <text>身份证号 <text wx:if="{{entryMode === 'direct' && (!editingEmployeeId || canViewSensitiveEmployee)}}" class="required">*</text></text>
+        <input value="{{form.idCardNo}}" bindinput="onField" data-field="idCardNo" maxlength="18" placeholder="{{editingEmployeeId && !canViewSensitiveEmployee ? '无权限查看，留空保持原值' : '18位身份证号'}}" disabled="{{editingEmployeeId && !canViewSensitiveEmployee}}" />
+      </view>
+      <view class="field">
+        <text>地址</text>
+        <input value="{{form.address}}" bindinput="onField" data-field="address" maxlength="255" placeholder="拍摄身份证后自动识别，也可手工填写" disabled="{{editingEmployeeId && !canViewSensitiveEmployee}}" />
+      </view>
+      <view class="field">
+        <text>手机号 <text class="field-optional">选填</text></text>
+        <input value="{{form.phone}}" bindinput="onField" data-field="phone" type="number" maxlength="11" placeholder="{{editingEmployeeId && !canViewSensitiveEmployee ? '无权限查看，留空保持原值' : '可后续补充，填写时需为11位'}}" disabled="{{editingEmployeeId && !canViewSensitiveEmployee}}" />
+      </view>
+      <view wx:if="{{talentCandidates.length}}" class="talent-match-panel">
+        <view class="talent-match-title"><text>人才库发现相似人员</text><text class="ui-hint">可拉取已有信息，也可继续录入</text></view>
+        <view wx:for="{{talentCandidates}}" wx:key="id" class="talent-match-row">
+          <view><text class="ui-value">{{item.name}}</text><text class="ui-hint">{{item.matchByIdCard ? '身份证一致' : '姓名一致'}} · {{item.phone || '手机号未填写'}} · {{item.positionName || item.intendedPosition || '岗位未填写'}}</text></view>
+          <button hover-class="brand-pressed" size="mini" bindtap="applyTalentCandidate" data-id="{{item.id}}">{{selectedTalentId == item.id ? '已拉取' : '拉取信息'}}</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-heading">
+        <view><text class="ui-icon">02</text><text>客户与岗位归属</text></view>
+        <text class="ui-hint">按客户分类管理</text>
+      </view>
+      <view class="assignment-summary">
+        <view><text>客户单位</text><text class="ui-value">{{customerIndex >= 0 ? customerNames[customerIndex] : '待选择'}}</text></view>
+        <view><text>岗位</text><text class="ui-value">{{positionIndex >= 0 ? positionNames[positionIndex] : '待选择'}}</text></view>
+      </view>
+      <view class="field">
+        <text>客户单位 <text wx:if="{{entryMode === 'direct' || editingEmployeeId}}" class="required">*</text></text>
+        <picker mode="selector" range="{{customerNames}}" bindchange="onCustomerChange" value="{{customerIndex}}">
+          <view class="picker-value {{customerIndex < 0 ? 'placeholder' : ''}}">{{customerIndex >= 0 ? customerNames[customerIndex] : '请选择客户单位'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text>岗位 <text wx:if="{{entryMode === 'direct' || editingEmployeeId}}" class="required">*</text></text>
+        <picker mode="selector" range="{{positionNames}}" bindchange="onPositionChange" value="{{positionIndex}}">
+          <view class="picker-value {{positionIndex < 0 ? 'placeholder' : ''}}">{{positionIndex >= 0 ? positionNames[positionIndex] : '请选择岗位'}}</view>
+        </picker>
+        <text class="field-tip">制造业常用岗位优先显示，“普工”固定排在第一位。</text>
+      </view>
+      <view class="field">
+        <text>所属项目 <text wx:if="{{projectRequired}}" class="required">*</text></text>
+        <picker mode="selector" range="{{projectNames}}" bindchange="onProjectChange" value="{{projectIndex}}">
+          <view class="picker-value {{projectIndex < 0 ? 'placeholder' : ''}}">{{projectIndex >= 0 ? projectNames[projectIndex] : (customerIndex < 0 ? '请先选择客户单位' : (projectRequired ? '请选择所属项目' : '可暂不选择'))}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-heading">
+        <view><text class="ui-icon">03</text><text>用工与计费信息</text></view>
+        <text class="ui-hint">可后续补齐</text>
+      </view>
+      <view class="field">
+        <text>用工模式</text>
+        <picker mode="selector" range="{{employmentTypeNames}}" bindchange="onEmploymentTypeChange" value="{{employmentTypeIndex}}">
+          <view class="picker-value {{employmentTypeIndex < 0 ? 'placeholder' : ''}}">{{employmentTypeIndex >= 0 ? employmentTypeNames[employmentTypeIndex] : '请选择用工模式'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text>费用模式</text>
+        <input value="{{form.feeMode}}" bindinput="onField" data-field="feeMode" maxlength="80" placeholder="如：2.5元/小时、500元/人/月" />
+      </view>
+      <view class="field">
+        <text>工资类型</text>
+        <picker mode="selector" range="{{workTypeNames}}" bindchange="onWorkTypeChange" value="{{workTypeIndex}}">
+          <view class="picker-value {{workTypeIndex < 0 ? 'placeholder' : ''}}">{{workTypeIndex >= 0 ? workTypeNames[workTypeIndex] : '请选择工资类型'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text>入职日期</text>
+        <picker mode="date" bindchange="onHireDateChange" value="{{form.hireDate}}">
+          <view class="picker-value {{!form.hireDate ? 'placeholder' : ''}}">{{form.hireDate || '请选择入职日期'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-heading">
+        <view><text class="ui-icon">04</text><text>招聘渠道与备注</text></view>
+        <text class="ui-hint">选填</text>
+      </view>
+      <view class="field">
+        <text>招聘渠道</text>
+        <input value="{{form.channelSource}}" bindinput="onField" data-field="channelSource" maxlength="100" placeholder="请填写招聘渠道" />
+        <text class="field-tip">可填写员工介绍、招聘平台、现场招聘等渠道名称。</text>
+        <view class="channel-suggestions" wx:if="{{recruitmentChannels.length}}">
+          <text wx:for="{{recruitmentChannels}}" wx:key="id" bindtap="selectRecruitmentChannel" data-name="{{item.channelName}}">{{item.channelName}}</text>
+        </view>
+      </view>
+      <view class="field">
+        <text>备注</text>
+        <textarea value="{{form.remark}}" bindinput="onField" data-field="remark" maxlength="300" placeholder="可填写住宿、班次、到岗说明等现场信息" />
+      </view>
+    </view>
+
+    <view class="submit-dock-placeholder"></view>
+    <view class="submit-dock">
+      <view><text>{{editingEmployeeId ? '保存后同步网页端花名册' : (entryMode === 'interview' ? '提交后进入面试名单' : '提交后进入待到岗')}}</text><text class="ui-hint">{{entryMode === 'interview' ? '面试通过后转待到岗，未通过进入人才库' : '到岗后确认入职或标记未入职'}}</text></view>
+      <button hover-class="brand-pressed" class="primary-button submit-button" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : (editingEmployeeId ? '保存修改' : '确认录入')}}
+      </button>
+    </view>
+  </block>
+</view>

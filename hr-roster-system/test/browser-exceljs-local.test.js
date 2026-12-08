@@ -17,10 +17,11 @@ assert.doesNotMatch(html, /<script[^>]+src="\/vendor\/exceljs\.min\.js"/, '首�
 assert.doesNotMatch(html, /xlsx\/0\.18\.5\/xlsx\.full\.min\.js/, '页面仍依赖外部 SheetJS CDN');
 const browserAssetVersion = '20260923-1';
 for (const assetPath of ['/js/core/resource-loader.js', '/js/views/dashboard.js', '/app.js']) {
+  const expectedVersion = assetPath === '/app.js' ? '20261208-payroll-detail-pagination-1' : browserAssetVersion;
   const escapedPath = assetPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   assert.match(
     html,
-    new RegExp(`src="${escapedPath}\\?v=${browserAssetVersion}"[^>]*defer`),
+    new RegExp(`src="${escapedPath}\\?v=${expectedVersion}"[^>]*defer`),
     `${assetPath} 缺少本次发布版本号`
   );
 }

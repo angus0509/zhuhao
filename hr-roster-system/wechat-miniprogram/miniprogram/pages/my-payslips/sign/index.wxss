@@ -1,0 +1,37 @@
+.sign-page { min-height: 100vh; padding: 28rpx 24rpx calc(46rpx + env(safe-area-inset-bottom)); color: #303133; background: #eef4f9; }
+.sign-state { padding: 180rpx 28rpx; color: #718296; font-size: 29rpx; text-align: center; }
+.sign-state.error { color: #d64c4c; }
+.sign-ticket { position: relative; overflow: hidden; padding: 34rpx; border: 1rpx solid rgba(89,229,224,.24); border-radius: 32rpx; color: #fff; background: radial-gradient(circle at 88% 4%,rgba(54,224,216,.3),transparent 27%),linear-gradient(132deg,#061326 0%,#0b3158 58%,#086b79 100%); box-shadow: 0 25rpx 56rpx rgba(3,23,47,.25); }
+.ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; color: #606266; font-size: 20rpx; font-weight: 800; letter-spacing: 3rpx; }
+.ticket-label { display: block; margin-top: 34rpx; color: #606266; font-size: 22rpx; }
+.sign-ticket > strong { display: block; margin-top: 8rpx; font-size: 37rpx; }
+.ticket-name { display: flex; align-items: center; justify-content: space-between; margin-top: 30rpx; padding-top: 22rpx; border-top: 1rpx solid rgba(140,209,221,.2); }
+.ticket-name text { color: #606266; font-size: 23rpx; }
+.ticket-name strong { font-size: 30rpx; }
+.signature-panel { margin-top: 24rpx; padding: 28rpx; border: 1rpx solid #dce7ef; border-radius: 28rpx; background: #fff; box-shadow: 0 15rpx 36rpx rgba(12,42,70,.07); }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; }
+.panel-head view text,.panel-head view small { display: block; }
+.panel-head view text { color: #303133; font-size: 33rpx; font-weight: 900; }
+.panel-head view small { margin-top: 8rpx; color: #718498; font-size: 22rpx; line-height: 1.5; }
+.panel-head > text { flex-shrink: 0; padding: 8rpx; color: #217626; font-size: 24rpx; font-weight: 800; }
+.signature-canvas { width: 100%; height: 330rpx; margin-top: 24rpx; border: 2rpx dashed #a9c7d5; border-radius: 20rpx; background-color: #fbfdfe; background-image: linear-gradient(rgba(17,124,148,.045) 1rpx,transparent 1rpx),linear-gradient(90deg,rgba(17,124,148,.045) 1rpx,transparent 1rpx); background-size: 36rpx 36rpx; }
+.signature-guide { display: flex; justify-content: space-between; margin-top: 12rpx; color: #8191a1; font-size: 22rpx; }
+.saved-signature { min-height: 330rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 24rpx; border: 2rpx solid #bfe0d4; border-radius: 20rpx; background: #f0faf6; }
+.saved-signature image { width: 100%; height: 250rpx; }
+.saved-signature text { color: #6f897e; font-size: 24rpx; }
+.saved-signature small { margin-top: 8rpx; color: #6f897e; font-size: 22rpx; }
+.receipt-statement { min-height: 142rpx; display: flex; align-items: flex-start; gap: 20rpx; margin-top: 24rpx; padding: 26rpx; border: 1rpx solid #d6e3eb; border-radius: 24rpx; background: #fff; }
+.check-box { width: 52rpx; height: 52rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2rpx solid #9bb4c5; border-radius: 14rpx; color: #fff; font-size: 30rpx; font-weight: 900; }
+.check-box.checked { border-color: #13a1ac; background: linear-gradient(145deg,#0d7891,#18b8c8); }
+.receipt-statement view:last-child text,.receipt-statement view:last-child small { display: block; }
+.receipt-statement view:last-child text { font-size: 29rpx; font-weight: 900; }
+.receipt-statement view:last-child small { margin-top: 9rpx; color: #718498; font-size: 22rpx; line-height: 1.55; }
+.security-note { margin-top: 20rpx; padding: 23rpx 26rpx; border-radius: 20rpx; color: #217626; background: #e8f3f7; }
+.security-note text,.security-note small { display: block; }
+.security-note text { font-size: 24rpx; font-weight: 900; }
+.security-note small { margin-top: 7rpx; font-size: 21rpx; line-height: 1.55; }
+.confirm-button { min-height: 96rpx; margin-top: 24rpx; border-radius: 20rpx; color: #efffff; background: linear-gradient(135deg,#0b6081,#16aeb7); font-size: 30rpx; font-weight: 900; box-shadow: 0 14rpx 30rpx rgba(16,143,158,.22); }
+.confirm-button::after { border: 0; }
+.confirm-button[disabled] { color: #606266; background: #7398a4; box-shadow: none; }
+
+@import "../../../styles/brand-theme.wxss";

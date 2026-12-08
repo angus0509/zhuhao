@@ -1,0 +1,21 @@
+/* miniprogram/components/employee-profile-panel/index.wxss：身份与资料列表统一对齐。 */
+@import "../../styles/employee-theme.wxss";
+.profile-pass { display: flex; align-items: center; gap: 20rpx; }
+.identity-mark { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 72rpx; height: 72rpx; border-radius: 20rpx; color: var(--brand-action); background: var(--brand-soft); font-size: 32rpx; font-weight: 600; }
+.identity-copy { flex: 1; min-width: 0; }
+.profile-name { display: block; font-size: 36rpx; font-weight: 600; overflow-wrap: anywhere; }
+.profile-section { margin-top: 20rpx; }
+.section-heading { margin-bottom: 14rpx; }
+.profile-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24rpx; padding: 20rpx 0; border-top: 1rpx solid var(--brand-line); font-size: 26rpx; }
+.profile-row:last-child { padding-bottom: 0; }
+.profile-label { flex-shrink: 0; color: var(--brand-muted); }
+.profile-value { min-width: 0; max-width: 68%; text-align: right; overflow-wrap: anywhere; }
+.safe-text { color: var(--brand-action); }
+.privacy-note { margin-top: 24rpx; padding: 0 8rpx; }
+.privacy-title { display: block; margin-bottom: 6rpx; color: var(--brand-muted); font-size: 24rpx; font-weight: 500; }
+.logout-button { margin-top: 24rpx; }
+.runtime-card { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin-top: 24rpx; padding: 20rpx 8rpx 0; border-top: 1rpx solid var(--brand-line); }
+.runtime-copy { flex: 1; min-width: 0; }
+.runtime-version { display: block; color: var(--brand-muted); font-size: 24rpx; }
+.version-button { flex-shrink: 0; width: auto !important; margin: 0; padding: 14rpx 20rpx; border: 1rpx solid var(--brand-line); border-radius: 14rpx; color: var(--brand-action); background: #fff; font-family: var(--brand-font); font-size: 24rpx; line-height: 1.5; }
+.version-button::after { border: 0; }

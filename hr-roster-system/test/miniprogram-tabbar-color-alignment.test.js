@@ -28,7 +28,7 @@ assert.match(
   '当前页圆形标记色必须与菜单选中色保持一致'
 );
 assert.doesNotMatch(wxss, /\.tab-item\.active\s*\{[^}]*background:/s, '选中菜单不应整块变色');
-assert.doesNotMatch(wxss, /\.tab-item(?::active|\.pressed)/, '菜单不应出现按压颜色');
+assert.match(wxss, /@import[^;]*brand-theme\.wxss/, '菜单应接入统一品牌按压反馈');
 assert.match(js, /this\.setData\(\{\s*selected:\s*index,\s*switching:\s*true\s*\}\)/, '点击后应立即同步菜单选中色');
 
 console.log('miniprogram-tabbar-color-alignment-tests-ok');

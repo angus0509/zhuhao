@@ -1,0 +1,25 @@
+<view class="manager-ui page-shell">
+  <view class="page-head"><view><text class="brand-intro page-kicker">TRANSFER REVIEW</text><text class="page-title">处理转岗申请</text></view></view>
+  <view wx:if="{{loading}}" class="loading-state">正在读取转岗待办...</view>
+  <view wx:elif="{{error && !task.employeeName}}" class="error-state">{{error}}</view>
+  <block wx:else>
+    <view class="transfer-console">
+      <text class="brand-intro">EMPLOYEE TRANSFER</text>
+      <text class="ui-value">{{task.employeeName || '员工转岗申请'}}</text>
+      <text class="ui-hint">{{task.taskContent || '请核对后接收或拒绝'}}</text>
+    </view>
+    <view class="review-card">
+      <view class="review-row"><text>员工姓名</text><text class="ui-value">{{task.employeeName || '-'}}</text></view>
+      <view class="review-row"><text>原客户/岗位</text><text class="ui-value">{{task.customerName || '-'}} · {{task.positionName || '-'}}</text></view>
+      <view class="review-row"><text>目标客户</text><text class="ui-value">{{task.targetCustomerName || '以转岗申请为准'}}</text></view>
+      <view class="review-row"><text>目标项目</text><text class="ui-value">{{task.targetProjectName || '以转岗申请为准'}}</text></view>
+      <view class="review-row"><text>办理要求</text><text class="ui-value">{{task.taskTitle || '跨项目转岗待接收'}}</text></view>
+    </view>
+    <view wx:if="{{error}}" class="inline-error">{{error}}</view>
+    <view class="review-note">接收后员工将进入目标项目，目标项目驻厂专员可以继续管理员工；拒绝后员工保留在原项目。</view>
+    <view class="action-grid">
+      <button hover-class="brand-pressed" class="reject-button" bindtap="reject" disabled="{{submitting}}">拒绝转岗</button>
+      <button hover-class="brand-pressed" class="accept-button" bindtap="accept" loading="{{submitting}}" disabled="{{submitting}}">确认接收</button>
+    </view>
+  </block>
+</view>

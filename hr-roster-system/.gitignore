@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 __pycache__/
 *.pyc
 .env
@@ -12,4 +12,9 @@ output/
 data/*.json
 uploads/*
 !uploads/.gitkeep
-wechat-miniprogram/
+# 小程序源码随发布版本管理，排除本机配置与生成依赖。
+wechat-miniprogram/project.private.config.json
+wechat-miniprogram/miniprogram/miniprogram_npm/
+
+# macOS 元数据不属于项目源码。
+._*

@@ -1,0 +1,8 @@
+<view wx:if="{{!overlayVisible}}" class="tab-shell">
+  <view class="tab-bar tab-count-{{list.length}}" aria-role="tablist">
+    <view wx:for="{{list}}" wx:key="pagePath" class="tab-item {{selected === index ? 'active' : ''}}" bindtap="switchTab" data-index="{{index}}" aria-role="tab" aria-selected="{{selected === index}}" aria-label="{{item.text}}" hover-class="brand-pressed" hover-stay-time="100">
+      <view class="tab-mark">{{item.mark}}</view>
+      <text class="tab-label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

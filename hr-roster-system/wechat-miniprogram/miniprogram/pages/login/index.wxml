@@ -1,0 +1,79 @@
+<view class="login-page">
+  <view class="signal-grid"></view>
+  <view class="login-brand"><image class="brand-logo" src="/assets/brand/youqiyun-logo-v2.png" mode="aspectFit" aria-label="优企云" /></view>
+
+  <view class="login-copy">
+    <text class="login-kicker">员工与管理人员统一入口</text>
+    <text class="login-note">员工查询个人工资信息，管理人员进入移动工作台。</text>
+  </view>
+
+  <view class="login-card">
+    <view class="login-tabs" role="tablist">
+      <button hover-class="brand-pressed" class="login-tab {{loginMode === 'employee' ? 'active' : ''}}" data-mode="employee" disabled="{{employeeLoading || loading}}" bindtap="switchLoginMode">员工登录</button>
+      <button hover-class="brand-pressed" class="login-tab {{loginMode === 'manager' ? 'active' : ''}}" data-mode="manager" disabled="{{employeeLoading || loading}}" bindtap="switchLoginMode">管理端登录</button>
+    </view>
+
+    <view wx:if="{{loginMode === 'employee'}}" class="employee-login-panel">
+      <view class="employee-login-hero">
+        <view class="employee-login-icon">薪</view>
+        <view class="employee-login-hero-copy">
+          <text class="panel-title">查看我的工资条</text>
+          <text class="login-mode-hint">员工个人入口</text>
+        </view>
+      </view>
+      <text class="panel-note">验证手机号后匹配本人员工档案，登录后查看本人工资条与签收记录。</text>
+      <view class="quick-login-section">
+        <button wx:if="{{employeeStep === 'quick'}}" hover-class="brand-pressed" class="login-button quick-login-primary" loading="{{employeeLoading}}" disabled="{{employeeLoading}}" bindtap="onEmployeeWechatLogin">手机号快捷登录</button>
+        <button wx:else hover-class="brand-pressed" class="login-button quick-login-primary" open-type="getPhoneNumber" loading="{{employeeLoading}}" disabled="{{employeeLoading}}" bindgetphonenumber="onEmployeePhone">授权手机号并继续</button>
+        <text class="quick-login-hint">快捷登录手机号须与入职档案填写的手机号码一致</text>
+      </view>
+      <view class="login-divider"><text>也可使用短信验证码登录</text></view>
+      <view class="sms-login-box sms-login-primary">
+        <view class="sms-login-heading">
+          <text class="sms-login-title">手机号验证码登录</text>
+          <text class="sms-login-caption">短信验证</text>
+        </view>
+        <input class="sms-input" type="number" maxlength="11" value="{{smsPhone}}" bindinput="onSmsPhone" placeholder="请输入员工档案手机号" />
+        <view class="sms-code-row">
+          <input class="sms-input" type="number" maxlength="6" value="{{smsCode}}" bindinput="onSmsCode" placeholder="6位验证码" />
+          <button hover-class="brand-pressed" class="sms-code-button" loading="{{smsSending}}" disabled="{{smsSending || smsCountdown > 0}}" bindtap="requestSmsCode">{{smsCountdown > 0 ? smsCountdown + '秒' : '获取验证码'}}</button>
+        </view>
+        <button hover-class="brand-pressed" class="sms-login-button" loading="{{smsLoggingIn}}" disabled="{{smsLoggingIn}}" bindtap="submitSmsLogin">验证码登录</button>
+      </view>
+      <button hover-class="brand-pressed" class="bind-code-button bind-code-bottom" disabled="{{employeeLoading}}" bindtap="onEmployeeBindCode">使用一次性绑定码</button>
+      <view class="login-trust-row">
+        <text>仅限本人查看</text>
+        <text>安全留痕</text>
+        <text>不展示完整号码</text>
+      </view>
+    </view>
+
+    <view wx:else class="manager-login-panel">
+      <view wx:if="{{rememberedManagerName}}" class="remembered-login-card">
+        <view class="remembered-login-copy">
+          <text class="remembered-login-label">已记住驻厂账号</text>
+          <text class="remembered-login-name">{{rememberedManagerName}}</text>
+        </view>
+        <button hover-class="brand-pressed" class="remembered-login-button" loading="{{rememberedLoginLoading}}" disabled="{{rememberedLoginLoading || loading}}" bindtap="submitRememberedManagerLogin">一键登录</button>
+      </view>
+      <label class="field">
+        <text>登录账号</text>
+        <input value="{{username}}" bindinput="onUsername" placeholder="请输入系统账号" confirm-type="next" />
+      </label>
+      <label class="field">
+        <text>登录密码</text>
+        <input value="{{password}}" bindinput="onPassword" password placeholder="请输入登录密码" confirm-type="done" bindconfirm="submitManagerLogin" />
+      </label>
+      <checkbox-group class="remember-login-row" bindchange="onRememberLoginChange">
+        <label class="remember-login-option">
+          <checkbox value="remember" checked="{{rememberLogin}}" color="#217626" />
+          <text>记住登录（30天内可一键登录）</text>
+        </label>
+      </checkbox-group>
+      <button hover-class="brand-pressed" class="login-button" loading="{{loading}}" disabled="{{loading}}" bindtap="submitManagerLogin">进入移动工作台</button>
+      <text class="login-security">账号权限与电脑端一致，敏感数据访问将记录审计日志。</text>
+    </view>
+
+    <text wx:if="{{error}}" class="login-error" role="alert">{{error}}</text>
+  </view>
+</view>

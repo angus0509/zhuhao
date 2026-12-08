@@ -1,0 +1,26 @@
+<view wx:if="{{!identityReady}}" class="manager-ui page-shell role-resolving"><view class="loading-state">正在确认账号权限...</view></view>
+<employee-profile-panel wx:elif="{{employeeMode}}" />
+<view wx:else class="manager-ui page-shell tab-page profile-page">
+  <view class="identity-card">
+    <view class="identity-mark">{{identityMark}}</view>
+    <view class="identity-copy"><text>{{user.realName}}</text><text class="ui-hint">{{user.username}}</text></view>
+    <text class="online-dot">已连接</text>
+  </view>
+  <view class="panel account-panel">
+    <view class="account-row"><text>当前角色</text><text class="ui-value">{{rolesText}}</text></view>
+    <view class="account-row"><text>手机号</text><text class="ui-value">{{user.phone || '未设置'}}</text></view>
+    <view class="account-row"><text>权限数量</text><text class="ui-value">{{permissionCount}} 项</text></view>
+    <view class="account-row"><text>数据范围</text><text class="ui-value">{{dataScopeText}}</text></view>
+  </view>
+  <view class="security-note">
+    <text>数据安全</text>
+    <text>员工身份证、银行卡等敏感字段不在小程序列表中展示；越权请求由服务端直接拒绝并保留日志。</text>
+  </view>
+  <button hover-class="brand-pressed" class="danger-button logout-button" bindtap="logout">退出当前账号</button>
+  <view class="version-card">
+    <text>当前运行版本</text>
+    <text class="ui-value">{{versionText}} · {{environmentText}}</text>
+    <text class="ui-hint">苹果与安卓都应显示相同版本和环境；不一致时请从微信“最近使用”中删除后重新打开。</text>
+    <button hover-class="brand-pressed" class="version-check-button" bindtap="checkUpdate">检查新版本</button>
+  </view>
+</view>

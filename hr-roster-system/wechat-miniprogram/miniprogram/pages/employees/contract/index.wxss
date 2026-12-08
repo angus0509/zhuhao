@@ -1,0 +1,42 @@
+.employee-line { position:relative; overflow:hidden; margin-bottom:20rpx; padding:28rpx; border:1rpx solid rgba(82,220,222,.22); border-radius:24rpx; background:linear-gradient(125deg,#071a33,#0b5270 68%,#128b92); color:#fff; box-shadow:0 20rpx 46rpx rgba(5,40,67,.2); }
+.employee-line strong,.employee-line text { display:block; }
+.employee-line strong { font-size:30rpx; }
+.employee-line text { margin-top:6rpx; color: #606266; font-size:22rpx; }
+.form-section { margin-bottom:20rpx; padding:28rpx; border:1rpx solid #d6e5ec; border-radius:24rpx; background:rgba(255,255,255,.97); box-shadow:0 16rpx 38rpx rgba(13,48,75,.07); }
+.section-title { padding-bottom:16rpx; border-bottom:1rpx solid #e8eff3; color: #303133; font-size:29rpx; font-weight:800; }
+.field { padding:16rpx 0; }
+.field>text { display:block; margin-bottom:9rpx; color: #217626; font-size:23rpx; font-weight:700; }
+.picker-value { box-sizing:border-box; width:100%; height:88rpx; padding:0 20rpx; border:1rpx solid #9bcbd3; border-radius:16rpx; color: #303133; background:linear-gradient(180deg,#fff,#eef9fa); font-size:29rpx; font-weight:800; }
+.picker-value { display:flex; align-items:center; }
+.action-warning { margin-top:12rpx; padding:16rpx; border-radius:12rpx; color:#956326; background:#fff4df; font-size:20rpx; line-height:1.5; }
+
+.form-section.contract { border-top:7rpx solid #2563eb; }
+.form-section.contract::before { content:"CONTRACT"; position:absolute; right:24rpx; top:20rpx; color: #606266; font-size:18rpx; font-weight:800; letter-spacing:2rpx; }
+.form-section.contract { position:relative; }
+.attachment-button { min-height:78rpx; border:1rpx dashed #75b8c5; border-radius:16rpx; color: #303133; background:#edf8fa; font-size:24rpx; line-height:78rpx; }
+.selected-file { display:flex; align-items:center; justify-content:space-between; gap:20rpx; padding:18rpx; border:1rpx solid #b7dce2; border-radius:15rpx; background:#f0fafb; }
+.selected-file strong,.selected-file small { display:block; }
+.selected-file strong { color: #303133; font-size:23rpx; word-break:break-all; }
+.selected-file small { margin-top:6rpx; color:#78909b; font-size:19rpx; }
+.selected-file>text { flex-shrink:0; color: #217626; font-size:21rpx; font-weight:700; }
+.attachment-tip { display:block; margin-top:10rpx; color:#7c909c; font-size:19rpx; line-height:1.5; }
+.saved-banner { margin-bottom:20rpx; padding:19rpx; border:1rpx solid #bfe6d7; border-radius:15rpx; color: #303133; background:#eaf8f2; font-size:22rpx; line-height:1.55; }
+.form-locked .field:not(.attachment-field) { opacity:.56; pointer-events:none; }
+
+/* 现场快速登记：两个核心选项使用大字大点击区 */
+.form-section.contract { padding: 34rpx; border-radius: 28rpx; }
+.form-section.contract .section-title { font-size: 34rpx; }
+.form-section.contract .field { padding: 20rpx 0; }
+.form-section.contract .field>text { margin-bottom: 12rpx; font-size: 27rpx; }
+.form-section.contract .picker-value { height: 98rpx; padding: 0 24rpx; border-radius: 20rpx; font-size: 32rpx; }
+.attachment-button { min-height: 92rpx; border-radius: 20rpx; font-size: 28rpx; line-height: 92rpx; }
+.attachment-tip { font-size: 23rpx; }
+.action-warning { margin-top: 18rpx; padding: 20rpx; border-radius: 16rpx; font-size: 24rpx; }
+.sign-status-options { display:grid; grid-template-columns:1fr 1fr; gap:16rpx; }
+.sign-option { min-height:96rpx; display:flex; align-items:center; justify-content:center; gap:12rpx; border:2rpx solid #d5e1ea; border-radius:20rpx; color: #217626; background:#f7fafb; font-size:29rpx; font-weight:800; }
+.sign-option i { width:34rpx; height:34rpx; display:flex; align-items:center; justify-content:center; border:2rpx solid #b8c9d5; border-radius:50%; font-size:20rpx; font-style:normal; }
+.sign-option.active { color:#fff; border-color:transparent; background:linear-gradient(135deg,#1765d4,#13a9b5); box-shadow:0 12rpx 26rpx rgba(23,101,212,.18); }
+.sign-option.active i { border-color:rgba(255,255,255,.75); background:rgba(255,255,255,.14); }
+.submit-error { margin:0 0 18rpx; }
+
+@import "../../../styles/brand-theme.wxss";

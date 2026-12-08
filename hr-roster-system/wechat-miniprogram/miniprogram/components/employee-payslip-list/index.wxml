@@ -1,0 +1,44 @@
+<view class="payslip-portal">
+  <view class="payslip-hero">
+    <text class="employee-title page-title">我的工资条</text>
+    <view class="payslip-filters">
+      <picker class="filter-picker" aria-label="年份筛选" range="{{years}}" value="{{yearIndex}}" bindchange="changeYear"><view class="year-value"><text>{{selectedYear}} 年</text><text class="filter-arrow">⌄</text></view></picker>
+      <picker class="filter-picker" aria-label="月份筛选" range="{{months}}" value="{{monthIndex}}" bindchange="changeMonth"><view class="year-value"><text>{{selectedMonthLabel}}</text><text class="filter-arrow">⌄</text></view></picker>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="portal-state">正在加载工资条...</view>
+  <view wx:elif="{{error}}" class="portal-state error" bindtap="loadFirstPage" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <view wx:elif="{{!payslips.length}}" class="employee-card empty-panel">
+    <view class="empty-mark">薪</view>
+    <text class="employee-title">暂无 {{emptyPeriodText}}工资条</text>
+    <text class="employee-caption">企业发布后会自动显示在这里</text>
+  </view>
+  <view wx:else class="payslip-list">
+    <view
+      wx:for="{{payslips}}"
+      wx:key="id"
+      class="employee-card payslip-card"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+     hover-class="brand-pressed" hover-stay-time="100">
+      <view class="card-top">
+        <view class="card-period"><text class="salary-month">{{item.salaryMonth}}</text><text class="employee-caption project-name">{{item.projectName}}</text></view>
+        <text class="state-pill {{item.statusTone}}">{{item.displayStatus}}</text>
+      </view>
+      <view class="net-row">
+        <view class="amount-copy"><text class="employee-caption">实发工资</text><text class="net-amount">{{item.netAmountText}}</text></view>
+        <text class="open-arrow">→</text>
+      </view>
+    </view>
+    <button
+      wx:if="{{hasMore}}"
+      hover-class="brand-pressed"
+      class="employee-button secondary load-more {{loadingMore ? 'is-disabled' : ''}}"
+      loading="{{loadingMore}}"
+      disabled="{{loadingMore}}"
+      bindtap="loadMore"
+    >{{loadingMore ? '正在加载...' : '查看更多工资条'}}</button>
+    <text wx:else class="list-end">已显示全部 {{total}} 份工资条</text>
+  </view>
+</view>

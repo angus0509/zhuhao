@@ -1,0 +1,20 @@
+.transfer-console { margin-bottom:22rpx; padding:28rpx; border-radius:25rpx; color:#fff; background:linear-gradient(135deg,#07182f,#0b526d 70%,#0d8d91); box-shadow:0 18rpx 40rpx rgba(6,42,67,.18); }
+.transfer-console text,.transfer-console .ui-value,.transfer-console .ui-hint { display:block; }
+.transfer-console text { color: #606266; font-size:17rpx; font-weight:900; letter-spacing:3rpx; }
+.transfer-console .ui-value { margin-top:12rpx; font-size:34rpx; }
+.transfer-console .ui-hint { margin-top:10rpx; color: #606266; font-size:22rpx; line-height:1.5; }
+.review-card { padding:8rpx 28rpx; border:1rpx solid #d7e4ea; border-radius:24rpx; background:#fff; box-shadow:0 14rpx 34rpx rgba(12,42,70,.07); }
+.review-row { display:flex; justify-content:space-between; gap:24rpx; padding:24rpx 0; border-bottom:1rpx solid #edf2f5; }
+.review-row:last-child { border-bottom:0; }
+.review-row text { flex-shrink:0; color:#738797; font-size:22rpx; }
+.review-row .ui-value { color: #303133; font-size:24rpx; text-align:right; }
+.review-note { margin:22rpx 0; padding:20rpx; border-radius:15rpx; color:#6b562c; background:#fff5df; font-size:22rpx; line-height:1.6; }
+.inline-error { margin:20rpx 0; padding:18rpx; border-radius:14rpx; color:#a23c3c; background:#fff0f0; font-size:22rpx; }
+.action-grid { display:grid; grid-template-columns:1fr 1fr; gap:18rpx; padding-bottom:36rpx; }
+.action-grid button { min-height:88rpx; border-radius:18rpx; color:#fff; font-size:27rpx; font-weight:800; }
+.reject-button { background:linear-gradient(135deg,#a73f49,#d35b58); }
+.accept-button { background:linear-gradient(135deg,#087a86,#12aaa9); }
+
+@import "../../../styles/brand-theme.wxss";
+
+@import "../../../styles/manager-theme.wxss";

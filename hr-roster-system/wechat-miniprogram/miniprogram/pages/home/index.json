@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "驻厂工作台",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "employee-home-panel": "../../components/employee-home-panel/index"
+  }
+}

@@ -796,7 +796,7 @@ async function getEmployeeDetail(companyId, employeeId, options = {}) {
     `
     SELECT
       e.*, j.dept_id, j.customer_id, j.project_id, j.position_id, j.employment_type, j.fee_mode, j.work_type, j.hire_date,
-      d.dept_name, cu.customer_name, p.position_name,
+      d.dept_name, cu.customer_name, lp.project_name, p.position_name,
       s.social_status,
       rec.recruiter_name, rs.supplier_name AS recruitment_supplier_name,
       c.contract_no, c.sign_status, c.start_date AS contract_start_date, c.end_date AS contract_end_date,
@@ -810,6 +810,7 @@ async function getEmployeeDetail(companyId, employeeId, options = {}) {
     )
     LEFT JOIN hr_department d ON d.id = j.dept_id AND d.company_id = e.company_id
     LEFT JOIN crm_customer cu ON cu.id = j.customer_id AND cu.company_id = e.company_id
+    LEFT JOIN labor_project lp ON lp.id = j.project_id AND lp.company_id = e.company_id
     LEFT JOIN hr_position p ON p.id = j.position_id AND p.company_id = e.company_id
     LEFT JOIN hr_social_security s ON s.employee_id = e.id AND s.company_id = e.company_id
     LEFT JOIN hr_recruiter rec ON rec.id = e.recruiter_id AND rec.company_id = e.company_id
@@ -1199,6 +1200,7 @@ async function precheckEmployee(companyId, body, user = null) {
         customerName: existing?.customerName || '',
         projectName: existing?.projectName || '',
         canOpen: Boolean(existing && user?.permissions?.includes('employee:view')),
+        canReonboard: Boolean(!blacklisted && [3, 5].includes(Number(duplicateRecord.employeeStatus)) && user?.permissions?.includes('employee:create')),
         canReactivate: Boolean(existing && [3, 5].includes(Number(existing.employeeStatus)) && user?.permissions?.includes('employee:update'))
       } : { passed: true }
     }
@@ -1599,6 +1601,10 @@ async function createEmployee(companyId, body, operatorId = 0, user = null, opti
   if (![1, 6].includes(requestedEmployeeStatus) && !(allowHistoricalActive && requestedEmployeeStatus === 2)) {
     throw createError('新增员工只能选择面试或直接入职');
   }
+  const reonboard = body.reonboardConfirmed === true;
+  if (reonboard && !user?.permissions?.includes('employee:create')) throw createError('无权重新办理员工入职', 403);
+  if (reonboard && ![1, 2].includes(requestedEmployeeStatus)) throw createError('重新办理请选择待到岗或在职补录');
+  if (reonboard && !body.projectId) throw createError('重新办理请选择本次入职项目');
   return db.transaction(async connection => {
     const internalDeptId = await ensureInternalDepartment(connection, companyId);
     // 所有客户端缺省均进入待入职；6 为面试简登状态。
@@ -1611,51 +1617,121 @@ async function createEmployee(companyId, body, operatorId = 0, user = null, opti
     };
     normalizedBody = await resolveRecruitmentChannel(companyId, normalizedBody, operatorId, connection);
     await assertNewEmployeeScope(companyId, normalizedBody, user, connection);
-    await validateEmployeeInput(companyId, normalizedBody, 0, connection, employeeStatus);
-
-    const [employeeResult] = await connection.execute(
-      `
-      INSERT INTO hr_employee
-      (company_id, employee_no, name, gender, id_card_no, id_card_hash, address, phone, email, education, bank_name, bank_card_no,
-       emergency_contact, emergency_phone, channel_source, recruitment_channel_id, recruitment_source_type, recruiter_id, supplier_id,
-       lifecycle_status, arrival_status, remark, employee_status, created_by)
-      VALUES
-      (:companyId, :employeeNo, :name, :gender, :idCardNo, :idCardHash, :address, :phone, :email, :education, :bankName, :bankCardNo,
-       :emergencyContact, :emergencyPhone, :channelSource, :recruitmentChannelId, :recruitmentSourceType, :recruiterId, :supplierId,
-       :lifecycleStatus, :arrivalStatus, :remark, :employeeStatus, :createdBy)
-      `,
-      {
-        companyId,
-        employeeNo: normalizedBody.employeeNo,
-        name: body.name,
-        gender: Number(body.gender || 0),
-        idCardNo: encrypt(body.idCardNo),
-        idCardHash: sha256(body.idCardNo),
-        address: encrypt(body.address),
-        phone: body.phone || null,
-        email: body.email || null,
-        education: body.education || null,
-        bankName: body.bankName || null,
-        bankCardNo: encrypt(body.bankCardNo),
-        emergencyContact: body.emergencyContact || null,
-        emergencyPhone: body.emergencyPhone || null,
-        channelSource: normalizedBody.channelSource || null,
-        recruitmentChannelId: normalizedBody.recruitmentChannelId || null,
-        recruitmentSourceType: normalizedBody.recruitmentSourceType ? Number(normalizedBody.recruitmentSourceType) : null,
-        recruiterId: normalizedBody.recruiterId ? Number(normalizedBody.recruiterId) : null,
-        supplierId: normalizedBody.supplierId ? Number(normalizedBody.supplierId) : null,
-        lifecycleStatus: employeeStatus === 6 ? 'INTERVIEW' : employeeStatus === 1 ? 'PENDING_ARRIVAL' : employeeStatus === 2 ? 'ACTIVE' : employeeStatus === 5 ? 'NOT_JOINED' : 'ONBOARDING',
-        arrivalStatus: employeeStatus === 5 ? 'NO_SHOW' : employeeStatus === 2 ? 'CONFIRMED' : 'PENDING',
-        remark: body.remark || null,
-        employeeStatus,
-        createdBy: operatorId || null
+    // 按当前企业与身份证摘要定位，不能凭客户端传入员工 ID 越过原项目范围。
+    // 行锁确保预检查后的状态变化和并发提交会在事务内重新判定。
+    let previousEmployee = null;
+    if (reonboard) {
+      if (!body.idCardNo) throw createError('身份证号不能为空');
+      const [[existing]] = await connection.execute(
+        `SELECT id,employee_no,employee_status FROM hr_employee
+         WHERE company_id=:companyId AND id_card_hash=:idCardHash AND deleted_at IS NULL
+         LIMIT 1 FOR UPDATE`,
+        { companyId, idCardHash: sha256(body.idCardNo) }
+      );
+      if (!existing) throw createError('未找到可重新办理的历史员工，请重新检查');
+      if (![3, 5].includes(Number(existing.employee_status))) {
+        throw createError('只有离职或未入职员工可以重新办理；当前状态已变化，请刷新后通过转岗或管理员处理', 409);
       }
-    );
+      previousEmployee = existing;
+      normalizedBody.employeeNo = existing.employee_no;
+    }
+    await validateEmployeeInput(companyId, normalizedBody, previousEmployee?.id || 0, connection, employeeStatus);
 
-    const employeeId = employeeResult.insertId;
+    let employeeId;
+    if (previousEmployee) {
+      employeeId = Number(previousEmployee.id);
+      await connection.execute(
+        `UPDATE hr_employee
+         SET name=:name,gender=:gender,address=COALESCE(:address,address),phone=COALESCE(:phone,phone),
+             email=COALESCE(:email,email),education=COALESCE(:education,education),
+             bank_name=COALESCE(:bankName,bank_name),bank_card_no=COALESCE(:bankCardNo,bank_card_no),
+             emergency_contact=COALESCE(:emergencyContact,emergency_contact),emergency_phone=COALESCE(:emergencyPhone,emergency_phone),
+             remark=COALESCE(:remark,remark),
+             channel_source=CASE WHEN :sourceProvided=1 THEN :channelSource ELSE channel_source END,
+             recruitment_channel_id=CASE WHEN :sourceProvided=1 THEN :recruitmentChannelId ELSE recruitment_channel_id END,
+             recruitment_source_type=CASE WHEN :sourceProvided=1 THEN :recruitmentSourceType ELSE recruitment_source_type END,
+             recruiter_id=CASE WHEN :sourceProvided=1 THEN :recruiterId ELSE recruiter_id END,
+             supplier_id=CASE WHEN :sourceProvided=1 THEN :supplierId ELSE supplier_id END,
+             employee_status=:employeeStatus,lifecycle_status=:lifecycleStatus,arrival_status=:arrivalStatus,
+             contract_status='PENDING',insurance_status='PENDING',updated_at=NOW()
+         WHERE company_id=:companyId AND id=:employeeId`,
+        { companyId, employeeId, name: body.name, gender: Number(body.gender || 0),
+          address: body.address ? encrypt(body.address) : null, phone: body.phone || null, employeeStatus,
+          email: body.email || null, education: body.education || null, bankName: body.bankName || null,
+          bankCardNo: body.bankCardNo ? encrypt(body.bankCardNo) : null,
+          emergencyContact: body.emergencyContact || null, emergencyPhone: body.emergencyPhone || null,
+          remark: body.remark || null,
+          sourceProvided: normalizedBody.channelSource || normalizedBody.recruitmentSourceType ? 1 : 0,
+          channelSource: normalizedBody.channelSource || null, recruitmentChannelId: normalizedBody.recruitmentChannelId || null,
+          recruitmentSourceType: normalizedBody.recruitmentSourceType ? Number(normalizedBody.recruitmentSourceType) : null,
+          recruiterId: normalizedBody.recruiterId ? Number(normalizedBody.recruiterId) : null,
+          supplierId: normalizedBody.supplierId ? Number(normalizedBody.supplierId) : null,
+          lifecycleStatus: employeeStatus === 2 ? 'ACTIVE' : 'PENDING_ARRIVAL',
+          arrivalStatus: employeeStatus === 2 ? 'CONFIRMED' : 'PENDING' }
+      );
+      // 原任职仅结束状态，客户、项目、岗位等历史内容保持不变。
+      await connection.execute(
+        'UPDATE hr_employee_job SET job_status=2,updated_at=NOW() WHERE company_id=:companyId AND employee_id=:employeeId AND job_status=1',
+        { companyId, employeeId }
+      );
+      // 每条旧待办采用独立归档来源，避免多次重新办理时命中历史状态唯一键。
+      await connection.execute(
+        `UPDATE hr_work_task SET source_type='REONBOARD_ARCHIVE',source_id=id
+         WHERE company_id=:companyId AND employee_id=:employeeId AND task_status IN (0,1)`,
+        { companyId, employeeId }
+      );
+      await closeEmployeeOpenItems(connection, companyId, employeeId, operatorId, '历史员工重新办理，本次任职另建待办');
+      await connection.execute(
+        `UPDATE talent_candidate SET candidate_status=:candidateStatus,employee_status_snapshot=:employeeStatus,
+         available_status=:availableStatus,updated_at=NOW() WHERE company_id=:companyId AND employee_id=:employeeId`,
+        { companyId, employeeId, employeeStatus, candidateStatus: employeeStatus === 2 ? 4 : 3, availableStatus: employeeStatus === 2 ? 3 : 1 }
+      );
+    } else {
+      const [employeeResult] = await connection.execute(
+        `
+        INSERT INTO hr_employee
+        (company_id, employee_no, name, gender, id_card_no, id_card_hash, address, phone, email, education, bank_name, bank_card_no,
+         emergency_contact, emergency_phone, channel_source, recruitment_channel_id, recruitment_source_type, recruiter_id, supplier_id,
+         lifecycle_status, arrival_status, remark, employee_status, created_by)
+        VALUES
+        (:companyId, :employeeNo, :name, :gender, :idCardNo, :idCardHash, :address, :phone, :email, :education, :bankName, :bankCardNo,
+         :emergencyContact, :emergencyPhone, :channelSource, :recruitmentChannelId, :recruitmentSourceType, :recruiterId, :supplierId,
+         :lifecycleStatus, :arrivalStatus, :remark, :employeeStatus, :createdBy)
+        `,
+        {
+          companyId,
+          employeeNo: normalizedBody.employeeNo,
+          name: body.name,
+          gender: Number(body.gender || 0),
+          idCardNo: encrypt(body.idCardNo),
+          idCardHash: sha256(body.idCardNo),
+          address: encrypt(body.address),
+          phone: body.phone || null,
+          email: body.email || null,
+          education: body.education || null,
+          bankName: body.bankName || null,
+          bankCardNo: encrypt(body.bankCardNo),
+          emergencyContact: body.emergencyContact || null,
+          emergencyPhone: body.emergencyPhone || null,
+          channelSource: normalizedBody.channelSource || null,
+          recruitmentChannelId: normalizedBody.recruitmentChannelId || null,
+          recruitmentSourceType: normalizedBody.recruitmentSourceType ? Number(normalizedBody.recruitmentSourceType) : null,
+          recruiterId: normalizedBody.recruiterId ? Number(normalizedBody.recruiterId) : null,
+          supplierId: normalizedBody.supplierId ? Number(normalizedBody.supplierId) : null,
+          lifecycleStatus: employeeStatus === 6 ? 'INTERVIEW' : employeeStatus === 1 ? 'PENDING_ARRIVAL' : employeeStatus === 2 ? 'ACTIVE' : employeeStatus === 5 ? 'NOT_JOINED' : 'ONBOARDING',
+          arrivalStatus: employeeStatus === 5 ? 'NO_SHOW' : employeeStatus === 2 ? 'CONFIRMED' : 'PENDING',
+          remark: body.remark || null,
+          employeeStatus,
+          createdBy: operatorId || null
+        }
+      );
+
+      employeeId = employeeResult.insertId;
+    }
+    let newJobId = null;
     // 面试人员可只建立基础档案；已选客户和岗位时才建立可继续补齐的任职记录。
     if (normalizedBody.customerId && body.positionId) {
-      await connection.execute(
+      const [jobResult] = await connection.execute(
         `
         INSERT INTO hr_employee_job
         (company_id, employee_id, customer_id, project_id, dept_id, position_id, employment_type, fee_mode, work_type, hire_date, regular_date, direct_leader_id, job_status, remark)
@@ -1677,6 +1753,7 @@ async function createEmployee(companyId, body, operatorId = 0, user = null, opti
           directLeaderId: body.directLeaderId ? Number(body.directLeaderId) : null
         }
       );
+      newJobId = Number(jobResult.insertId);
     }
 
     // 已有招聘线索按身份证摘要或手机号绑定到新员工，避免人才库出现重复人员。
@@ -1696,11 +1773,11 @@ async function createEmployee(companyId, body, operatorId = 0, user = null, opti
         taskType: 'ARRIVAL',
         taskTitle: `${body.name}待确认到岗`,
         taskContent: '请确认员工是否按计划到岗',
-        sourceType: 'EMPLOYEE_ONBOARDING',
-        sourceId: employeeId,
+        sourceType: reonboard ? 'EMPLOYEE_REONBOARDING' : 'EMPLOYEE_ONBOARDING',
+        sourceId: reonboard ? newJobId : employeeId,
         riskLevel: 1,
         assignedUserId: operatorId || null,
-        deadline: body.plannedArrivalAt || `${body.hireDate} 18:00:00`
+        deadline: body.plannedArrivalAt || (body.hireDate ? `${body.hireDate} 18:00:00` : null)
       });
     }
 
@@ -1726,9 +1803,10 @@ async function createEmployee(companyId, body, operatorId = 0, user = null, opti
       `
       INSERT INTO hr_operation_log
       (company_id, operator_id, module_name, biz_type, biz_id, action_type, after_data)
-      VALUES (:companyId, :operatorId, '员工花名册', 'employee', :employeeId, 'create', :afterData)
+      VALUES (:companyId, :operatorId, '员工花名册', 'employee', :employeeId, :actionType, :afterData)
       `,
-      { companyId, operatorId, employeeId, afterData: JSON.stringify({ name: body.name, employeeStatus }) }
+      { companyId, operatorId, employeeId, actionType: reonboard ? 'reonboard' : 'create',
+        afterData: JSON.stringify({ name: body.name, employeeStatus, ...(reonboard ? { previousEmployeeStatus: Number(previousEmployee.employee_status), jobId: newJobId, projectId: normalizedBody.projectId || null } : {}) }) }
     );
 
     return { employeeId };

@@ -1,0 +1,113 @@
+<view class="manager-ui page-shell">
+  <view wx:if="{{loading}}" class="loading-state">加载中...</view>
+  <view wx:elif="{{error}}" class="error-state" bindtap="loadDetail" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+
+  <block wx:else>
+    <view class="lifecycle-console {{isOffboarding ? 'offboarding' : ''}}">
+      <view class="lifecycle-console-head"><view><text class="brand-intro">EMPLOYEE / LIFECYCLE</text><text class="ui-value">{{lifecycleTitle}}</text></view><text class="ui-hint">{{lifecycleProgress}}%</text></view>
+      <view class="lifecycle-track"><view style="width: {{lifecycleProgress}}%;"></view></view>
+      <text class="lifecycle-hint">{{lifecycleHint}}</text>
+      <view class="lifecycle-nodes"><text>录入</text><text>到岗</text><text>在职</text><text>离职办理</text><text>归档</text></view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="detail-card">
+      <view class="detail-head">
+        <view class="detail-avatar">{{basic.avatarText}}</view>
+        <view>
+          <text class="detail-name">{{basic.name}}</text>
+          <view class="detail-tags">
+            <text class="status-pill {{basic.employeeStatus === 2 ? 'success' : (basic.employeeStatus === 1 || basic.employeeStatus === 5 || basic.employeeStatus === 6) ? 'warning' : ''}}">{{basic.employeeStatusName}}</text>
+            <text class="meta-tag">{{basic.genderName}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="info-grid">
+        <view><text>联系电话</text><text class="ui-value">{{basic.phone}}</text></view>
+        <view><text>地址</text><text class="ui-value">{{basic.address || '-'}}</text></view>
+        <view><text>客户单位</text><text class="ui-value">{{basic.customerName || '-'}}</text></view>
+        <view><text>岗位</text><text class="ui-value">{{basic.positionName || '-'}}</text></view>
+        <view><text>部门</text><text class="ui-value">{{basic.deptName || '-'}}</text></view>
+        <view><text>入职日期</text><text class="ui-value">{{basic.hireDate || '-'}}</text></view>
+        <view><text>用工模式</text><text class="ui-value">{{basic.employmentTypeName || '-'}}</text></view>
+        <view><text>费用模式</text><text class="ui-value">{{basic.feeModeName || '-'}}</text></view>
+        <view><text>工资类型</text><text class="ui-value">{{basic.workTypeName || '-'}}</text></view>
+        <view><text>招聘渠道</text><text class="ui-value">{{basic.recruitmentChannelName || '-'}}</text></view>
+        <view><text>生命周期</text><text class="ui-value">{{lifecycleTitle || '-'}}</text></view>
+        <view><text>到岗状态</text><text class="ui-value">{{basic.arrivalStatus || '-'}}</text></view>
+      </view>
+      <view class="sensitive-panel">
+        <view class="section-head">
+          <text>身份与银行卡</text>
+          <text wx:if="{{canViewSensitive}}" class="manage-link" bindtap="viewSensitive">{{sensitiveVisible ? '收起完整信息' : '查看完整信息'}}</text>
+        </view>
+        <view class="info-grid">
+          <view><text>身份证号码</text><text class="ui-value">{{basic.idCardNo || '-'}}</text></view>
+          <view><text>银行卡号</text><text class="ui-value">{{basic.bankCardNo || '-'}}</text></view>
+          <view><text>开户银行</text><text class="ui-value">{{basic.bankName || '-'}}</text></view>
+          <view><text>查看状态</text><text class="ui-value">{{sensitiveVisible ? '完整信息（已留痕）' : '默认脱敏'}}</text></view>
+        </view>
+      </view>
+      <button hover-class="brand-pressed" wx:if="{{canEdit}}" class="secondary-button" bindtap="goEdit" style="margin-top: 24rpx;">编辑员工资料</button>
+    </view>
+
+    <!-- 证件资料 -->
+    <view class="detail-card">
+      <view class="section-head"><text>证件资料</text></view>
+      <view wx:if="{{!certificates.length}}" class="compact-empty">暂无证件记录</view>
+      <view wx:for="{{certificates}}" wx:key="id" class="info-row">
+        <view><text>类型</text><text class="ui-value">{{item.certTypeName}}</text></view>
+        <view><text>编号</text><text class="ui-value">{{item.certNo || '-'}}</text></view>
+        <view><text>到期日期</text><text class="ui-value {{item.expireDate < today ? 'risk-text' : ''}}">{{item.expireDate || '长期'}}</text></view>
+      </view>
+    </view>
+
+    <!-- 风险预警 -->
+    <view wx:if="{{riskAlerts.length}}" class="detail-card risk-card">
+      <view class="section-head"><text>风险预警</text><text class="risk-text">{{riskAlerts.length}}条</text></view>
+      <view wx:for="{{riskAlerts}}" wx:key="id" class="risk-row">
+        <view class="risk-level level-{{item.riskLevel}}">{{item.riskLevelName}}</view>
+        <view><text>{{item.riskTitle}}</text><text class="ui-hint">{{item.riskDesc}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{resignation && basic.lifecycleStatus === 'OFFBOARDING'}}" class="detail-card risk-card">
+      <view class="section-head"><text>离职处理中</text><text class="risk-text">{{resignation.leaveDate}}</text></view>
+      <view class="info-grid">
+        <view><text>工牌归还</text><text class="ui-value">{{resignation.badgeReturned ? '完成' : '待办'}}</text></view>
+        <view><text>工服工具</text><text class="ui-value">{{resignation.toolsReturned ? '完成' : '待办'}}</text></view>
+        <view><text>宿舍清退</text><text class="ui-value">{{resignation.dormCleared ? '完成' : '待办'}}</text></view>
+        <view><text>考勤确认</text><text class="ui-value">{{resignation.attendanceConfirmed ? '完成' : '待办'}}</text></view>
+      </view>
+    </view>
+
+    <!-- 操作栏 -->
+    <view class="action-bar" wx:if="{{basic.employeeStatus === 2 && !isOffboarding}}">
+      <button hover-class="brand-pressed" wx:if="{{canTransfer && basic.lifecycleStatus !== 'OFFBOARDING'}}" class="secondary-button" bindtap="goTransfer">转岗</button>
+      <button hover-class="brand-pressed" wx:if="{{canResign && basic.lifecycleStatus !== 'OFFBOARDING'}}" class="danger-button" bindtap="goResign">一键办理离职</button>
+    </view>
+    <view class="action-bar offboarding-actions" wx:elif="{{isOffboarding}}">
+      <text class="muted">请进入离职页面，一次完成现场交接并归档。</text>
+      <button hover-class="brand-pressed" wx:if="{{canResign}}" class="warning-button" bindtap="goResign">继续办理离职</button>
+    </view>
+    <view class="action-bar" wx:elif="{{basic.employeeStatus === 1}}">
+      <text class="muted">资料核验后确认入职，员工将直接进入在职名单。</text>
+      <button hover-class="brand-pressed" wx:if="{{canOnboard}}" class="primary-button" bindtap="goOnboard">确认员工入职</button>
+    </view>
+    <view class="action-bar" wx:elif="{{basic.employeeStatus === 6}}">
+      <text class="muted">该历史人员按待到岗处理，请先补齐资料再确认入职。</text>
+      <button hover-class="brand-pressed" wx:if="{{canEdit}}" class="secondary-button" bindtap="goEdit">完善入职资料</button>
+      <button hover-class="brand-pressed" wx:if="{{canOnboard}}" class="primary-button" bindtap="goOnboard">确认入职</button>
+    </view>
+    <view class="action-bar" wx:elif="{{basic.employeeStatus === 5}}">
+      <text class="muted">该人员未入职，档案已同步人才库</text>
+      <button hover-class="brand-pressed" wx:if="{{canOnboard}}" class="primary-button" bindtap="reactivate">重新录用</button>
+      <button hover-class="brand-pressed" wx:if="{{canEdit}}" class="secondary-button" bindtap="goEdit">编辑档案</button>
+    </view>
+    <view class="action-bar" wx:elif="{{basic.employeeStatus === 3}}">
+      <text class="muted">该员工已离职</text>
+      <button hover-class="brand-pressed" wx:if="{{canEdit}}" class="secondary-button" bindtap="goEdit">编辑档案</button>
+      <button hover-class="brand-pressed" wx:if="{{canOnboard}}" class="primary-button" bindtap="reactivate">重新录用</button>
+    </view>
+  </block>
+</view>

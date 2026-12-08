@@ -22,7 +22,7 @@ assert.match(html, /data-payroll-detail-export="receipt"/, '缺少签收记录�
 
 assert.match(app, /data-payroll-batch-detail=/, '工资批次列表缺少查看详情入口');
 assert.match(app, /async function openPayrollBatchDetail/);
-assert.match(app, /\/api\/payroll\/batches\/\$\{batchId\}\/details\?page=/);
+assert.match(app, /apiAllPages\(`\/api\/payroll\/batches\/\$\{batchId\}\/details`, '', 100\)/);
 assert.match(app, /PayrollWorkbench\.countStatuses/, '工资条状态人数必须由统一状态规则计算');
 assert.match(app, /escapeHtml\(item\.employeeName\)/, '员工姓名必须转义后显示');
 assert.match(app, /item\.wechatBound\s*\?\s*'已绑定'/, '批次详情缺少微信绑定状态');

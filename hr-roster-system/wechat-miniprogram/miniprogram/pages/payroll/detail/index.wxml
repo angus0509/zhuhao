@@ -1,0 +1,49 @@
+<view class="manager-ui page-shell payroll-detail-page">
+  <view wx:if="{{loading && !batch}}" class="loading-state">正在加载工资明细...</view>
+  <view wx:elif="{{error && !batch}}" class="detail-error">
+    <text>{{error}}</text>
+    <button hover-class="brand-pressed" wx:if="{{canView && batchId}}" class="secondary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+  <block wx:elif="{{batch}}">
+    <view class="detail-card batch-summary">
+      <view class="section-head"><text>{{batch.salaryMonth}} 工资</text><text class="status-pill">{{batch.statusName}}</text></view>
+      <text class="project-name">{{batch.projectName}}</text>
+      <text wx:if="{{batch.customerName}}" class="ui-hint">{{batch.customerName}}</text>
+      <text class="batch-number ui-hint">{{batch.batchNo}}</text>
+      <view class="summary-money">
+        <view><text class="ui-hint">应发合计</text><text class="ui-value">{{batch.grossText}}</text></view>
+        <view><text class="ui-hint">实发合计</text><text class="ui-value">{{batch.netText}}</text></view>
+      </view>
+    </view>
+    <view class="receipt-summary">
+      <button hover-class="brand-pressed" class="receipt-filter {{receiptFilter === 'pending_view' ? 'selected' : ''}}" data-filter="pending_view" bindtap="selectReceiptFilter" aria-label="待查看员工" aria-pressed="{{receiptFilter === 'pending_view'}}"><text class="ui-value">{{progress.pendingViewCount}}</text><text>待查看</text></button>
+      <button hover-class="brand-pressed" class="receipt-filter {{receiptFilter === 'pending_sign' ? 'selected' : ''}}" data-filter="pending_sign" bindtap="selectReceiptFilter" aria-label="待签字员工" aria-pressed="{{receiptFilter === 'pending_sign'}}"><text class="ui-value">{{progress.pendingSignCount}}</text><text>待签字</text></button>
+      <button hover-class="brand-pressed" class="receipt-filter {{receiptFilter === 'signed' ? 'selected' : ''}}" data-filter="signed" bindtap="selectReceiptFilter" aria-label="已签收员工" aria-pressed="{{receiptFilter === 'signed'}}"><text class="ui-value">{{progress.signedCount}}</text><text>已签收</text></button>
+      <button hover-class="brand-pressed" class="receipt-filter {{receiptFilter === 'dispute' ? 'selected' : ''}}" data-filter="dispute" bindtap="selectReceiptFilter" aria-label="有异议员工" aria-pressed="{{receiptFilter === 'dispute'}}"><text class="ui-value">{{progress.disputeCount}}</text><text>有异议</text></button>
+    </view>
+    <view class="section-head detail-list-heading"><view class="detail-list-title"><text>{{filterLabel}}</text><text class="ui-hint">共 {{total}} 人</text></view><button hover-class="brand-pressed" wx:if="{{receiptFilter !== 'all'}}" class="all-employees" data-filter="all" bindtap="selectReceiptFilter">全部员工</button></view>
+    <view wx:if="{{loading}}" class="loading-state">正在加载对应员工...</view>
+    <view wx:elif="{{!rows.length}}" class="empty-state">{{receiptFilter === 'all' ? '本批次暂无工资记录' : '当前状态下暂无员工'}}</view>
+    <view wx:for="{{rows}}" wx:key="id" class="detail-card payslip-card">
+      <view class="payslip-trigger" data-id="{{item.id}}" bindtap="togglePayslip" hover-class="brand-pressed" hover-stay-time="100">
+        <view class="payslip-employee-head"><text class="employee-name">{{item.employeeName}}</text><text class="status-pill">{{item.displayStatus}}</text></view>
+        <text wx:if="{{item.phoneMasked}}" class="ui-hint">{{item.phoneMasked}}</text>
+        <view class="summary-money">
+          <view><text class="ui-hint">应发</text><text class="ui-value">{{item.grossText}}</text></view>
+          <view><text class="ui-hint">实发</text><text class="ui-value net-value">{{item.netText}}</text></view>
+        </view>
+        <view class="expand-label"><text>{{expandedId === item.id ? '收起工资项目' : '查看工资项目'}}</text><text>{{expandedId === item.id ? '−' : '＋'}}</text></view>
+      </view>
+      <view wx:if="{{expandedId === item.id}}" class="payslip-items">
+        <view wx:for="{{item.items}}" wx:for-item="entry" wx:key="key" class="item-line"><text>{{entry.label}}</text><text>{{entry.valueText}}</text></view>
+        <text wx:if="{{!item.items.length}}" class="item-empty ui-hint">当前记录未提供分项明细</text>
+        <view class="receipt-details"><view><text>发放状态</text><text>{{item.deliveryStatus}}</text></view><view><text>短信通知</text><text>{{item.smsStatus}}</text></view><view wx:if="{{item.signedName}}"><text>签收人</text><text>{{item.signedName}}</text></view></view>
+      </view>
+    </view>
+    <view wx:if="{{!loading && totalPages > 1}}" class="detail-pagination">
+      <button hover-class="brand-pressed" class="secondary-button" disabled="{{page <= 1}}" bindtap="previousPage">上一页</button>
+      <text>{{page}} / {{totalPages}}</text>
+      <button hover-class="brand-pressed" class="secondary-button" disabled="{{page >= totalPages}}" bindtap="nextPage">下一页</button>
+    </view>
+  </block>
+</view>

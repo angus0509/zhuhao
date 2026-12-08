@@ -1,0 +1,610 @@
+/* 新增员工按钮 */
+.add-employee-btn {
+  min-height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 16rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #107f9a, #18b7c2);
+  font-size: 26rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(16,143,158,.22);
+}
+
+.page-head-actions { display:flex; align-items:center; gap:12rpx; flex-shrink:0; }
+.secondary-head-btn { min-height:76rpx; margin:0; padding:0 22rpx; border:1rpx solid rgba(64,190,202,.45); border-radius:18rpx; color:#dffeff; background:rgba(15,78,103,.72); font-size:25rpx; font-weight:700; line-height:76rpx; }
+.blacklist-mask { position:fixed; z-index:30; inset:0; display:flex; align-items:flex-end; background:rgba(3,18,35,.58); }
+.blacklist-sheet { width:100%; box-sizing:border-box; max-height:88vh; overflow-y:auto; padding:30rpx 28rpx 36rpx; border-radius:30rpx 30rpx 0 0; background:#fff; }
+.blacklist-sheet-head { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24rpx; }
+.blacklist-sheet-head text:first-child { display:block; color: #303133; font-size:34rpx; font-weight:800; }
+.blacklist-sheet-head .ui-hint { display:block; margin-top:8rpx; color:#7a8e9e; font-size:21rpx; }
+.blacklist-close { padding:0 10rpx; color:#7a8e9e; font-size:42rpx; line-height:1; }
+.blacklist-field { margin-top:20rpx; }
+.blacklist-field > text { display:block; margin-bottom:10rpx; color: #217626; font-size:24rpx; font-weight:700; }
+.blacklist-field .ui-required { color:#d34f4f; font-style:normal; }
+.blacklist-field .ui-hint { color:#8a9aa7; font-size:20rpx; font-weight:400; }
+.blacklist-field input,.blacklist-field textarea { box-sizing:border-box; width:100%; min-height:78rpx; padding:18rpx; border:1rpx solid #d5e2e9; border-radius:14rpx; color: #303133; background:#f8fbfc; font-size:27rpx; }
+.blacklist-field textarea { min-height:150rpx; line-height:1.55; }
+.blacklist-actions { display:flex; gap:16rpx; margin-top:28rpx; }
+.blacklist-actions button { flex:1; min-height:78rpx; margin:0; border-radius:14rpx; color: #217626; background:#edf4f6; font-size:27rpx; line-height:78rpx; }
+.blacklist-actions .danger-action { color:#fff; background:#c65353; }
+
+.employee-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.employee-overview view {
+  padding: 18rpx 8rpx;
+  text-align: center;
+  border: 1rpx solid #d9e7ee;
+  border-radius: 16rpx;
+  background: rgba(255,255,255,.94);
+}
+.employee-overview text, .employee-overview .ui-value { display: block; }
+.employee-overview text { color: #71879a; font-size: 19rpx; }
+.employee-overview .ui-value { margin-top: 6rpx; color: #303133; font-size: 31rpx; }
+.employee-overview .risk .ui-value { color: #d97732; }
+
+.site-command { position:relative; overflow:hidden; margin-bottom:18rpx; padding:28rpx; border:1rpx solid rgba(76,220,216,.2); border-radius:28rpx; color:#fff; background:radial-gradient(circle at 88% 8%,rgba(51,225,211,.22),transparent 28%),linear-gradient(135deg,#061426,#0b4565 68%,#0b7379); box-shadow:0 18rpx 38rpx rgba(7,34,58,.2); }
+.site-command::after { content:"FIELD / STAFF"; position:absolute; right:-4rpx; bottom:2rpx; color:rgba(218,255,253,.075); font-size:42rpx; font-weight:900; letter-spacing:3rpx; }
+.site-command-head { position:relative; z-index:1; display:flex; align-items:flex-start; justify-content:space-between; gap:18rpx; }
+.site-command-head text,.site-command-head .ui-value { display:block; }
+.site-command-head text { color: #606266; font-size:17rpx; font-weight:800; letter-spacing:3rpx; }
+.site-command-head .ui-value { max-width:430rpx; margin-top:8rpx; overflow:hidden; font-size:34rpx; text-overflow:ellipsis; white-space:nowrap; }
+.site-command-head .ui-hint { color: #606266; font-size:19rpx; }
+.site-metrics { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,1fr); gap:8rpx; margin-top:26rpx; padding-top:22rpx; border-top:1rpx solid rgba(114,220,221,.18); }
+.site-metrics view { padding-left:12rpx; border-left:3rpx solid rgba(91,215,220,.4); }
+.site-metrics text,.site-metrics .ui-value { display:block; }
+.site-metrics text { color: #606266; font-size:18rpx; }
+.site-metrics .ui-value { margin-top:7rpx; font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size:31rpx; }
+.site-metrics .warning .ui-value { color:#ffd38b; }
+.site-metrics .danger .ui-value { color:#ffaaa8; }
+
+.lifecycle-tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:8rpx; margin-bottom:18rpx; }
+.life-tab { padding:14rpx 5rpx; border:1rpx solid #d6e4eb; border-radius:16rpx; background:#fff; text-align:center; }
+.life-tab text,.life-tab .ui-value { display:block; }
+.life-tab text { color:#6e8293; font-size:19rpx; }
+.life-tab .ui-value { margin-top:5rpx; color: #303133; font-size:25rpx; }
+.life-tab.active { border-color:#169baa; background:#0e7187; box-shadow:0 8rpx 20rpx rgba(14,113,135,.18); }
+.life-tab.active text,.life-tab.active .ui-value { color:#fff; }
+.life-tab.warning:not(.active) .ui-value { color:#c87825; }
+
+/* 客户分类横向滚动 */
+.customer-tabs {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+  padding-bottom: 4rpx;
+}
+.customer-tabs .tab {
+  display: inline-block;
+  min-width: 240rpx;
+  padding: 18rpx 22rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  color: #217626;
+  font-size: 24rpx;
+  font-weight: 600;
+  border: 1rpx solid #d9e4ed;
+}
+.customer-tabs .tab text, .customer-tabs .tab .ui-value, .customer-tabs .tab .ui-hint { display: block; }
+.customer-tabs .tab text { max-width: 250rpx; overflow: hidden; text-overflow: ellipsis; }
+.customer-tabs .tab .ui-value { margin-top: 8rpx; color: #303133; font-size: 28rpx; }
+.customer-tabs .tab .ui-hint { margin-top: 6rpx; color: #8293a1; font-size: 18rpx; font-weight: 400; }
+.customer-tabs .tab.active .ui-value, .customer-tabs .tab.active .ui-hint { color: #eaffff; }
+.customer-tabs .all-tab { min-width: 160rpx; }
+.customer-tabs .tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, #107f9a, #18b7c2);
+  border-color: transparent;
+}
+
+.channel-tabs { margin: 0 0 16rpx; white-space: nowrap; }
+.channel-tabs .ctab { display: inline-block; margin-right: 10rpx; padding: 9rpx 18rpx; border: 1rpx solid #d7e4eb; border-radius: 999rpx; color: #217626; background: #fff; font-size: 21rpx; }
+.channel-tabs .ctab.active { color: #eaffff; border-color: #0e8195; background: #0e7187; }
+
+.insurance-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+.insurance-tabs .itab {
+  flex: 1;
+  padding: 12rpx 8rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  color: #217626;
+  background: #edf3f6;
+  font-size: 22rpx;
+}
+.insurance-tabs .itab.active { color: #fff; background: #116f88; }
+
+/* 合同风险文字 */
+.risk-text { color: #d64c4c; }
+
+/* 员工卡片 */
+.employee-list { display: grid; gap: 18rpx; }
+.employee-card {
+  padding: 26rpx;
+  border: 1rpx solid #dce6ee;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 14rpx 34rpx rgba(13,39,66,.065);
+  position: relative;
+  overflow: hidden;
+}
+.employee-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5rpx;
+  background: linear-gradient(#1bb9c5, #2770df);
+}
+.employee-head {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  color: #eaffff;
+  background: linear-gradient(145deg, #0c5d7a, #18b8c8);
+  font-size: 31rpx;
+  font-weight: 900;
+  box-shadow: 0 10rpx 22rpx rgba(15,118,142,.18);
+}
+.employee-primary {
+  flex: 1;
+  min-width: 0;
+}
+.employee-primary text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #303133;
+}
+.employee-primary .ui-hint {
+  display: block;
+  margin-top: 7rpx;
+  color: #718296;
+  font-size: 21rpx;
+}
+.employee-statuses { display: grid; justify-items: end; gap: 8rpx; }
+.insurance-pill {
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  color: #a5691e;
+  background: #fff2d9;
+  font-size: 19rpx;
+}
+.insurance-pill.success { color: #303133; background: #dcf5ea; }
+.employee-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx 18rpx;
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e5edf3;
+}
+.employee-grid text, .employee-grid .ui-value {
+  display: block;
+}
+.employee-grid text {
+  color: #788b9e;
+  font-size: 20rpx;
+}
+.employee-grid .ui-value {
+  margin-top: 6rpx;
+  overflow: hidden;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #303133;
+}
+
+.employee-actions { display:flex; flex-wrap:wrap; gap:10rpx; margin-top:22rpx; padding-top:20rpx; border-top:1rpx dashed #dce7ed; }
+.employee-actions button { min-height:58rpx; margin:0; padding:0 18rpx; border:1rpx solid #d2e2e9; border-radius:13rpx; color: #303133; background:#f1f7f9; font-size:21rpx; font-weight:700; line-height:58rpx; }
+.employee-actions .primary-action { color:#fff; border-color:#0c8395; background:#0c8395; }
+.employee-actions .danger-action { color:#b44848; border-color:#efcdcd; background:#fff2f1; }
+.employee-actions .warning-action { color:#fff; border-color:#c87924; background:#c87924; }
+
+/* 驻厂花名册大字与大点击区 */
+.add-employee-btn {
+  min-height: 76rpx;
+  padding: 0 30rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+}
+
+.site-command { padding: 34rpx; border-radius: 32rpx; }
+.site-command-head text { font-size: 20rpx; }
+.site-command-head .ui-value { margin-top: 10rpx; font-size: 40rpx; }
+.site-command-head .ui-hint { font-size: 23rpx; }
+.site-metrics { grid-template-columns: repeat(3, 1fr); gap: 16rpx 10rpx; margin-top: 30rpx; padding-top: 26rpx; }
+.site-metrics view { min-height: 92rpx; padding: 10rpx 8rpx 10rpx 14rpx; }
+.site-metrics text { font-size: 22rpx; }
+.site-metrics .ui-value { margin-top: 9rpx; font-size: 36rpx; }
+
+.lifecycle-tabs {
+  display: block;
+  margin-bottom: 22rpx;
+  padding-bottom: 6rpx;
+  white-space: nowrap;
+}
+.life-tab {
+  display: inline-block;
+  min-width: 142rpx;
+  margin-right: 12rpx;
+  padding: 18rpx 10rpx;
+  border-radius: 19rpx;
+}
+.life-tab text { font-size: 23rpx; }
+.life-tab .ui-value { margin-top: 7rpx; font-size: 30rpx; }
+
+.customer-tabs .tab { min-width: 270rpx; padding: 22rpx 24rpx; font-size: 27rpx; }
+.customer-tabs .tab .ui-value { font-size: 31rpx; }
+.customer-tabs .tab .ui-hint { font-size: 21rpx; line-height: 1.5; }
+.channel-tabs .ctab { min-height: 66rpx; padding: 13rpx 22rpx; font-size: 24rpx; }
+.insurance-tabs .itab { min-height: 76rpx; display: flex; align-items: center; justify-content: center; font-size: 25rpx; }
+
+.employee-list { gap: 22rpx; }
+.employee-card { padding: 32rpx; border-radius: 28rpx; }
+.employee-head { gap: 20rpx; }
+.avatar { width: 84rpx; height: 84rpx; border-radius: 23rpx; font-size: 36rpx; }
+.employee-primary text { font-size: 36rpx; }
+.employee-primary .ui-hint { margin-top: 9rpx; font-size: 24rpx; }
+.insurance-pill { padding: 8rpx 14rpx; font-size: 22rpx; }
+.employee-grid { gap: 24rpx 20rpx; margin-top: 30rpx; padding-top: 28rpx; }
+.employee-grid text { font-size: 23rpx; }
+.employee-grid .ui-value { margin-top: 8rpx; font-size: 28rpx; }
+.employee-actions { gap: 12rpx; margin-top: 26rpx; padding-top: 24rpx; }
+.employee-actions button {
+  min-height: 72rpx;
+  padding: 0 22rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  line-height: 72rpx;
+}
+
+/* 花名册高级主题：保留信息密度，用色彩区分数据层级 */
+.site-command {
+  border-color: rgba(83,224,219,.28);
+  background:
+    radial-gradient(circle at 86% 4%,rgba(50,229,215,.3),transparent 27%),
+    radial-gradient(circle at 10% 115%,rgba(72,102,255,.3),transparent 34%),
+    linear-gradient(128deg,#061426,#0a355b 54%,#08707b);
+  box-shadow: 0 26rpx 56rpx rgba(3,28,53,.28), inset 0 1rpx 0 rgba(188,255,248,.14);
+}
+.site-command::before {
+  content: "";
+  position: absolute;
+  left: -32%;
+  top: 0;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(90deg,transparent,rgba(198,255,251,.09),transparent);
+  animation: tech-scan 4.4s ease-in-out infinite;
+}
+.site-metrics view:nth-child(2) .ui-value { color: #606266; }
+.site-metrics view:nth-child(3) .ui-value { color: #ffd47f; }
+
+.employee-overview view:nth-child(1) { background: linear-gradient(145deg,#eef4ff,#e5efff); }
+.employee-overview view:nth-child(2) { background: linear-gradient(145deg,#eafaf7,#dff5ee); }
+.employee-overview view:nth-child(3) { background: linear-gradient(145deg,#fff8e9,#ffefd3); }
+.employee-overview view:nth-child(4) { background: linear-gradient(145deg,#fff0f0,#ffe4e4); }
+
+.life-tab.active,
+.customer-tabs .tab.active {
+  border-color: rgba(42,119,236,.2);
+  background: linear-gradient(125deg,#1f5fe7,#267ff0 52%,#16b7c1);
+  box-shadow: 0 12rpx 26rpx rgba(33,103,222,.22);
+}
+.channel-tabs .ctab.active,
+.insurance-tabs .itab.active { background: linear-gradient(125deg,#145fe2,#13aeb9); }
+
+.employee-card {
+  border-color: rgba(91,143,181,.2);
+  background: radial-gradient(circle at 100% 0,rgba(36,107,254,.07),transparent 32%),linear-gradient(145deg,#fff,#f6fafc);
+  box-shadow: 0 18rpx 42rpx rgba(12,43,73,.09), inset 0 1rpx 0 #fff;
+}
+.employee-card::before { width: 7rpx; background: linear-gradient(#246bfe,#20d7d1); }
+.employee-card:nth-child(3n + 2)::before { background: linear-gradient(#725cff,#c06df1); }
+.employee-card:nth-child(3n + 3)::before { background: linear-gradient(#f2b84b,#ed7652); }
+.employee-card:nth-child(3n + 2) .avatar { background: linear-gradient(145deg,#5041c8,#8674ff); }
+.employee-card:nth-child(3n + 3) .avatar { background: linear-gradient(145deg,#c67625,#f2b84b); }
+.avatar { box-shadow: 0 12rpx 26rpx rgba(26,111,178,.23), inset 0 1rpx 0 rgba(255,255,255,.24); }
+.employee-actions .primary-action { border-color:#246bfe; background:linear-gradient(120deg,#205ce4,#159fae); }
+.employee-actions .warning-action { border-color:#df8a2e; background:linear-gradient(120deg,#d87a27,#f2b84b); }
+
+/* 竖屏客户工作区：所有客户、状态和渠道操作均无需左右拖动 */
+.customer-switcher {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20rpx;
+  margin-bottom:22rpx;
+  padding:28rpx;
+  border:1rpx solid rgba(63,121,177,.22);
+  border-radius:26rpx;
+  background:radial-gradient(circle at 100% 0,rgba(36,107,254,.11),transparent 38%),linear-gradient(145deg,#fff,#eef5fb);
+  box-shadow:0 16rpx 38rpx rgba(12,43,73,.08),inset 0 1rpx 0 #fff;
+}
+.switcher-copy { flex:1; min-width:0; }
+.switcher-copy text,.switcher-copy .ui-value,.switcher-copy .ui-hint { display:block; }
+.switcher-copy text { color: #217626; font-size:22rpx; }
+.switcher-copy .ui-value { margin-top:7rpx; overflow:hidden; color: #303133; font-size:31rpx; text-overflow:ellipsis; white-space:normal; word-break:break-all; }
+.switcher-copy .ui-hint { margin-top:8rpx; color:#7d91a2; font-size:21rpx; line-height:1.45; }
+.customer-switch-button {
+  min-width:178rpx;
+  min-height:78rpx;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12rpx;
+  padding:0 20rpx;
+  border:1rpx solid rgba(36,107,254,.24);
+  border-radius:18rpx;
+  color:#fff;
+  background:linear-gradient(120deg,#1d5fe8,#1f8cdd 60%,#18adb9);
+  box-shadow:0 12rpx 26rpx rgba(30,103,213,.2);
+  font-size:25rpx;
+  font-weight:800;
+}
+.customer-switch-button text { color: #606266; font-size:28rpx; }
+
+.filter-panel {
+  margin-bottom:22rpx;
+  padding:26rpx;
+  border:1rpx solid rgba(86,139,178,.2);
+  border-radius:28rpx;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,249,252,.96));
+  box-shadow:0 16rpx 38rpx rgba(12,43,73,.075),inset 0 1rpx 0 #fff;
+}
+.filter-title { display:flex; align-items:center; justify-content:space-between; gap:18rpx; margin-bottom:18rpx; }
+.filter-title text { color: #303133; font-size:28rpx; font-weight:800; }
+.filter-title .ui-hint { color:#7b8f9f; font-size:21rpx; }
+
+.lifecycle-tabs.vertical-stage-grid {
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:12rpx;
+  margin:0;
+  padding:0;
+  white-space:normal;
+}
+.vertical-stage-grid .life-tab {
+  min-width:0;
+  min-height:102rpx;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0;
+  padding:20rpx 22rpx;
+  border-radius:19rpx;
+  text-align:left;
+}
+.vertical-stage-grid .life-tab text,.vertical-stage-grid .life-tab .ui-value { display:block; margin:0; }
+.vertical-stage-grid .life-tab text { font-size:25rpx; }
+.vertical-stage-grid .life-tab .ui-value { font-size:32rpx; }
+.vertical-stage-grid .life-tab:last-child:nth-child(odd) { grid-column:1 / -1; }
+
+.vertical-filter-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18rpx;
+  margin-top:22rpx;
+  padding-top:22rpx;
+  border-top:1rpx solid #e1eaf0;
+}
+.vertical-filter-row>view text,.vertical-filter-row>view .ui-hint { display:block; }
+.vertical-filter-row>view text { color: #303133; font-size:26rpx; font-weight:800; }
+.vertical-filter-row>view .ui-hint { margin-top:5rpx; color:#8092a1; font-size:20rpx; }
+.vertical-filter-row picker { flex:1; min-width:0; max-width:390rpx; }
+.vertical-picker {
+  min-height:78rpx;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12rpx;
+  padding:0 20rpx;
+  border:1rpx solid rgba(70,126,169,.22);
+  border-radius:18rpx;
+  color: #303133;
+  background:linear-gradient(145deg,#f4f8fb,#eaf2f7);
+  font-size:23rpx;
+}
+.vertical-picker text { flex-shrink:0; color: #217626; font-size:26rpx; }
+.insurance-title { margin-top:24rpx; padding-top:22rpx; border-top:1rpx solid #e1eaf0; }
+.insurance-tabs.vertical-insurance-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12rpx; margin:0; }
+.vertical-insurance-grid .itab { min-height:78rpx; display:flex; align-items:center; justify-content:center; padding:10rpx; border:1rpx solid rgba(83,132,169,.16); border-radius:17rpx; font-size:24rpx; }
+.vertical-insurance-grid .itab.active { border-color:transparent; background:linear-gradient(120deg,#1d5fe7,#17a6b3); box-shadow:0 10rpx 22rpx rgba(31,101,207,.17); }
+
+@media (max-width: 360px) {
+  .customer-switcher { align-items:stretch; flex-direction:column; }
+  .customer-switch-button { width:100%; }
+  .vertical-filter-row { align-items:stretch; flex-direction:column; }
+  .vertical-filter-row picker { width:100%; max-width:none; }
+}
+
+/* 驻厂页大字信息层级：标题醒目，筛选与员工信息保持竖屏舒展 */
+.onsite-page .page-head {
+  align-items:flex-start;
+  gap:22rpx;
+  margin-bottom:32rpx;
+}
+.onsite-page .page-head>view { flex:1; min-width:0; }
+.onsite-page .page-kicker { font-size:22rpx; }
+.onsite-page .page-title { margin-top:14rpx; font-size:54rpx; line-height:1.16; letter-spacing:0; white-space:nowrap; }
+.onsite-page .page-subtitle { display:block; max-width:460rpx; margin-top:12rpx; color:#71879a; font-size:24rpx; line-height:1.5; }
+.onsite-page .add-employee-btn { min-height:82rpx; padding:0 24rpx; font-size:29rpx; }
+
+.onsite-page .site-command { padding:38rpx 34rpx; }
+.onsite-page .site-command-head .ui-value { max-width:none; white-space:normal; font-size:43rpx; line-height:1.25; }
+.onsite-page .site-command-head .ui-hint { max-width:190rpx; font-size:24rpx; line-height:1.45; text-align:right; }
+.onsite-page .site-metrics text { font-size:24rpx; }
+.onsite-page .site-metrics .ui-value { font-size:42rpx; }
+
+.onsite-page .switcher-copy text { font-size:25rpx; }
+.onsite-page .switcher-copy .ui-value { font-size:35rpx; line-height:1.35; }
+.onsite-page .switcher-copy .ui-hint { font-size:23rpx; }
+.onsite-page .customer-switch-button { min-height:86rpx; font-size:28rpx; }
+
+.onsite-page .filter-title text { font-size:31rpx; }
+.onsite-page .filter-title .ui-hint { font-size:23rpx; }
+.onsite-page .vertical-stage-grid .life-tab { min-height:114rpx; }
+.onsite-page .vertical-stage-grid .life-tab text { font-size:28rpx; }
+.onsite-page .vertical-stage-grid .life-tab .ui-value { font-size:38rpx; }
+.onsite-page .vertical-filter-row>view text { font-size:28rpx; }
+.onsite-page .vertical-filter-row>view .ui-hint { font-size:22rpx; }
+.onsite-page .vertical-picker { min-height:86rpx; font-size:26rpx; }
+.onsite-page .vertical-insurance-grid .itab { min-height:86rpx; font-size:27rpx; }
+
+.onsite-page .search-box input { font-size:31rpx; }
+.onsite-page .page-note { font-size:28rpx; font-weight:700; }
+.onsite-page .employee-primary text { font-size:40rpx; line-height:1.2; }
+.onsite-page .employee-primary .ui-hint { font-size:26rpx; line-height:1.45; }
+.onsite-page .employee-grid text { font-size:25rpx; }
+.onsite-page .employee-grid .ui-value { font-size:30rpx; line-height:1.4; white-space:normal; }
+.onsite-page .employee-actions button { min-height:78rpx; padding:0 24rpx; font-size:26rpx; line-height:78rpx; }
+
+@media (max-width: 360px) {
+  .onsite-page .page-head { align-items:stretch; flex-direction:column; }
+  .onsite-page .add-employee-btn { width:100%; }
+  .onsite-page .site-command-head { flex-direction:column; }
+  .onsite-page .site-command-head .ui-hint { max-width:none; text-align:left; }
+}
+
+/* 驻厂人员一体化面板：客户、状态和花名册筛选在同一个竖屏视区完成 */
+.onsite-page .site-command { padding:34rpx; }
+.onsite-page .site-command-head .ui-hint { max-width:none; text-align:left; }
+
+.site-customer-switch { position:relative; z-index:2; flex-shrink:0; }
+.site-customer-switch > view {
+  min-height:74rpx;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12rpx;
+  padding:0 20rpx;
+  border:1rpx solid rgba(127,236,229,.32);
+  border-radius:18rpx;
+  color:#eaffff;
+  background:rgba(7,26,51,.34);
+  font-size:25rpx;
+  font-weight:800;
+}
+.site-customer-switch text { color: #606266; font-size:28rpx; }
+
+.site-status-head {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18rpx;
+  margin-top:28rpx;
+  padding-top:24rpx;
+  border-top:1rpx solid rgba(114,220,221,.2);
+}
+.site-status-head text { color:#fff; font-size:29rpx; font-weight:900; }
+.site-status-head .ui-hint { color: #606266; font-size:21rpx; }
+
+.site-status-grid {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12rpx;
+  margin-top:18rpx;
+}
+.site-status {
+  min-height:108rpx;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12rpx;
+  padding:18rpx 20rpx;
+  border:1rpx solid rgba(154,218,227,.16);
+  border-radius:20rpx;
+  background:rgba(255,255,255,.075);
+}
+.site-status text,.site-status .ui-value,.site-status .ui-hint { display:block; }
+.site-status text { color: #606266; font-size:25rpx; font-weight:700; }
+.site-status .ui-value { color:#fff; font-family: "Source Han Sans CN", "Noto Sans CJK SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size:40rpx; }
+.site-status .ui-hint { color: #606266; font-size:20rpx; }
+.site-status.all { position:relative; grid-column:1 / -1; align-items:flex-start; flex-direction:column; background:rgba(70,215,228,.08); }
+.site-status.all .ui-value { position:absolute; right:22rpx; top:20rpx; }
+.site-status.success .ui-value { color: #606266; }
+.site-status.warning .ui-value { color:#ffd087; }
+.site-status.muted .ui-value { color: #606266; }
+.site-status.selected {
+  border-color:rgba(122,238,229,.72);
+  background:linear-gradient(135deg,rgba(37,107,254,.34),rgba(24,184,190,.24));
+  box-shadow:inset 0 0 0 1rpx rgba(203,255,249,.12),0 10rpx 26rpx rgba(0,17,40,.15);
+}
+.site-status.selected text { color:#fff; }
+
+.filter-panel { padding:24rpx 26rpx; }
+.vertical-filter-row.compact { margin-top:0; padding-top:0; border-top:0; }
+
+/* 驻厂顶部操作按钮统一结构：黑名单与录入员工保持同一字号、点击高度和圆角。 */
+.onsite-page .page-head-actions { align-items:stretch; gap:14rpx; }
+.onsite-page .secondary-head-btn,
+.onsite-page .add-employee-btn {
+  box-sizing:border-box;
+  min-height:82rpx;
+  margin:0;
+  padding:0 24rpx;
+  border-radius:18rpx;
+  font-size:29rpx;
+  font-weight:800;
+  line-height:82rpx;
+  white-space:nowrap;
+}
+.onsite-page .secondary-head-btn {
+  border:1rpx solid rgba(116,167,255,.48);
+  color:#eef5ff;
+  background:linear-gradient(135deg,#274caa,#386fd8 60%,#267fbd);
+  box-shadow:0 10rpx 22rpx rgba(35,83,170,.2);
+}
+
+@media (max-width: 420px) {
+  .onsite-page .page-head { align-items:stretch; flex-direction:column; }
+  .onsite-page .page-head-actions { width:100%; }
+  .onsite-page .secondary-head-btn,
+  .onsite-page .add-employee-btn { flex:1; min-width:0; padding:0 12rpx; font-size:25rpx; }
+}
+
+@media (max-width: 360px) {
+  .site-command-head { align-items:stretch; flex-direction:column; }
+  .site-customer-switch { width:100%; }
+  .site-customer-switch > view { box-sizing:border-box; width:100%; }
+  .site-status-grid { grid-template-columns:1fr; }
+  .site-status.all { grid-column:auto; }
+}
+
+@import "../../styles/brand-theme.wxss";
+
+@import "../../styles/manager-theme.wxss";
+/* 黑名单弹层在页面容器外，单独统一字体、触摸尺寸和安全区。 */
+.blacklist-mask { z-index: 1200; background: rgba(30,42,34,.4); font-family: var(--brand-font); }
+.blacklist-sheet { max-height: 86vh; padding-bottom: calc(28rpx + env(safe-area-inset-bottom)); }
+.blacklist-sheet-head { gap: 16rpx; }
+.blacklist-sheet-head > view { flex: 1; min-width: 0; }
+.blacklist-sheet-head text:first-child { font-weight: 600; }
+.blacklist-sheet-head .ui-hint { color: var(--brand-muted); font-size: 24rpx; font-weight: 400; line-height: 1.6; }
+.blacklist-close { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.blacklist-field > text { color: var(--brand-ink); font-size: 26rpx; font-weight: 500; }
+.blacklist-field input, .blacklist-field textarea { min-height: 44px; border-color: var(--brand-line); color: var(--brand-ink); background: var(--brand-paper); font-family: var(--brand-font); }
+.blacklist-actions button { min-height: 44px; line-height: 1.5; padding: 22rpx 12rpx; font-family: var(--brand-font); color: var(--brand-action); background: var(--brand-soft); }
+.blacklist-actions .danger-action { color: #b3443b; background: #fff0ee; }
+.blacklist-field textarea { height: 144rpx; min-height: 144rpx; }

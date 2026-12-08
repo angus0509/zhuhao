@@ -1,0 +1,31 @@
+<view class="employee-portal">
+  <view class="employee-brand"><image class="brand-logo" src="/assets/brand/youqiyun-logo-v2.png" mode="aspectFit" aria-label="优企云" /></view>
+  <view wx:if="{{loading}}" class="portal-state">正在同步我的在职信息...</view>
+  <view wx:elif="{{error}}" class="portal-state error" bindtap="loadProfile" hover-class="brand-pressed" hover-stay-time="100">{{error}}，点击重试</view>
+  <block wx:elif="{{profile}}">
+    <view class="employee-card employee-pass">
+      <view class="identity-row">
+        <text class="employee-name">{{profile.name}}</text>
+        <text class="employee-status {{profile.employeeStatusName === '已离职' ? 'neutral' : ''}}">{{profile.employeeStatusName}}</text>
+      </view>
+      <view class="job-grid">
+        <view class="job-row"><text class="job-label">客户单位</text><text class="job-value">{{profile.customerName}}</text></view>
+        <view class="job-row"><text class="job-label">所属项目</text><text class="job-value">{{profile.projectName}}</text></view>
+        <view class="job-row"><text class="job-label">当前岗位</text><text class="job-value">{{profile.positionName}}</text></view>
+      </view>
+    </view>
+    <view class="employee-card payslip-card">
+      <text class="employee-title">最新工资条</text>
+      <view wx:if="{{profile.latestPayslip}}" class="payslip-status">
+        <view class="payslip-period"><text class="salary-month">{{profile.latestPayslip.salaryMonth}}</text><text class="employee-caption">工资月份</text></view>
+        <text class="employee-status {{profile.latestPayslip.receiptStatusName === '已签收' ? '' : 'receipt-pending'}}">{{profile.latestPayslip.receiptStatusName}}</text>
+      </view>
+      <view wx:else class="no-payslip">暂无已发布工资条</view>
+      <button hover-class="brand-pressed" class="employee-button payslip-button" bindtap="goPayslip"><text>查看工资条</text><text class="employee-arrow">→</text></button>
+    </view>
+    <button hover-class="brand-pressed" class="employee-button attendance-entry" bindtap="goAttendance">
+      <view class="attendance-label"><text class="attendance-icon">勤</text><text>考勤打卡</text></view><text class="employee-arrow">→</text>
+    </button>
+    <view class="message-card"><text class="message-title">消息提醒</text><text class="employee-caption">工资发布和签收通知将在这里展示</text></view>
+  </block>
+</view>
